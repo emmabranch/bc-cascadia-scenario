@@ -1,0 +1,19 @@
+# R and RStudio
+.Rproj.user/
+.Rhistory
+.RData
+.Ruserdata
+.Renviron
+
+# Raw data: large and re-downloadable (see README, "How to reproduce"), so not committed
+data-raw/
+
+# Quarto build artefacts (root only, so docs/ still publishes correctly)
+/.quarto/
+/*_files/
+/*_cache/
+
+# macOS
+.DS_Store
+
+**/*.quarto_ipynb

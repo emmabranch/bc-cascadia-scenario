@@ -1,0 +1,44 @@
+project:
+  type: website
+  output-dir: docs
+  render:
+    - index.qmd
+  resources:
+    - .nojekyll
+    - images/motif.svg
+
+website:
+  title: "The Big One, Block by Block"
+  site-url: https://emmabranch.github.io/bc-cascadia-scenario/
+  repo-url: https://github.com/emmabranch/bc-cascadia-scenario
+  favicon: images/favicon.png
+  description: "A neighbourhood-level look at Natural Resources Canada's Cascadia M9.0 earthquake scenario for southwest BC, and who lives where the modelled damage would be greatest."
+  navbar:
+    logo: images/motif.svg
+    logo-alt: ""
+    left:
+      - href: index.qmd
+        text: Overview
+    right:
+      - icon: github
+        href: https://github.com/emmabranch/bc-cascadia-scenario
+        aria-label: Code on GitHub
+  page-footer:
+    center: "Personal project by Emma Branch. Not affiliated with or endorsed by Natural Resources Canada or Statistics Canada."
+
+format:
+  html:
+    theme: [flatly, brand, brand.scss, theme.scss]
+    include-after-body: footer.html
+    toc: false
+
+knitr:
+  opts_chunk:
+    dev: "ragg_png"
+    fig.retina: 3
+
+execute:
+  echo: false
+  freeze: auto
+  warning: false
+  message: false

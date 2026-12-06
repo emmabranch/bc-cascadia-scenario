@@ -1,0 +1,61 @@
+/*-- scss:defaults --*/
+/* Fonts, navbar, headings, links, footer, hero, stat boxes, and buttons come
+   from the shared brand kit (_brand.yml and brand.scss). This file keeps only
+   what is special to this site. */
+
+/*-- scss:rules --*/
+
+/* ---------- Project colours: deep cyan and orange, cyan hero ----------
+   main deep cyan #00737D (links, heading bars, charts; white text 5.6:1, on paper 4.8:1)
+   hero cyan #00E5FF (hero background; ink text 11.3:1)
+   pop orange #FF7A1A (hero title, with an ink outline and shadow; orange alone
+     on cyan is only 1.9:1, so the ink edge carries the contrast)
+   A flagged exception to the kit's 20-degree rule: the main colour is about
+   12 degrees from BC housing and 10 degrees from VCH. The cyan hero keeps it distinct. */
+:root {
+  --eb-accent: #00737D;
+  --eb-accent-light: #00E5FF;
+  --eb-accent-2: #FF7A1A;
+  --eb-pop: #FF7A1A;
+  /* Hero in bright cyan (a flat colour, no stripes image), ink text, ink button */
+  --eb-hero-shade: 0, 229, 255;
+  --eb-hero-ink: #111111;
+  --eb-hero-accent: #111111;
+  --eb-hero-btn: #111111;
+  --eb-hero-btn-ink: #00E5FF;
+  --eb-hero-btn-shadow: #111111;
+  --eb-stripe: var(--eb-accent);
+}
+
+.hero-full { background-color: #00E5FF; }
+
+/* ---------- Hero title: orange with an ink outline and hard ink shadow ---------- */
+.hero-full h1 .hero-title-main {
+  color: #FF7A1A;
+  -webkit-text-stroke: 0.06em #111111;
+  paint-order: stroke fill;
+  text-shadow: 0.07em 0.07em 0 #111111;
+}
+/* Subtitle under the title: ink, lighter and smaller */
+.hero-full h1 .accent {
+  color: #111111;
+  font-size: 0.42em;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  line-height: 1.25;
+  margin-top: 0.9rem;
+  max-width: 40rem;
+}
+/* Ink shadow on the motif badge */
+.hero-motif { box-shadow: 5px 5px 0 #111111; }
+@media (max-width: 700px) { .hero-motif { box-shadow: 3px 3px 0 #111111; } }
+
+/* ---------- Stat boxes: deep cyan, orange, ink, cyan ---------- */
+.stat-box:nth-child(1) { border-top-color: #00737D; }
+.stat-box:nth-child(2) { border-top-color: #FF7A1A; }
+.stat-box:nth-child(3) { border-top-color: #111111; }
+.stat-box:nth-child(4) { border-top-color: #00E5FF; }
+
+/* ---------- Spacing ---------- */
+h3 { margin-top: 1.8rem; }
+html { scroll-padding-top: 70px; }

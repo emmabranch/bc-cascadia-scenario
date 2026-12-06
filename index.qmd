@@ -1,0 +1,52 @@
+---
+pagetitle: "The Big One, Block by Block"
+page-layout: article
+toc: false
+---
+
+::::: {.hero-full .column-screen}
+
+```{=html}
+<img class="hero-motif" src="images/motif.svg" alt="">
+```
+
+:::: {.hero-inner}
+
+[Personal project by Emma Branch · R · Quarto · open data]{.eyebrow}
+
+# [The Big One, Block by Block]{.hero-title-main} [A neighbourhood-level look at NRCan's Cascadia M9.0 earthquake scenario and who lives where the damage would be greatest.]{.accent}
+
+This is a scenario, not a prediction. It shows modelled shaking damage to buildings for one credible earthquake, and the people who live in the neighbourhoods most affected.
+
+[Code on GitHub](https://github.com/emmabranch/bc-cascadia-scenario){.btn .btn-accent}
+
+::::
+
+:::::
+
+<!-- Study-area totals from R/01_scenario_to_da2021.R (baseline buildings).
+     Read these from data/ once the summary files exist. -->
+
+:::: {.stat-row .lift}
+::: {.stat-box}
+[18,268]{.num}
+
+[buildings with complete damage in the scenario, southwest BC]{.lab}
+:::
+::: {.stat-box}
+[576,509]{.num}
+
+[residents still displaced 90 days after the modelled earthquake]{.lab}
+:::
+::: {.stat-box}
+[5,748]{.num}
+
+[2021 census dissemination areas in the study area]{.lab}
+:::
+::::
+
+## Work in progress
+
+This site is being built. The analysis, methods, limitations, and resources pages will follow.
+
+For earthquake preparedness information, see [PreparedBC](https://www2.gov.bc.ca/gov/content/safety/emergency-management/preparedbc).
