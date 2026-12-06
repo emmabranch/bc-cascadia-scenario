@@ -39,6 +39,7 @@ library(tidyr)
 library(purrr)
 
 source("R/00_config.R")
+source("R/rr_functions.R")
 
 set.seed(20261206)  # bootstrap reproducibility
 n_boot <- 2000
@@ -77,16 +78,7 @@ da |> summarise(nrcan_total = sum(occ_night), census_total = sum(pop_total),
 # -----------------------------------------------------------------------------
 # 2. Most-affected flag: top fifth by measure, weighted by population
 # -----------------------------------------------------------------------------
-# Sort DAs from most to least affected and flag those whose population, added
-# up in that order, falls within the first 20% of residents.
-flag_top <- function(measure, pop, share = 0.2) {
-  ord <- order(measure, decreasing = TRUE, na.last = NA)
-  cum_before <- cumsum(pop[ord]) - pop[ord]
-  flag <- rep(FALSE, length(measure))
-  flag[ord] <- cum_before < share * sum(pop[ord])
-  flag
-}
-
+# flag_top() is in R/rr_functions.R
 da <- da |>
   mutate(top_heavy = flag_top(heavy, pop_total),
          top_displ = flag_top(displ, pop_total)) |>
@@ -99,59 +91,22 @@ da <- da |>
 da |> summarise(across(starts_with("top_"), \(f) sum(pop_total[f]) / sum(pop_total)))
 
 # -----------------------------------------------------------------------------
-# 3. Groups and comparison groups (counts per DA)
+# 3. Estimates with cluster-bootstrap CIs
 # -----------------------------------------------------------------------------
-age_15_64 <- da$age_total - da$age_0_14 - da$age_65plus
-groups <- list(
-  renter = list(label = "Renter households",           g = da$hh_renter,     c = da$hh_total_tenure - da$hh_renter),
-  lowinc = list(label = "In low income (LIM-AT)",      g = da$lim_at_count,  c = da$lim_total - da$lim_at_count),
-  age65  = list(label = "Age 65 and over",             g = da$age_65plus,    c = age_15_64),
-  age014 = list(label = "Age 0 to 14",                 g = da$age_0_14,      c = age_15_64),
-  alone  = list(label = "One-person households",       g = da$hh_one_person, c = da$hh_total_size - da$hh_one_person),
-  nolang = list(label = "No English or French",        g = da$lang_neither,  c = da$lang_total - da$lang_neither)
-)
-comparison_label <- c(renter = "Owner households", lowinc = "Not in low income",
-                      age65 = "Age 15 to 64", age014 = "Age 15 to 64",
-                      alone = "All other households", nolang = "Knows English or French")
-
-# -----------------------------------------------------------------------------
-# 4. Estimates with cluster-bootstrap CIs
-# -----------------------------------------------------------------------------
-# rr and ratio of means for one set of DAs (rows `idx`, possibly repeated)
-estimate <- function(g, c, top, m, idx) {
-  g <- g[idx]; c <- c[idx]; top <- top[idx]; m <- m[idx]
-  rr <- (sum(g[top]) / sum(g)) / (sum(c[top]) / sum(c))
-  rm <- (sum(g * m) / sum(g)) / (sum(c * m) / sum(c))
-  c(rr = rr, ratio_means = rm)
-}
-
+# Groups (make_groups) and the estimates (run_rr) are in R/rr_functions.R.
+# For a region, DAs are restricted to that region and the within-region flag
+# is used.
 run_one <- function(group_key, measure, scope) {
-  grp <- groups[[group_key]]
-  top_col <- paste0("top_", measure, if (scope == "Study area") "" else "_region")
-  keep <- !is.na(grp$g) & !is.na(grp$c) & grp$c >= 0 & !is.na(da[[measure]]) &
-          (scope == "Study area" | da$region == scope)
-  g <- grp$g[keep]; c <- grp$c[keep]; top <- da[[top_col]][keep]; m <- da[[measure]][keep]
-  n <- length(g)
-
-  est  <- estimate(g, c, top, m, seq_len(n))
-  boot <- replicate(n_boot, estimate(g, c, top, m, sample.int(n, n, replace = TRUE)))
-
-  tibble(
-    measure = measure, scope = scope, group = group_key,
-    group_label = grp$label, comparison = comparison_label[[group_key]],
-    n_da = n,
-    group_n = sum(g), group_in_top = sum(g[top]),
-    comp_n = sum(c),  comp_in_top = sum(c[top]),
-    pct_group_in_top = 100 * sum(g[top]) / sum(g),
-    pct_comp_in_top  = 100 * sum(c[top]) / sum(c),
-    rr = est[["rr"]],
-    rr_lo = quantile(boot["rr", ], 0.025), rr_hi = quantile(boot["rr", ], 0.975),
-    ratio_means = est[["ratio_means"]],
-    rm_lo = quantile(boot["ratio_means", ], 0.025), rm_hi = quantile(boot["ratio_means", ], 0.975)
-  )
+  if (scope == "Study area") {
+    d <- da; top_col <- paste0("top_", measure)
+  } else {
+    d <- filter(da, region == scope); top_col <- paste0("top_", measure, "_region")
+  }
+  run_rr(d, group_key, measure, top_col, n_boot = n_boot) |>
+    mutate(measure = measure, scope = scope, .before = 1)
 }
 
-grid <- expand_grid(group_key = names(groups),
+grid <- expand_grid(group_key = names(make_groups(da)),
                     measure = c("heavy", "displ"),
                     scope = c("Study area", "Vancouver Island and Coast", "Lower Mainland-Southwest"))
 
@@ -166,7 +121,7 @@ results |>
   print(n = Inf, width = Inf)
 
 # -----------------------------------------------------------------------------
-# 5. Save
+# 4. Save
 # -----------------------------------------------------------------------------
 write_csv(results, "data/results_rate_ratios.csv")
 

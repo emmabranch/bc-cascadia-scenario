@@ -34,6 +34,8 @@ R/00_config.R               file paths, study area, scenario fields, census IDs
 R/01_scenario_to_da2021.R   scenario results from 2016 DAs to 2021 DAs
 R/02_census_join.R          2021 Census Profile indicators joined to the scenario
 R/03_rate_ratios.R          rate ratios with bootstrap confidence intervals
+R/04_sensitivity.R          sensitivity analyses for the rate ratios
+R/rr_functions.R            shared functions for R/03 and R/04
 data/                       processed outputs (committed)
 data-raw/                   downloaded inputs (not committed)
 ```
