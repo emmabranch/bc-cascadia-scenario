@@ -11,6 +11,12 @@ project:
     - .nojekyll
     - images/motif.svg
     - data/da_map.geojson
+    - data/da_results.csv
+    - data/results_rate_ratios.csv
+    - data/results_sensitivity.csv
+    - data/results_day_night.csv
+    - data/results_concentration.csv
+    - data/results_retrofit_nnt.csv
 
 website:
   title: "The Big One, Block by Block"

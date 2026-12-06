@@ -149,6 +149,7 @@ ul.task-list li input[type="checkbox"] {
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
 <h1 class="title">Resources</h1>
+<p class="subtitle lead">Key numbers, plain-language terms, and files from this project, free to reuse with credit</p>
 </div>
 
 
@@ -165,26 +166,103 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
-<p>For journalists and anyone else reusing this work.</p>
+<p>Everything on this page comes from the same analysis as the rest of the site. Please describe the numbers as coming from <strong>a scenario, not a prediction</strong>: they show modelled shaking damage to buildings for one credible magnitude 9.0 Cascadia earthquake, from Natural Resources Canada (NRCan), in southwest BC (Vancouver Island and Coast, and Lower Mainland–Southwest).</p>
 <section id="key-numbers" class="level2">
 <h2 class="anchored" data-anchor-id="key-numbers">Key numbers</h2>
-<p>Coming soon.</p>
+<ul>
+<li><strong>18,268 buildings with complete damage, and 576,509 residents still displaced from their homes 90 days later,</strong> in NRCan’s scenario for southwest BC.</li>
+<li><strong>Renter households are 2.2 times as likely as owner households to live in the neighbourhoods with the most displacement</strong> (rate ratio, 95% confidence interval 2.13 to 2.36). People living alone are 1.8 times as likely as people in other households, and people in low income 1.4 times as likely as people not in low income.</li>
+<li><strong>The most affected 10% of residents live in neighbourhoods that account for 42% of all displacement.</strong></li>
+<li><strong>An earthquake during the working day would kill about 4.5 times as many people per occupant as one at night</strong> (98.2 vs 21.7 deaths per 100,000 occupants), mostly because by day most people are in non-residential buildings such as offices, shops, and schools, where 96% of daytime deaths occur.</li>
+<li><strong>In NRCan’s retrofit scenario, displacement falls from 576,509 to 179,328 residents, and daytime deaths from 3,403 to 1,761.</strong> That is about 1.6 residents kept housed for each building upgraded.</li>
+</ul>
+<p>These are areas, not people: a rate ratio of 2.2 means renters are more likely to live in the most affected neighbourhoods, not that every renter’s building would be damaged.</p>
 </section>
-<section id="plain-language-terms" class="level2">
-<h2 class="anchored" data-anchor-id="plain-language-terms">Plain-language terms</h2>
-<p>Coming soon.</p>
+<section id="terms-in-plain-words" class="level2">
+<h2 class="anchored" data-anchor-id="terms-in-plain-words">Terms in plain words</h2>
+<dl>
+<dt>Scenario</dt>
+<dd>
+A detailed “what if” for one possible earthquake. It is not a forecast of when, or how strongly, the next earthquake will happen.
+</dd>
+<dt>Cascadia M9.0</dt>
+<dd>
+A magnitude 9.0 earthquake on the Cascadia subduction zone, the fault off the west coast of Vancouver Island where the Juan de Fuca plate slides under North America.
+</dd>
+<dt>Neighbourhood</dt>
+<dd>
+On this site, a 2021 census dissemination area: a small area of about 400 to 700 people, the smallest area for which most census data are published.
+</dd>
+<dt>Heavy building damage</dt>
+<dd>
+Buildings with extensive or complete damage, the two most severe of the five damage states in NRCan’s model.
+</dd>
+<dt>Displaced at 90 days</dt>
+<dd>
+Residents still unable to live in their homes three months after the earthquake.
+</dd>
+<dt>Seismic code</dt>
+<dd>
+The earthquake standard a building was designed to. Older buildings, built before modern codes (pre-code), are the most likely to be damaged.
+</dd>
+<dt>Retrofit scenario</dt>
+<dd>
+NRCan’s second run of the same earthquake, with every building raised to at least moderate seismic code.
+</dd>
+<dt>Rate ratio</dt>
+<dd>
+How many times as likely one group is as another to live in the most affected neighbourhoods. A rate ratio of 1 means no difference.
+</dd>
+<dt>Confidence interval</dt>
+<dd>
+The range of values consistent with the data. When a 95% confidence interval for a rate ratio does not include 1, the difference is statistically significant at the 5% level. Here it reflects variation between neighbourhoods only, not uncertainty in the earthquake model.
+</dd>
+<dt>Concentration index</dt>
+<dd>
+A single number for how unevenly a burden falls between more and less disadvantaged neighbourhoods. 0 is even; negative values mean the burden falls more on disadvantaged neighbourhoods.
+</dd>
+</dl>
 </section>
-<section id="reusing-this-work" class="level2">
-<h2 class="anchored" data-anchor-id="reusing-this-work">Reusing this work</h2>
-<p>Coming soon.</p>
+<section id="things-to-keep-in-mind" class="level2">
+<h2 class="anchored" data-anchor-id="things-to-keep-in-mind">Things to keep in mind</h2>
+<ul>
+<li><strong>Shaking only.</strong> The scenario does not include tsunami, landslides, liquefaction, fire following the earthquake, aftershocks, or damage to roads, bridges, pipes, and power lines.</li>
+<li><strong>Not for individual buildings.</strong> NRCan models typical buildings for each area. The results should not be used for any single building or address.</li>
+<li><strong>One scenario.</strong> Another Cascadia earthquake, or the same one at a different time of day, would give different numbers.</li>
+</ul>
+<p>The full list is in the <a href="./methods.html#limitations">limitations</a> on the Methods page.</p>
 </section>
-<section id="how-to-credit" class="level2">
-<h2 class="anchored" data-anchor-id="how-to-credit">How to credit</h2>
-<p>Coming soon.</p>
+<section id="files" class="level2">
+<h2 class="anchored" data-anchor-id="files">Files</h2>
+<p>CSV files from the R analysis. Column names are explained in the scripts on <a href="https://github.com/emmabranch/bc-cascadia-scenario/tree/main/R">GitHub</a>.</p>
+<ul>
+<li><a href="data/results_rate_ratios.csv" download="cascadia_rate_ratios.csv">Rate ratios by group, measure, and region</a></li>
+<li><a href="data/results_sensitivity.csv" download="cascadia_sensitivity.csv">Sensitivity analyses</a></li>
+<li><a href="data/results_day_night.csv" download="cascadia_day_night.csv">Day and night death rates, by municipality</a></li>
+<li><a href="data/results_concentration.csv" download="cascadia_concentration.csv">Concentration indices and Gini coefficients</a></li>
+<li><a href="data/results_retrofit_nnt.csv" download="cascadia_retrofit.csv">Retrofit comparison, by municipality</a></li>
+<li><a href="data/da_results.csv" download="cascadia_neighbourhoods.csv">Results for every neighbourhood</a>: scenario results and census percentages for each 2021 dissemination area</li>
+<li><a href="data/da_map.geojson" download="cascadia_neighbourhoods.geojson">Neighbourhood map (GeoJSON)</a>: simplified boundaries for mapping, not for measuring area</li>
+</ul>
+</section>
+<section id="reusing-this-material" class="level2">
+<h2 class="anchored" data-anchor-id="reusing-this-material">Reusing this material</h2>
+<ul>
+<li><strong>Charts, text, and files from this site:</strong> free to reuse under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Please credit “Emma Branch, <a href="https://sourcetoseadata.ca">Source to Sea Data</a>” and link to the page.</li>
+<li><strong>Earthquake scenario:</strong> Natural Resources Canada, National Earthquake Scenario Catalogue, Cascadia Interface Best Fault M9.0, release v1.2.2. Contains information licensed under the <a href="https://open.canada.ca/en/open-government-licence-canada">Open Government Licence – Canada</a>. Please also cite <a href="https://doi.org/10.4095/328364">Hobbs, Journeay, and Rotheram (2021)</a>.</li>
+<li><strong>Census data:</strong> Statistics Canada, 2021 Census of Population. Used under the <a href="https://www.statcan.gc.ca/en/reference/licence">Statistics Canada Open Licence</a>.</li>
+<li><strong>Code:</strong> MIT licence, on <a href="https://github.com/emmabranch/bc-cascadia-scenario">GitHub</a>.</li>
+</ul>
+<p><strong>Suggested citation:</strong> Branch, E. (2026). <em>The Big One, Block by Block: a neighbourhood-level look at NRCan’s Cascadia M9.0 earthquake scenario.</em> <a href="https://sourcetoseadata.ca">Source to Sea Data</a>. https://emmabranch.github.io/bc-cascadia-scenario/</p>
 </section>
 <section id="earthquake-preparedness" class="level2">
 <h2 class="anchored" data-anchor-id="earthquake-preparedness">Earthquake preparedness</h2>
-<p>For earthquake preparedness information, see <a href="https://www2.gov.bc.ca/gov/content/safety/emergency-management/preparedbc">PreparedBC</a>.</p>
+<p>This site does not give safety advice. For how to prepare for an earthquake, see <a href="https://www2.gov.bc.ca/gov/content/safety/emergency-management/preparedbc">PreparedBC</a>. For tsunami zones, check your local government’s emergency program.</p>
+</section>
+<section id="questions-or-specific-numbers" class="level2">
+<h2 class="anchored" data-anchor-id="questions-or-specific-numbers">Questions or specific numbers</h2>
+<p>If you need a figure for a particular municipality or neighbourhood, or want to check how something was calculated, email <a href="mailto:hello@sourcetoseadata.ca">hello@sourcetoseadata.ca</a>.</p>
+<p>This is an independent project. It is not an official Natural Resources Canada or Statistics Canada product and is not affiliated with or endorsed by the Government of Canada.</p>
 
 
 </section>
