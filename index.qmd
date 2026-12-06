@@ -2,7 +2,56 @@
 pagetitle: "The Big One, Block by Block"
 page-layout: article
 toc: false
+format:
+  closeread-html:
+    theme: [flatly, brand, brand.scss, theme.scss]
+    include-after-body: footer.html
+    cr-section:
+      layout: "sidebar-left"
+    cr-style:
+      section-background-color: "#F3EEE3"
+      narrative-background-color-sidebar: "#F3EEE3"
+      narrative-text-color-sidebar: "#111111"
+      narrative-background-color-overlay: "#ffffff"
+      narrative-text-color-overlay: "#111111"
 ---
+
+```{r}
+#| label: setup
+# Numbers for the story, from the same results as the rest of the site.
+# The maps are made by R/08_story_maps.R.
+library(dplyr)
+library(readr)
+
+da   <- read_csv("data/da_results.csv", show_col_types = FALSE)
+rr   <- read_csv("data/results_rate_ratios.csv", show_col_types = FALSE)
+nnt  <- read_csv("data/results_retrofit_nnt.csv", show_col_types = FALSE)
+
+f0 <- function(x) format(round(x), big.mark = ",")
+f1 <- function(x) formatC(x, format = "f", digits = 1)
+
+# Study area and story places
+place <- function(d) d |> summarise(
+  pop = sum(pop_total), displ = sum(res_displ_90d), displ_r = sum(r1_res_displ_90d),
+  rate = 1000 * sum(res_displ_90d) / sum(occ_night),
+  heavy = 100 * sum(heavy * bldg_total, na.rm = TRUE) / sum(bldg_total[!is.na(heavy)]),
+  complete = sum(bldg_complete), deaths_day = sum(deaths_day), deaths_r = sum(r1_deaths_day),
+  pct_top = 100 * sum(pop_total[top_displ %in% c(TRUE, 1)]) / sum(pop_total),
+  renter = weighted.mean(pct_renter, pop_total, na.rm = TRUE))
+all <- place(da)
+# Study-area totals from every DA, including the few without census results,
+# so they match the stat boxes and the other pages
+scen <- read_csv("data/scenario_da2021.csv", show_col_types = FALSE)
+all <- all |> mutate(complete = sum(scen$bldg_complete), displ = sum(scen$res_displ_90d),
+                     displ_r = sum(scen$r1_res_displ_90d), deaths_day = sum(scen$deaths_day),
+                     deaths_r = sum(scen$r1_deaths_day))
+p   <- da |> group_by(csdname) |> place() |> (\(x) split(x, x$csdname))()
+vic <- p$Victoria; pa <- p$`Port Alberni`; van <- p$Vancouver; ric <- p$Richmond
+
+renter <- filter(rr, scope == "Study area", measure == "displ", group == "renter")
+alone  <- filter(rr, scope == "Study area", measure == "displ", group == "alone")
+lowinc <- filter(rr, scope == "Study area", measure == "displ", group == "lowinc")
+```
 
 ::::: {.hero-full .column-screen}
 
@@ -45,14 +94,68 @@ This is a scenario, not a prediction. It shows modelled shaking damage to buildi
 :::
 ::::
 
-<!-- Scroll story (Closeread) goes here: what the scenario is, then Victoria,
-     Port Alberni, Vancouver, and Richmond, then who lives where the damage is
-     greatest. Built in a later step. -->
+::: {.story-band .column-screen}
+[Scroll to read]{.story-band-eyebrow}
 
-## The story
+## The story {.unnumbered}
 
-This page will tell the scenario as a scroll story, through four places: Victoria, Port Alberni, Vancouver, and Richmond. It is being built.
+[One earthquake scenario, four places: Victoria, Port Alberni, Vancouver, and Richmond.]{.story-band-sub}
+:::
 
-In the meantime, the [map](map.qmd) and [findings](findings.qmd) pages will show the results as they are added.
+:::::: {.cr-section}
 
-For earthquake preparedness information, see [PreparedBC](https://www2.gov.bc.ca/gov/content/safety/emergency-management/preparedbc).
+Picture a magnitude 9.0 earthquake on the Cascadia subduction zone, the fault off the west coast of Vancouver Island. Natural Resources Canada (NRCan) has modelled what that shaking would do to every building in BC. @cr-overview
+
+In NRCan's scenario, `r f0(all$complete)` buildings in southwest BC are completely damaged, and `r f0(all$displ)` residents are still out of their homes three months later. That is about `r round(all$rate)` in every 1,000 people. @cr-overview
+
+The damage is not spread evenly. The darkest neighbourhoods on the map have the most people displaced. Here is what that looks like in four places. @cr-overview
+
+**Victoria** has the highest displacement of the four: about `r round(vic$rate)` in every 1,000 people, three times the rate for southwest BC. @cr-victoria
+
+Three in four Victoria residents live in the most affected fifth of neighbourhoods in the study area. About half of the city's night-time occupants are in buildings designed before modern seismic codes, and `r round(vic$renter)`% of households rent. @cr-victoria
+
+**Port Alberni**, at the head of the Alberni Inlet, has the heaviest building damage of the four: `r f1(pa$heavy)`% of buildings are extensively or completely damaged, compared with `r f1(all$heavy)`% across southwest BC. @cr-alberni
+
+Retrofits change less here than anywhere else in the story. In NRCan's retrofit scenario, displacement in Port Alberni falls only from `r f0(pa$displ)` to `r f0(pa$displ_r)` residents. @cr-alberni
+
+**Vancouver**'s displacement rate is closer to the regional average, at `r round(van$rate)` per 1,000. But it is a big city, so the numbers are the largest: `r f0(van$displ)` residents displaced, and `r f0(van$deaths_day)` deaths if the earthquake struck during the working day. @cr-vancouver
+
+**Richmond** looks moderate on this map, at `r round(ric$rate)` per 1,000. But the scenario covers shaking only. Richmond is built on the Fraser River delta, and the model leaves out liquefaction, land sinking, and flooding. Those are for a later part of this project. @cr-richmond
+
+Across southwest BC, renter households are `r f1(renter$rr)` times as likely as owner households to live in the most displaced fifth of neighbourhoods. People living alone are `r f1(alone$rr)` times as likely, and people in low income `r f1(lowinc$rr)` times. @cr-who
+
+These are areas, not people. A renter in a damaged neighbourhood may live in a sound building, and an owner may not. The [Findings](findings.qmd) page has the full results, and the [Map](map.qmd) lets you look up any neighbourhood. @cr-who
+
+What if older buildings were upgraded? NRCan ran the same earthquake again with every building below moderate seismic code raised to it. Displacement falls from `r f0(all$displ)` to `r f0(all$displ_r)` residents, and daytime deaths from `r f0(all$deaths_day)` to `r f0(all$deaths_r)`. @cr-retrofit
+
+This is one scenario, not a prediction. To get ready for the real thing, see [PreparedBC](https://www2.gov.bc.ca/gov/content/safety/emergency-management/preparedbc). @cr-retrofit
+
+:::{#cr-overview}
+![](images/story/s1_overview.png){fig-alt="Map of southwest BC shaded by residents displaced at 90 days per 1,000 people. Most of the darker areas are on Vancouver Island, including around Port Alberni and Victoria."}
+:::
+
+:::{#cr-victoria}
+![](images/story/s2_victoria.png){fig-alt="Map of Victoria and its neighbours, with the City of Victoria outlined in orange. Almost every neighbourhood inside the outline is in the darkest class, 248 or more displaced per 1,000 people."}
+:::
+
+:::{#cr-alberni}
+![](images/story/s3_port_alberni.png){fig-alt="Map of Port Alberni outlined in orange. The central neighbourhoods are in the darkest class, with lighter classes at the edges."}
+:::
+
+:::{#cr-vancouver}
+![](images/story/s4_vancouver.png){fig-alt="Map of Vancouver outlined in orange. The darkest neighbourhoods are on the downtown peninsula and across the north of the city; the south is more mixed."}
+:::
+
+:::{#cr-richmond}
+![](images/story/s5_richmond.png){fig-alt="Map of Richmond outlined in orange. The western neighbourhoods are a mix of lighter and darker classes; the large eastern areas are darker."}
+:::
+
+:::{#cr-who}
+![](images/story/s6_who.png){fig-alt="Dot chart of rate ratios for living in the most displaced fifth of neighbourhoods: renters 2.2, living alone 1.8, low income 1.4, age 65 and over 1.1, age 0 to 14 0.8, and no English or French 0.8."}
+:::
+
+:::{#cr-retrofit}
+![](images/story/s7_retrofit.png){fig-alt="Map of southwest BC with retrofits, using the same shading as the first map. Most areas are lighter than as built."}
+:::
+
+::::::

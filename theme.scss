@@ -83,3 +83,84 @@ html { scroll-padding-top: 70px; }
 .map-legend-biv { display: flex; gap: 1rem; align-items: center; }
 .map-biv-grid { display: grid; grid-template-columns: repeat(3, 1.4rem); gap: 0; flex: none; }
 .map-biv-grid i { width: 1.4rem; height: 1.4rem; border: 0.5px solid #111111; }
+
+/* ---------- Story band ----------
+   Full-width ink band that opens the scroll story. The big top margin keeps it
+   below the fold when the page first opens, so the hero and stat boxes come
+   first. Cyan dotwork on ink, with the title in orange. */
+.story-band {
+  margin-top: max(7rem, 34svh);
+  margin-bottom: 0;
+  padding: 3.2rem 1.5rem 3rem;
+  background-color: #111111;
+  background-image: radial-gradient(rgba(0, 229, 255, 0.35) 1.4px, transparent 1.6px);
+  background-size: 14px 14px;
+  border-top: 6px solid #FF7A1A;
+  border-bottom: 6px solid #FF7A1A;
+  text-align: center;
+  color: #F3EEE3;
+}
+.story-band h2 {
+  margin: 0.4rem 0 0.6rem;
+  padding: 0;
+  background: none;
+  font-size: clamp(2.4rem, 6vw, 4rem);
+  color: #FF7A1A;
+  /* No text stroke: on this variable font it shows the joins between letter
+     parts. An offset cyan shadow gives the pop instead. */
+  text-shadow: 4px 4px 0 #00737D;
+}
+.story-band-eyebrow {
+  font-family: "Space Mono", monospace;
+  font-size: 0.85rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #00E5FF;
+}
+.story-band-eyebrow::after { content: " \2193"; }
+.story-band-sub {
+  display: inline-block;
+  max-width: 38rem;
+  font-size: 1.15rem;
+  line-height: 1.45;
+  background: #111111;
+  padding: 0.15rem 0.4rem;
+}
+
+/* ---------- Scroll story (Closeread, home page) ----------
+   Text cards in the flash-sheet style, with the project cyan as the side
+   stripe. Same set-up as the other portfolio scroll stories. */
+.cr-section { --cr-narrative-border-radius: 0; }
+.cr-section .narrative-col .narrative {
+  background: #ffffff;
+  border: 3px solid #111111;
+  border-left: 14px solid #00737D;
+  border-radius: 0 !important;
+  box-shadow: 8px 8px 0 #111111;
+  padding: 1.5rem 1.7rem;
+  font-size: 1.25rem;
+  line-height: 1.5;
+}
+.cr-section .narrative-col .narrative > p { font-size: inherit; line-height: inherit; }
+/* Place names and other bold text get a cyan highlighter stroke */
+.cr-section .narrative-col .narrative strong {
+  background: linear-gradient(transparent 55%, #00E5FF 55%, #00E5FF 92%, transparent 92%);
+  padding: 0 0.12em;
+  font-weight: 800;
+}
+/* A wider text column than closeread's default, so the cards are bigger */
+@media (min-width: 768px) {
+  .cr-section.sidebar-left { grid-template-columns: 2fr 3fr; }
+}
+/* Less empty scrolling between steps (closeread's default is 45svh above and below each) */
+.cr-section .narrative-col .trigger { padding-block: 28svh; }
+.cr-section .sticky-col .sticky-col-stack { padding: 0 1.5rem 0 0.5rem; }
+.cr-section .sticky img { max-height: 88svh; width: auto; max-width: 100%; }
+
+/* On phones closeread stacks the map behind the text. Pin the map to the top
+   of the screen so the text cards pass underneath it. */
+@media (max-width: 575.98px) {
+  .cr-section .sticky-col .sticky-col-stack { padding: 1rem 1rem 0 0.75rem; align-items: start; }
+  .cr-section .sticky-col .sticky-col-stack .sticky { margin: 0 auto auto !important; }
+  .cr-section .narrative-col .narrative { font-size: 1.12rem; padding: 1.1rem 1.2rem; box-shadow: 5px 5px 0 #111111; border-left-width: 10px; }
+}

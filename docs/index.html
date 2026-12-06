@@ -49,9 +49,12 @@ ul.task-list li input[type="checkbox"] {
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-06df27c8158acedd5d263560cd4ba62e.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-b8dc9771c3237224e6a5c14d9b57b88f.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="site_libs/bootstrap/bootstrap-dark-b0da2d8dc16985d8afa6e8e06471cca2.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="light">
-<link href="site_libs/bootstrap/bootstrap-b8dc9771c3237224e6a5c14d9b57b88f.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-3a9967f2c4d8ce9f542c9f91cf525574.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-d3198968b35484140cd8d11a9d8cc035.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-3a9967f2c4d8ce9f542c9f91cf525574.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<script src="site_libs/quarto-contrib/intersection-observer-polyfill-1.0.0/intersection-observer.js"></script>
+<script src="site_libs/quarto-contrib/scrollama-3.2.0/scrollama.min.js"></script>
+<script src="site_libs/quarto-contrib/closeread-0.1.0/closeread.js"></script>
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -79,8 +82,11 @@ ul.task-list li input[type="checkbox"] {
     "search-label": "Search"
   }
 }</script>
+<meta cr-debug-mode="false">
+<meta cr-remove-header-space="false">
 
 
+<link rel="stylesheet" href="site_libs/quarto-contrib/quarto-project/qmd-lab/closeread/closeread.css">
 </head>
 
 <body class="nav-fixed fullcontent quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
@@ -145,6 +151,17 @@ ul.task-list li input[type="checkbox"] {
     
 <!-- main -->
 <main class="content page-columns page-full" id="quarto-document-content" tabindex="-1"><header id="title-block-header" class="quarto-title-block"></header>
+      <!-- user-provided yaml closeread style options -->
+      <style>
+        :root {
+          --cr-narrative-text-color-sidebar: #111111;
+--cr-narrative-background-color-overlay: #ffffff;
+--cr-narrative-background-color-sidebar: #F3EEE3;
+--cr-section-background-color: #F3EEE3;
+--cr-narrative-text-color-overlay: #111111;
+        }
+      </style>
+    
 
 
 
@@ -176,17 +193,109 @@ ul.task-list li input[type="checkbox"] {
 <p><span class="lab">2021 census dissemination areas in the study area</span></p>
 </div>
 </div>
-<!-- Scroll story (Closeread) goes here: what the scenario is, then Victoria,
-     Port Alberni, Vancouver, and Richmond, then who lives where the damage is
-     greatest. Built in a later step. -->
-<section id="the-story" class="level2">
-<h2 class="anchored" data-anchor-id="the-story">The story</h2>
-<p>This page will tell the scenario as a scroll story, through four places: Victoria, Port Alberni, Vancouver, and Richmond. It is being built.</p>
-<p>In the meantime, the <a href="./map.html">map</a> and <a href="./findings.html">findings</a> pages will show the results as they are added.</p>
-<p>For earthquake preparedness information, see <a href="https://www2.gov.bc.ca/gov/content/safety/emergency-management/preparedbc">PreparedBC</a>.</p>
-
-
+<div class="story-band column-screen">
+<p><span class="story-band-eyebrow">Scroll to read</span></p>
+<section id="the-story" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="the-story">The story</h2>
+<p><span class="story-band-sub">One earthquake scenario, four places: Victoria, Port Alberni, Vancouver, and Richmond.</span></p>
 </section>
+</div>
+<div class="cr-section cr-column-screen sidebar-left">
+<div class="narrative-col">
+<div class="trigger new-trigger" data-focus-on="cr-overview">
+<div class="narrative">
+<p>Picture a magnitude 9.0 earthquake on the Cascadia subduction zone, the fault off the west coast of Vancouver Island. Natural Resources Canada (NRCan) has modelled what that shaking would do to every building in BC.</p>
+</div>
+</div>
+<div class="trigger new-trigger" data-focus-on="cr-overview">
+<div class="narrative">
+<p>In NRCan’s scenario, 18,268 buildings in southwest BC are completely damaged, and 576,509 residents are still out of their homes three months later. That is about 159 in every 1,000 people.</p>
+</div>
+</div>
+<div class="trigger new-trigger" data-focus-on="cr-overview">
+<div class="narrative">
+<p>The damage is not spread evenly. The darkest neighbourhoods on the map have the most people displaced. Here is what that looks like in four places.</p>
+</div>
+</div>
+<div class="trigger new-trigger" data-focus-on="cr-victoria">
+<div class="narrative">
+<p><strong>Victoria</strong> has the highest displacement of the four: about 485 in every 1,000 people, three times the rate for southwest BC.</p>
+</div>
+</div>
+<div class="trigger new-trigger" data-focus-on="cr-victoria">
+<div class="narrative">
+<p>Three in four Victoria residents live in the most affected fifth of neighbourhoods in the study area. About half of the city’s night-time occupants are in buildings designed before modern seismic codes, and 59% of households rent.</p>
+</div>
+</div>
+<div class="trigger new-trigger" data-focus-on="cr-alberni">
+<div class="narrative">
+<p><strong>Port Alberni</strong>, at the head of the Alberni Inlet, has the heaviest building damage of the four: 9.9% of buildings are extensively or completely damaged, compared with 3.4% across southwest BC.</p>
+</div>
+</div>
+<div class="trigger new-trigger" data-focus-on="cr-alberni">
+<div class="narrative">
+<p>Retrofits change less here than anywhere else in the story. In NRCan’s retrofit scenario, displacement in Port Alberni falls only from 3,922 to 3,433 residents.</p>
+</div>
+</div>
+<div class="trigger new-trigger" data-focus-on="cr-vancouver">
+<div class="narrative">
+<p><strong>Vancouver</strong>’s displacement rate is closer to the regional average, at 217 per 1,000. But it is a big city, so the numbers are the largest: 137,053 residents displaced, and 547 deaths if the earthquake struck during the working day.</p>
+</div>
+</div>
+<div class="trigger new-trigger" data-focus-on="cr-richmond">
+<div class="narrative">
+<p><strong>Richmond</strong> looks moderate on this map, at 184 per 1,000. But the scenario covers shaking only. Richmond is built on the Fraser River delta, and the model leaves out liquefaction, land sinking, and flooding. Those are for a later part of this project.</p>
+</div>
+</div>
+<div class="trigger new-trigger" data-focus-on="cr-who">
+<div class="narrative">
+<p>Across southwest BC, renter households are 2.2 times as likely as owner households to live in the most displaced fifth of neighbourhoods. People living alone are 1.8 times as likely, and people in low income 1.4 times.</p>
+</div>
+</div>
+<div class="trigger new-trigger" data-focus-on="cr-who">
+<div class="narrative">
+<p>These are areas, not people. A renter in a damaged neighbourhood may live in a sound building, and an owner may not. The <a href="./findings.html">Findings</a> page has the full results, and the <a href="./map.html">Map</a> lets you look up any neighbourhood.</p>
+</div>
+</div>
+<div class="trigger new-trigger" data-focus-on="cr-retrofit">
+<div class="narrative">
+<p>What if older buildings were upgraded? NRCan ran the same earthquake again with every building below moderate seismic code raised to it. Displacement falls from 576,509 to 179,328 residents, and daytime deaths from 3,403 to 1,761.</p>
+</div>
+</div>
+<div class="trigger new-trigger" data-focus-on="cr-retrofit">
+<div class="narrative">
+<p>This is one scenario, not a prediction. To get ready for the real thing, see <a href="https://www2.gov.bc.ca/gov/content/safety/emergency-management/preparedbc">PreparedBC</a>.</p>
+</div>
+</div>
+</div>
+<div class="sticky-col">
+<div class="sticky-col-stack">
+<div id="cr-overview" class="sticky">
+<p><img src="images/story/s1_overview.png" class="img-fluid" alt="Map of southwest BC shaded by residents displaced at 90 days per 1,000 people. Most of the darker areas are on Vancouver Island, including around Port Alberni and Victoria."></p>
+</div>
+<div id="cr-victoria" class="sticky">
+<p><img src="images/story/s2_victoria.png" class="img-fluid" alt="Map of Victoria and its neighbours, with the City of Victoria outlined in orange. Almost every neighbourhood inside the outline is in the darkest class, 248 or more displaced per 1,000 people."></p>
+</div>
+<div id="cr-alberni" class="sticky">
+<p><img src="images/story/s3_port_alberni.png" class="img-fluid" alt="Map of Port Alberni outlined in orange. The central neighbourhoods are in the darkest class, with lighter classes at the edges."></p>
+</div>
+<div id="cr-vancouver" class="sticky">
+<p><img src="images/story/s4_vancouver.png" class="img-fluid" alt="Map of Vancouver outlined in orange. The darkest neighbourhoods are on the downtown peninsula and across the north of the city; the south is more mixed."></p>
+</div>
+<div id="cr-richmond" class="sticky">
+<p><img src="images/story/s5_richmond.png" class="img-fluid" alt="Map of Richmond outlined in orange. The western neighbourhoods are a mix of lighter and darker classes; the large eastern areas are darker."></p>
+</div>
+<div id="cr-who" class="sticky">
+<p><img src="images/story/s6_who.png" class="img-fluid" alt="Dot chart of rate ratios for living in the most displaced fifth of neighbourhoods: renters 2.2, living alone 1.8, low income 1.4, age 65 and over 1.1, age 0 to 14 0.8, and no English or French 0.8."></p>
+</div>
+<div id="cr-retrofit" class="sticky">
+<p><img src="images/story/s7_retrofit.png" class="img-fluid" alt="Map of southwest BC with retrofits, using the same shading as the first map. Most areas are lighter than as built."></p>
+</div>
+</div>
+</div>
+</div>
+
+
 
 </main> <!-- /main -->
 <!-- Shared portfolio footer. Master copy: /Users/ecox/projects/_brand-kit/footer.html -->
