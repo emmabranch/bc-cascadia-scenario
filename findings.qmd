@@ -1,0 +1,25 @@
+---
+title: "Findings"
+---
+
+Who lives where the modelled damage would be greatest, and how unevenly the burden falls.
+
+## Who lives in the most affected areas
+
+Coming soon: rate ratios with 95% confidence intervals, by region.
+
+## How unevenly the burden falls
+
+Coming soon: concentration curves and indices.
+
+## Day and night
+
+Coming soon: death rates for a daytime and a night-time earthquake.
+
+## What retrofitting would change
+
+Coming soon: the retrofit variant and a "number needed to treat".
+
+## How robust are the results?
+
+Coming soon: sensitivity analyses.

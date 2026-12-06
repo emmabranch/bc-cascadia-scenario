@@ -1,0 +1,33 @@
+---
+title: "Methods"
+---
+
+How the analysis was done, and what it can and cannot tell you.
+
+## Study design
+
+Coming soon.
+
+## Data sources
+
+Coming soon.
+
+## Geography
+
+Coming soon.
+
+## Measures
+
+Coming soon.
+
+## Analysis
+
+Coming soon.
+
+## Sensitivity analyses
+
+Coming soon.
+
+## Limitations
+
+Coming soon.

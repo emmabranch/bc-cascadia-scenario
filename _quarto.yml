@@ -3,6 +3,10 @@ project:
   output-dir: docs
   render:
     - index.qmd
+    - map.qmd
+    - findings.qmd
+    - methods.qmd
+    - resources.qmd
   resources:
     - .nojekyll
     - images/motif.svg
@@ -18,7 +22,15 @@ website:
     logo-alt: ""
     left:
       - href: index.qmd
-        text: Overview
+        text: Story
+      - href: map.qmd
+        text: Map
+      - href: findings.qmd
+        text: Findings
+      - href: methods.qmd
+        text: Methods
+      - href: resources.qmd
+        text: Resources
     right:
       - icon: github
         href: https://github.com/emmabranch/bc-cascadia-scenario

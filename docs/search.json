@@ -1,5 +1,89 @@
 [
   {
+    "objectID": "resources.html",
+    "href": "resources.html",
+    "title": "Resources",
+    "section": "",
+    "text": "For journalists and anyone else reusing this work."
+  },
+  {
+    "objectID": "resources.html#key-numbers",
+    "href": "resources.html#key-numbers",
+    "title": "Resources",
+    "section": "Key numbers",
+    "text": "Key numbers\nComing soon."
+  },
+  {
+    "objectID": "resources.html#plain-language-terms",
+    "href": "resources.html#plain-language-terms",
+    "title": "Resources",
+    "section": "Plain-language terms",
+    "text": "Plain-language terms\nComing soon."
+  },
+  {
+    "objectID": "resources.html#reusing-this-work",
+    "href": "resources.html#reusing-this-work",
+    "title": "Resources",
+    "section": "Reusing this work",
+    "text": "Reusing this work\nComing soon."
+  },
+  {
+    "objectID": "resources.html#how-to-credit",
+    "href": "resources.html#how-to-credit",
+    "title": "Resources",
+    "section": "How to credit",
+    "text": "How to credit\nComing soon."
+  },
+  {
+    "objectID": "resources.html#earthquake-preparedness",
+    "href": "resources.html#earthquake-preparedness",
+    "title": "Resources",
+    "section": "Earthquake preparedness",
+    "text": "Earthquake preparedness\nFor earthquake preparedness information, see PreparedBC."
+  },
+  {
+    "objectID": "findings.html",
+    "href": "findings.html",
+    "title": "Findings",
+    "section": "",
+    "text": "Who lives where the modelled damage would be greatest, and how unevenly the burden falls."
+  },
+  {
+    "objectID": "findings.html#who-lives-in-the-most-affected-areas",
+    "href": "findings.html#who-lives-in-the-most-affected-areas",
+    "title": "Findings",
+    "section": "Who lives in the most affected areas",
+    "text": "Who lives in the most affected areas\nComing soon: rate ratios with 95% confidence intervals, by region."
+  },
+  {
+    "objectID": "findings.html#how-unevenly-the-burden-falls",
+    "href": "findings.html#how-unevenly-the-burden-falls",
+    "title": "Findings",
+    "section": "How unevenly the burden falls",
+    "text": "How unevenly the burden falls\nComing soon: concentration curves and indices."
+  },
+  {
+    "objectID": "findings.html#day-and-night",
+    "href": "findings.html#day-and-night",
+    "title": "Findings",
+    "section": "Day and night",
+    "text": "Day and night\nComing soon: death rates for a daytime and a night-time earthquake."
+  },
+  {
+    "objectID": "findings.html#what-retrofitting-would-change",
+    "href": "findings.html#what-retrofitting-would-change",
+    "title": "Findings",
+    "section": "What retrofitting would change",
+    "text": "What retrofitting would change\nComing soon: the retrofit variant and a “number needed to treat”."
+  },
+  {
+    "objectID": "findings.html#how-robust-are-the-results",
+    "href": "findings.html#how-robust-are-the-results",
+    "title": "Findings",
+    "section": "How robust are the results?",
+    "text": "How robust are the results?\nComing soon: sensitivity analyses."
+  },
+  {
     "objectID": "index.html",
     "href": "index.html",
     "title": "The Big One, Block by Block A neighbourhood-level look at NRCan’s Cascadia M9.0 earthquake scenario and who lives where the damage would be greatest.",
@@ -7,10 +91,80 @@
     "text": "Personal project by Emma Branch · R · Quarto · open data\n\n\nThis is a scenario, not a prediction. It shows modelled shaking damage to buildings for one credible earthquake, and the people who live in the neighbourhoods most affected.\nCode on GitHub"
   },
   {
-    "objectID": "index.html#work-in-progress",
-    "href": "index.html#work-in-progress",
+    "objectID": "index.html#the-story",
+    "href": "index.html#the-story",
     "title": "The Big One, Block by Block A neighbourhood-level look at NRCan’s Cascadia M9.0 earthquake scenario and who lives where the damage would be greatest.",
-    "section": "Work in progress",
-    "text": "Work in progress\nThis site is being built. The analysis, methods, limitations, and resources pages will follow.\nFor earthquake preparedness information, see PreparedBC."
+    "section": "The story",
+    "text": "The story\nThis page will tell the scenario as a scroll story, through four places: Victoria, Port Alberni, Vancouver, and Richmond. It is being built.\nIn the meantime, the map and findings pages will show the results as they are added.\nFor earthquake preparedness information, see PreparedBC."
+  },
+  {
+    "objectID": "map.html",
+    "href": "map.html",
+    "title": "Map",
+    "section": "",
+    "text": "Explore the scenario for every neighbourhood in southwest BC."
+  },
+  {
+    "objectID": "map.html#map",
+    "href": "map.html#map",
+    "title": "Map",
+    "section": "Map",
+    "text": "Map\nComing soon: one map with a switch between heavy building damage and displacement, a baseline and retrofit toggle, an address search, and a census layer to compare with."
+  },
+  {
+    "objectID": "methods.html",
+    "href": "methods.html",
+    "title": "Methods",
+    "section": "",
+    "text": "How the analysis was done, and what it can and cannot tell you."
+  },
+  {
+    "objectID": "methods.html#study-design",
+    "href": "methods.html#study-design",
+    "title": "Methods",
+    "section": "Study design",
+    "text": "Study design\nComing soon."
+  },
+  {
+    "objectID": "methods.html#data-sources",
+    "href": "methods.html#data-sources",
+    "title": "Methods",
+    "section": "Data sources",
+    "text": "Data sources\nComing soon."
+  },
+  {
+    "objectID": "methods.html#geography",
+    "href": "methods.html#geography",
+    "title": "Methods",
+    "section": "Geography",
+    "text": "Geography\nComing soon."
+  },
+  {
+    "objectID": "methods.html#measures",
+    "href": "methods.html#measures",
+    "title": "Methods",
+    "section": "Measures",
+    "text": "Measures\nComing soon."
+  },
+  {
+    "objectID": "methods.html#analysis",
+    "href": "methods.html#analysis",
+    "title": "Methods",
+    "section": "Analysis",
+    "text": "Analysis\nComing soon."
+  },
+  {
+    "objectID": "methods.html#sensitivity-analyses",
+    "href": "methods.html#sensitivity-analyses",
+    "title": "Methods",
+    "section": "Sensitivity analyses",
+    "text": "Sensitivity analyses\nComing soon."
+  },
+  {
+    "objectID": "methods.html#limitations",
+    "href": "methods.html#limitations",
+    "title": "Methods",
+    "section": "Limitations",
+    "text": "Limitations\nComing soon."
   }
 ]

@@ -1,0 +1,9 @@
+---
+title: "Map"
+---
+
+Explore the scenario for every neighbourhood in southwest BC.
+
+## Map
+
+Coming soon: one map with a switch between heavy building damage and displacement, a baseline and retrofit toggle, an address search, and a census layer to compare with.

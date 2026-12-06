@@ -1,7 +1,23 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
+    <loc>https://emmabranch.github.io/bc-cascadia-scenario/resources.html</loc>
+    <lastmod>2026-12-06T22:01:31.029Z</lastmod>
+  </url>
+  <url>
+    <loc>https://emmabranch.github.io/bc-cascadia-scenario/findings.html</loc>
+    <lastmod>2026-12-06T22:01:31.029Z</lastmod>
+  </url>
+  <url>
     <loc>https://emmabranch.github.io/bc-cascadia-scenario/index.html</loc>
-    <lastmod>2026-12-06T20:17:20.282Z</lastmod>
+    <lastmod>2026-12-06T22:01:31.029Z</lastmod>
+  </url>
+  <url>
+    <loc>https://emmabranch.github.io/bc-cascadia-scenario/map.html</loc>
+    <lastmod>2026-12-06T22:01:31.029Z</lastmod>
+  </url>
+  <url>
+    <loc>https://emmabranch.github.io/bc-cascadia-scenario/methods.html</loc>
+    <lastmod>2026-12-06T22:01:31.029Z</lastmod>
   </url>
 </urlset>

@@ -45,8 +45,14 @@ This is a scenario, not a prediction. It shows modelled shaking damage to buildi
 :::
 ::::
 
-## Work in progress
+<!-- Scroll story (Closeread) goes here: what the scenario is, then Victoria,
+     Port Alberni, Vancouver, and Richmond, then who lives where the damage is
+     greatest. Built in a later step. -->
 
-This site is being built. The analysis, methods, limitations, and resources pages will follow.
+## The story
+
+This page will tell the scenario as a scroll story, through four places: Victoria, Port Alberni, Vancouver, and Richmond. It is being built.
+
+In the meantime, the [map](map.qmd) and [findings](findings.qmd) pages will show the results as they are added.
 
 For earthquake preparedness information, see [PreparedBC](https://www2.gov.bc.ca/gov/content/safety/emergency-management/preparedbc).
