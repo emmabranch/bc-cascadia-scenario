@@ -53,7 +53,9 @@ alone  <- filter(rr, scope == "Study area", measure == "displ", group == "alone"
 lowinc <- filter(rr, scope == "Study area", measure == "displ", group == "lowinc")
 ```
 
-::::: {.hero-full .column-screen}
+<!-- Hero background: data stripes west to east across southwest BC, made by R/10_banner.R. -->
+
+::::: {.hero-full .column-screen style="background-image: url('images/banner_stripes.png');"}
 
 ```{=html}
 <img class="hero-motif" src="images/motif.svg" alt="">

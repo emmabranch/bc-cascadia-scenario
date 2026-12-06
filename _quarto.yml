@@ -10,6 +10,7 @@ project:
   resources:
     - .nojekyll
     - images/motif.svg
+    - images/banner_stripes.png
     - data/da_map.geojson
     - data/da_results.csv
     - data/results_rate_ratios.csv

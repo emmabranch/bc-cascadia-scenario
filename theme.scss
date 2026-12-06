@@ -29,6 +29,22 @@
 
 .hero-full { background-color: #00E5FF; }
 
+/* ---------- Hero stripes ----------
+   Data stripes west to east across southwest BC (images/banner_stripes.png,
+   made by R/10_banner.R). The bright cyan overlay stays strong behind the ink
+   text on the left and fades out to the right so the stripes show at full
+   colour, as on the bear site. */
+.hero-full::before {
+  background:
+    linear-gradient(100deg, rgba(var(--eb-hero-shade), 0.97) 0%, rgba(var(--eb-hero-shade), 0.93) 42%,
+                    rgba(var(--eb-hero-shade), 0.4) 66%, rgba(var(--eb-hero-shade), 0) 86%);
+}
+@media (max-width: 900px) {
+  .hero-full::before {
+    background: linear-gradient(100deg, rgba(var(--eb-hero-shade), 0.96) 0%, rgba(var(--eb-hero-shade), 0.92) 100%);
+  }
+}
+
 /* ---------- Hero title: orange with an ink outline and hard ink shadow ---------- */
 .hero-full h1 .hero-title-main {
   color: #FF7A1A;
