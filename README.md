@@ -37,6 +37,7 @@ R/03_rate_ratios.R          rate ratios with bootstrap confidence intervals
 R/04_sensitivity.R          sensitivity analyses for the rate ratios
 R/rr_functions.R            shared functions for R/03 and R/04
 R/05_map_data.R             simplified DA boundaries with results, for the web map
+R/06_extra_analyses.R       day vs night deaths, concentration indices, older housing
 data/                       processed outputs (committed)
 data-raw/                   downloaded inputs (not committed)
 ```

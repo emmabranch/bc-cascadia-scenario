@@ -65,8 +65,10 @@ estimate <- function(g, c, top, m, idx) {
 # top_col:   column of da with the most-affected flag (held fixed in resampling,
 #            because it comes from the scenario, not from sampling)
 # DAs are resampled with replacement; percentile intervals.
-run_rr <- function(da, group_key, measure, top_col, n_boot = 2000) {
-  grp  <- make_groups(da)[[group_key]]
+# grp:       optional; a list(label, comparison, g, c) for a group that is not
+#            in make_groups() (used for older housing in R/06)
+run_rr <- function(da, group_key, measure, top_col, n_boot = 2000,
+                   grp = make_groups(da)[[group_key]]) {
   keep <- !is.na(grp$g) & !is.na(grp$c) & grp$c >= 0 & !is.na(da[[measure]])
   g <- grp$g[keep]; c <- grp$c[keep]; top <- da[[top_col]][keep]; m <- da[[measure]][keep]
   n <- length(g)

@@ -42,8 +42,8 @@ nrcan_path <- file.path("/vsizip", nrcan_zip, nrcan_gpkg)
 # people in civic and commercial buildings; with all types, displaced residents
 # never exceed night-time occupants in any settled area.
 asset_occ <- read_csv(nrcan_consequences_csv,
-                      col_select = c(asset_ref, occupants_night),
-                      col_types = cols(asset_ref = col_character(), occupants_night = col_double()))
+                      col_select = c(asset_ref, occupants_day, occupants_night),
+                      col_types = cols(asset_ref = col_character(), .default = col_double()))
 asset_sa  <- read_csv(nrcan_dmgbyasset_csv,
                       col_select = c(asset_id, sauid),
                       col_types = cols(.default = col_character()))
@@ -52,7 +52,9 @@ stopifnot(nrow(asset_occ) == nrow(asset_sa), setequal(asset_occ$asset_ref, asset
 occ_sa <- asset_sa |>
   inner_join(asset_occ, by = c("asset_id" = "asset_ref")) |>
   group_by(Sauid = sauid) |>
-  summarise(occ_night = sum(occupants_night), .groups = "drop")
+  summarise(occ_night = sum(occupants_night),
+            occ_day   = sum(occupants_day),  # for the day vs night comparison (R/06)
+            .groups = "drop")
 
 sum(occ_sa$occ_night)  # expect about 4.65 million (all BC; close to the 2016 Census population)
 
@@ -62,7 +64,7 @@ sa <- st_read(nrcan_path, layer = nrcan_layer, quiet = TRUE) |>
   select(Sauid, dauid, ername, all_of(unname(scenario_vars)))
 
 nrow(sa)  # expect 27,189 settled areas (all of BC)
-stopifnot(!anyNA(sa$occ_night))
+stopifnot(!anyNA(sa$occ_night), !anyNA(sa$occ_day))
 # Displaced residents should never exceed night-time occupants
 stopifnot(all(sa$sCt_Res90_b0 <= sa$occ_night + 1e-6))
 

@@ -69,6 +69,7 @@ scenario_vars <- c(
   injury_sev_night = "sCt_CasNightL3_b0", # critical injuries and entrapments, nighttime
   loss_asset      = "sLt_Asset_b0",      # asset loss, dollars
   occ_night       = "occ_night",         # NRCan night-time occupants (summed from the asset files in R/01)
+  occ_day         = "occ_day",           # NRCan daytime occupants (same source)
   # Retrofit variant (_r1)
   r1_bldg_none      = "sDt_None_r1",
   r1_bldg_slight    = "sDt_Slight_r1",
