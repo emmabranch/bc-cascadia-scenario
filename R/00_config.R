@@ -33,6 +33,11 @@ gaf_csv <- "2021_92-151_X.csv"
 # Statistics Canada, 2021 Census Profile, BC dissemination areas (98-401-X2021006)
 census_zip <- "data-raw/census_profile_bc.zip"
 
+# Statistics Canada, 2021 dissemination area cartographic boundary file
+# (clipped to the shoreline), English, shapefile
+# Source: https://www12.statcan.gc.ca/census-recensement/2021/geo/sip-pis/boundary-limites/files-fichiers/lda_000b21a_e.zip
+da_boundary_zip <- "data-raw/lda_000b21a_e.zip"
+
 # -----------------------------------------------------------------------------
 # Study area: southwest BC, defined as two census economic regions (2021)
 # They hold about 99% of the buildings with complete damage in the scenario.
@@ -103,3 +108,10 @@ census_ids <- c(
 # -----------------------------------------------------------------------------
 scenario_da2021_file <- "data/scenario_da2021.csv"
 da_analysis_file     <- "data/da_analysis.csv"
+da_map_file          <- "data/da_map.geojson"  # for the website (R/05)
+
+# -----------------------------------------------------------------------------
+# Map and story settings
+# -----------------------------------------------------------------------------
+simplify_keep <- 0.1   # share of boundary vertices kept for the web map (R/05)
+story_places <- c("Victoria", "Port Alberni", "Vancouver", "Richmond")  # scroll story (Em, 2026-12-06)

@@ -20,7 +20,7 @@ Draft. The project:
 ## Data and licences
 
 - **Earthquake scenario:** Natural Resources Canada, National Earthquake Scenario Catalogue, scenario "Cascadia Interface Best Fault, Magnitude 9.0" (SIM9p0_CascadiaInterfaceBestFault), release v1.2.2, settled-area indicators. [GitHub](https://github.com/OpenDRR/earthquake-scenarios) · [Open Government Portal](https://open.canada.ca/data/en/dataset/26c57e53-2646-491b-b385-5813b23d8a96). Contains information licensed under the [Open Government Licence – Canada](https://open.canada.ca/en/open-government-licence-canada).
-- **Census:** Statistics Canada, 2021 Census Profile for dissemination areas (98-401-X2021006); Correspondence Files (92-156-X), 2021 edition; Geographic Attribute File (92-151-X), 2021 edition. Used under the [Statistics Canada Open Licence](https://www.statcan.gc.ca/en/reference/licence).
+- **Census:** Statistics Canada, 2021 Census Profile for dissemination areas (98-401-X2021006); Correspondence Files (92-156-X), 2021 edition; Geographic Attribute File (92-151-X), 2021 edition; 2021 dissemination area cartographic boundary file. Used under the [Statistics Canada Open Licence](https://www.statcan.gc.ca/en/reference/licence).
 - **Code:** MIT licence (see [LICENSE](LICENSE)).
 
 Please cite the scenario catalogue as requested by NRCan:
@@ -36,6 +36,7 @@ R/02_census_join.R          2021 Census Profile indicators joined to the scenari
 R/03_rate_ratios.R          rate ratios with bootstrap confidence intervals
 R/04_sensitivity.R          sensitivity analyses for the rate ratios
 R/rr_functions.R            shared functions for R/03 and R/04
+R/05_map_data.R             simplified DA boundaries with results, for the web map
 data/                       processed outputs (committed)
 data-raw/                   downloaded inputs (not committed)
 ```
@@ -48,6 +49,7 @@ data-raw/                   downloaded inputs (not committed)
    - `2021_92-156-X_DA_AD.zip` (Dissemination Areas, 2021) from [92-156-X](https://www150.statcan.gc.ca/n1/en/catalogue/92-156-X)
    - `2021_92-151_X.zip` (CSV, 2021) from [92-151-X](https://www150.statcan.gc.ca/n1/en/catalogue/92-151-X)
    - the 2021 Census Profile for BC dissemination areas (98-401-X2021006, CSV), saved as `census_profile_bc.zip`
+   - `lda_000b21a_e.zip`, the 2021 dissemination area cartographic boundary file (English, shapefile), from [StatCan's boundary files page](https://www12.statcan.gc.ca/census-recensement/2021/geo/sip-pis/boundary-limites/index2021-eng.cfm)
 2. Open `bc-cascadia-scenario.Rproj` in RStudio and run `renv::restore()`.
 3. Run the scripts in `R/` in order.
 
