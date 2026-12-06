@@ -15,6 +15,11 @@ nrcan_zip  <- "data-raw/dsra_SIM9p0_CascadiaInterfaceBestFault_indicators_s.zip"
 nrcan_gpkg <- "dsra_sim9p0_cascadiainterfacebestfault_indicators_s.gpkg"  # file inside the zip
 nrcan_layer <- "dsra_sim9p0_cascadiainterfacebestfault_indicators_s"
 
+# NRCan per-building (asset) files from the same release, baseline (b0).
+# Used only for night-time occupants, the displacement-rate denominator.
+nrcan_consequences_csv <- "data-raw/s_consequences_SIM9p0_CascadiaInterfaceBestFault_b0_317_b.csv"
+nrcan_dmgbyasset_csv   <- "data-raw/s_dmgbyasset_SIM9p0_CascadiaInterfaceBestFault_b0_317_b.csv"
+
 # Statistics Canada, Correspondence Files (92-156-X), 2021 edition:
 # one row per 2021 dissemination block (DB), with its 2021 DA and 2016 DA
 corr_zip <- "data-raw/2021_92-156-X_DA_AD.zip"
@@ -36,11 +41,17 @@ study_eruid <- c("5910",  # Vancouver Island and Coast
                  "5920")  # Lower Mainland--Southwest
 
 # -----------------------------------------------------------------------------
-# Scenario fields used (baseline building stock, suffix _b0).
-# The _r1 fields are NRCan's retrofit variant and are not used here.
-# All are counts or dollar amounts, so they can be split and summed.
+# Scenario fields used. Suffix _b0 = baseline building stock (main results);
+# _r1 = NRCan's retrofit variant (used for the retrofit comparison and a
+# sensitivity analysis). All are counts or dollar amounts, so they can be split
+# and summed. The five damage states (none to complete) add up to the number of
+# modelled buildings; collapse is a subset of complete damage.
 # -----------------------------------------------------------------------------
 scenario_vars <- c(
+  bldg_none       = "sDt_None_b0",       # buildings with no damage
+  bldg_slight     = "sDt_Slight_b0",     # slight damage
+  bldg_moderate   = "sDt_Moderate_b0",   # moderate damage
+  bldg_extensive  = "sDt_Extensive_b0",  # extensive damage
   bldg_complete   = "sDt_Complete_b0",   # buildings with complete damage (NRCan "red-tagged")
   bldg_collapse   = "sDt_Collapse_b0",   # collapsed buildings (a subset of complete damage)
   res_disrupt_3d  = "sCt_Res3_b0",       # residents disrupted after 3 days
@@ -50,7 +61,18 @@ scenario_vars <- c(
   deaths_day      = "sCt_CasDayL4_b0",   # deaths, daytime event (NRCan headline)
   deaths_night    = "sCt_CasNightL4_b0", # deaths, nighttime event
   injury_sev_day  = "sCt_CasDayL3_b0",   # critical injuries and entrapments, daytime
-  loss_asset      = "sLt_Asset_b0"       # asset loss, dollars
+  injury_sev_night = "sCt_CasNightL3_b0", # critical injuries and entrapments, nighttime
+  loss_asset      = "sLt_Asset_b0",      # asset loss, dollars
+  occ_night       = "occ_night",         # NRCan night-time occupants (summed from the asset files in R/01)
+  # Retrofit variant (_r1)
+  r1_bldg_none      = "sDt_None_r1",
+  r1_bldg_slight    = "sDt_Slight_r1",
+  r1_bldg_moderate  = "sDt_Moderate_r1",
+  r1_bldg_extensive = "sDt_Extensive_r1",
+  r1_bldg_complete  = "sDt_Complete_r1",
+  r1_res_displ_90d  = "sCt_Res90_r1",
+  r1_deaths_day     = "sCt_CasDayL4_r1",
+  r1_deaths_night   = "sCt_CasNightL4_r1"
 )
 
 # -----------------------------------------------------------------------------

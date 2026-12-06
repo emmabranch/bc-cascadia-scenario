@@ -32,14 +32,17 @@ Please cite the scenario catalogue as requested by NRCan:
 ```
 R/00_config.R               file paths, study area, scenario fields, census IDs
 R/01_scenario_to_da2021.R   scenario results from 2016 DAs to 2021 DAs
+R/02_census_join.R          2021 Census Profile indicators joined to the scenario
+R/03_rate_ratios.R          rate ratios with bootstrap confidence intervals
 data/                       processed outputs (committed)
 data-raw/                   downloaded inputs (not committed)
 ```
 
 ## How to reproduce
 
-1. Download these files into `data-raw/` (keep them zipped):
+1. Download these files into `data-raw/` (leave the zip files zipped):
    - `dsra_SIM9p0_CascadiaInterfaceBestFault_indicators_s.zip` from the [v1.2.2 release](https://github.com/OpenDRR/earthquake-scenarios/releases/tag/v1.2.2)
+   - `s_consequences_SIM9p0_CascadiaInterfaceBestFault_b0_317_b.csv` and `s_dmgbyasset_SIM9p0_CascadiaInterfaceBestFault_b0_317_b.csv` (per-building results, used for night-time occupants) from the same release
    - `2021_92-156-X_DA_AD.zip` (Dissemination Areas, 2021) from [92-156-X](https://www150.statcan.gc.ca/n1/en/catalogue/92-156-X)
    - `2021_92-151_X.zip` (CSV, 2021) from [92-151-X](https://www150.statcan.gc.ca/n1/en/catalogue/92-151-X)
    - the 2021 Census Profile for BC dissemination areas (98-401-X2021006, CSV), saved as `census_profile_bc.zip`
