@@ -151,7 +151,7 @@ The concentration index summarizes each curve in one number, from −1 to 1. Neg
 
 ## Day and night
 
-NRCan models the same earthquake at two times of day. Many more people would die in a daytime earthquake than at night. This is consistent with more people being in larger non-wood buildings such as offices, shops, and schools during the day, and at home in wood-frame houses at night (verify against NRCan's documentation).
+NRCan models the same earthquake at two times of day, placing people in buildings by time of day as in FEMA's Hazus method (daytime 9 a.m. to 5 p.m., night-time 7 p.m. to 7 a.m.). In the model, about four in five daytime occupants are in non-residential buildings such as offices, shops, and schools, and 96% of daytime deaths happen there. At night, almost everyone is at home.
 
 :::: {.stat-row}
 ::: {.stat-box}
@@ -171,7 +171,7 @@ NRCan models the same earthquake at two times of day. Many more people would die
 :::
 ::::
 
-The gap is smallest in Victoria (rate ratio `r f1(dn$rr[dn$area == "Victoria"])`), where the night-time death rate is among the highest in the study area. This fits a city with many older homes (verify against building types).
+The gap is smallest in Victoria (rate ratio `r f1(dn$rr[dn$area == "Victoria"])`), where the night-time death rate is among the highest in the study area. In NRCan's model, about half of Victoria's night-time occupants are in buildings designed before seismic codes applied (pre-code), compared with under one in five across the study area.
 
 ::: {.callout-note collapse="true" appearance="simple"}
 ## By municipality
@@ -193,7 +193,7 @@ dn |>
 
 ## What retrofitting would change
 
-NRCan also runs the scenario with older buildings upgraded to a higher seismic design level. This is a model comparison, not a costed plan.
+NRCan also runs the scenario with every building below moderate seismic code raised to moderate code (buildings with a post-disaster role, such as hospitals, to high code; unreinforced masonry only to low code). This is a model comparison, not a costed plan.
 
 :::: {.stat-row}
 ::: {.stat-box}

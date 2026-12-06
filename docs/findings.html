@@ -394,7 +394,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 <section id="day-and-night" class="level2">
 <h2 class="anchored" data-anchor-id="day-and-night">Day and night</h2>
-<p>NRCan models the same earthquake at two times of day. Many more people would die in a daytime earthquake than at night. This is consistent with more people being in larger non-wood buildings such as offices, shops, and schools during the day, and at home in wood-frame houses at night (verify against NRCan’s documentation).</p>
+<p>NRCan models the same earthquake at two times of day, placing people in buildings by time of day as in FEMA’s Hazus method (daytime 9 a.m. to 5 p.m., night-time 7 p.m. to 7 a.m.). In the model, about four in five daytime occupants are in non-residential buildings such as offices, shops, and schools, and 96% of daytime deaths happen there. At night, almost everyone is at home.</p>
 <div class="stat-row">
 <div class="stat-box">
 <p><span class="num">98</span></p>
@@ -409,7 +409,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p><span class="lab">rate ratio, day vs night (95% CI 4.3 to 4.8)</span></p>
 </div>
 </div>
-<p>The gap is smallest in Victoria (rate ratio 1.8), where the night-time death rate is among the highest in the study area. This fits a city with many older homes (verify against building types).</p>
+<p>The gap is smallest in Victoria (rate ratio 1.8), where the night-time death rate is among the highest in the study area. In NRCan’s model, about half of Victoria’s night-time occupants are in buildings designed before seismic codes applied (pre-code), compared with under one in five across the study area.</p>
 <div class="callout callout-style-simple callout-note callout-titled">
 <div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-1-contents" aria-controls="callout-1" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
@@ -637,7 +637,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 <section id="what-retrofitting-would-change" class="level2">
 <h2 class="anchored" data-anchor-id="what-retrofitting-would-change">What retrofitting would change</h2>
-<p>NRCan also runs the scenario with older buildings upgraded to a higher seismic design level. This is a model comparison, not a costed plan.</p>
+<p>NRCan also runs the scenario with every building below moderate seismic code raised to moderate code (buildings with a post-disaster role, such as hospitals, to high code; unreinforced masonry only to low code). This is a model comparison, not a costed plan.</p>
 <div class="stat-row">
 <div class="stat-box">
 <p><span class="num">576,509 → 179,328</span></p>

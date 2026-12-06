@@ -11,11 +11,16 @@
 # differences between two model runs, not estimates from a sample, so no
 # confidence intervals are given.
 #
-# Which buildings are "upgraded"? NRCan's per-building files keep the same
-# design-level labels in both runs, so upgraded buildings are identified as
-# those whose modelled damage probabilities differ between the baseline and
-# retrofit runs (verify against NRCan's retrofit documentation). In the study
-# area these are almost all pre-code buildings plus some low-code buildings.
+# Which buildings are "upgraded"? In NRCan's retrofit run, every building below
+# moderate seismic code is raised to moderate code; buildings with a
+# post-disaster function go to high code; unreinforced masonry can only reach
+# low code (Hobbs, Journeay, and Rotheram 2021, GSC Open File 8806, section 2).
+# The per-building files keep the same design-level labels in both runs, so
+# upgraded buildings are identified as those whose modelled damage
+# probabilities differ between the baseline and retrofit runs. In the study
+# area these are almost all pre-code buildings, most low-code buildings, and a
+# few moderate- and high-code buildings (likely post-disaster buildings raised
+# to high code), which matches that description.
 # A building that is upgraded but has no damage in either run would be missed;
 # such buildings make no difference to the outcomes avoided. As a sensitivity
 # analysis, all pre-code buildings are counted as upgraded instead.

@@ -165,34 +165,120 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
-<p>How the analysis was done, and what it can and cannot tell you.</p>
+<p>How the analysis was done, and what it can and cannot tell you. The code for every step is on <a href="https://github.com/emmabranch/bc-cascadia-scenario">GitHub</a>.</p>
 <section id="study-design" class="level2">
 <h2 class="anchored" data-anchor-id="study-design">Study design</h2>
-<p>Coming soon.</p>
+<p>This is an ecological, cross-sectional analysis of one earthquake scenario. The unit of analysis is the 2021 census dissemination area (DA), a small area of about 400 to 700 people, called a “neighbourhood” elsewhere on this site. The question is descriptive: are some population groups more likely than others to live in the neighbourhoods where the scenario’s modelled damage is greatest? No causal question is asked, and no results are adjusted for other characteristics.</p>
 </section>
 <section id="data-sources" class="level2">
 <h2 class="anchored" data-anchor-id="data-sources">Data sources</h2>
-<p>Coming soon.</p>
+<ul>
+<li><strong>Earthquake scenario.</strong> Natural Resources Canada (NRCan), National Earthquake Scenario Catalogue, “Cascadia Interface Best Fault, Magnitude 9.0”, release v1.2.2. Settled-area indicators, plus the per-building files for occupants and for the retrofit comparison. The scenario combines ground shaking from the 2020 Canadian Seismic Hazard Model, a national model of buildings and the people in them, a national soil model, and FEMA Hazus damage functions (<a href="https://doi.org/10.4095/328364">Hobbs, Journeay, and Rotheram, 2021</a>). Open Government Licence – Canada.</li>
+<li><strong>Census.</strong> Statistics Canada, 2021 Census Profile for dissemination areas (98-401-X2021006), the 2021 Correspondence Files (92-156-X), the 2021 Geographic Attribute File (92-151-X), and the 2021 dissemination area cartographic boundary file. Statistics Canada Open Licence.</li>
+</ul>
 </section>
 <section id="geography" class="level2">
 <h2 class="anchored" data-anchor-id="geography">Geography</h2>
-<p>Coming soon.</p>
+<p><strong>Study area.</strong> Two 2021 census economic regions, Vancouver Island and Coast, and Lower Mainland–Southwest. Together they hold about 99% of the buildings with complete damage in the scenario. The study area has 5,748 DAs and 3,914,360 residents.</p>
+<p><strong>From NRCan’s areas to 2021 neighbourhoods.</strong> NRCan reports results for settled areas, each tagged with a 2016 DA. Settled areas were summed to 2016 DAs, then moved to 2021 DAs with Statistics Canada’s correspondence file. Most DAs did not change between censuses. Where a 2016 DA was split or redrawn, its results were shared among the 2021 DAs it overlaps in proportion to their 2021 population (or dwellings, or land area, where a DA had no population). This assumes damage and casualties are spread evenly across residents within a changed DA; a sensitivity analysis checks it. Totals were checked to be the same before and after.</p>
+<p><strong>Analysed neighbourhoods.</strong> 147 DAs (1,316 residents) have no scenario results, and a few have no residents. The analysis includes 5,584 DAs with 3,913,044 residents. Census values suppressed by Statistics Canada are left out of the analyses that use them.</p>
 </section>
 <section id="measures" class="level2">
 <h2 class="anchored" data-anchor-id="measures">Measures</h2>
-<p>Coming soon.</p>
+<p><strong>Damage measures.</strong> Two measures were chosen in advance as main results:</p>
+<ul>
+<li><strong>Heavy building damage:</strong> buildings with extensive or complete damage, as a share of all modelled buildings in the DA. Damage states follow FEMA Hazus.</li>
+<li><strong>Displacement:</strong> residents still displaced from their homes 90 days after the earthquake, per 1,000 of NRCan’s night-time occupants in the DA. NRCan’s own occupant count is used as the denominator so that numerator and denominator come from the same model. NRCan’s displacement counts include a small number of people in non-residential buildings, so all night-time occupants are used, not only residents of homes.</li>
+</ul>
+<p><strong>Most affected neighbourhoods.</strong> DAs were ranked from most to least affected on each measure, and the top fifth was defined by population, so that it holds about 20% of residents. For results by region, the top fifth was defined within each region.</p>
+<p><strong>Population groups.</strong> From the 2021 Census Profile, each with a comparison group:</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Group</th>
+<th>Comparison group</th>
+<th>Census denominator</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Renter households</td>
+<td>Owner households</td>
+<td>Private households by tenure (25% sample)</td>
+</tr>
+<tr class="even">
+<td>In low income (LIM-AT)</td>
+<td>Not in low income</td>
+<td>Population in private households</td>
+</tr>
+<tr class="odd">
+<td>Age 65 and over</td>
+<td>Age 15 to 64</td>
+<td>Total population by age</td>
+</tr>
+<tr class="even">
+<td>Age 0 to 14</td>
+<td>Age 15 to 64</td>
+<td>Total population by age</td>
+</tr>
+<tr class="odd">
+<td>One-person households</td>
+<td>All other households</td>
+<td>Private households by size</td>
+</tr>
+<tr class="even">
+<td>No knowledge of English or French</td>
+<td>Knows English or French</td>
+<td>Population by knowledge of official languages</td>
+</tr>
+</tbody>
+</table>
 </section>
 <section id="analysis" class="level2">
 <h2 class="anchored" data-anchor-id="analysis">Analysis</h2>
-<p>Coming soon.</p>
+<p><strong>Rate ratios.</strong> For each group, the rate ratio is the share of the group living in the most affected fifth of DAs divided by the same share for its comparison group. A rate ratio of 2 means the group is twice as likely to live there. Rate ratios are unadjusted (crude). Each group is compared separately, so the results describe who lives where, not why.</p>
+<p><strong>Ratios of means.</strong> As a check that uses every DA rather than a cut-off, the population-weighted mean of each measure for the group was divided by the same mean for its comparison group.</p>
+<p><strong>Confidence intervals.</strong> 95% confidence intervals come from a cluster bootstrap over DAs (2,000 resamples, percentile intervals), with the most-affected flag held fixed. They describe variation between areas only. They do not include uncertainty in NRCan’s models of shaking, buildings, or damage, which is likely larger.</p>
+<p><strong>Concentration curves and indices.</strong> Residents were ranked from the most to the least disadvantaged DA (by % low income, and separately by % renter households), and their cumulative share of each measure was plotted against their cumulative share of the population. The concentration index summarizes the curve, from −1 to 1; negative values mean the burden falls more on disadvantaged areas. The Gini coefficient uses the same method with residents ranked by the measure itself.</p>
+<p><strong>Day and night.</strong> NRCan models the scenario at two times of day, placing people in buildings by time of day as in Hazus (daytime 9 a.m. to 5 p.m., night-time 7 p.m. to 7 a.m.). Death rates per 100,000 occupants were compared as a rate ratio, day to night, for the study area and for each municipality with at least 20 daytime deaths.</p>
+<p><strong>Retrofit comparison.</strong> NRCan’s retrofit run raises every building below moderate seismic code to moderate code. Buildings with a post-disaster function, such as hospitals, go to high code, and unreinforced masonry can only reach low code (<a href="https://doi.org/10.4095/328364">Hobbs, Journeay, and Rotheram, 2021</a>). Buildings were counted as upgraded if their modelled damage differs between the two runs. The “number needed to treat” is buildings upgraded per resident kept from displacement, or per daytime death avoided. These are differences between two model runs, so no confidence intervals are given.</p>
 </section>
 <section id="sensitivity-analyses" class="level2">
 <h2 class="anchored" data-anchor-id="sensitivity-analyses">Sensitivity analyses</h2>
-<p>Coming soon.</p>
+<p>Each sensitivity analysis changes one choice and repeats the study-area rate ratios:</p>
+<ul>
+<li>complete damage only, instead of extensive or complete;</li>
+<li>the most affected tenth of residents, instead of the fifth;</li>
+<li>NRCan’s retrofit run, instead of the baseline;</li>
+<li>only DAs whose boundaries did not change between 2016 and 2021, so no results were shared out;</li>
+<li>only DAs with no census data quality flag;</li>
+<li>2021 census population as the displacement denominator, instead of NRCan’s occupants;</li>
+<li>only DAs where NRCan’s population and the 2021 census agree within 25%.</li>
+</ul>
+<p>The direction of every rate ratio is the same in every analysis. In the last one, the results for older adults and for language lose statistical significance. Full results are on the <a href="./findings.html#how-robust-are-the-results">Findings</a> page. As a check on the model rather than an equity finding, homes built in 1980 or earlier are more likely to be in the most affected DAs, as expected, because NRCan’s model uses building age.</p>
 </section>
 <section id="limitations" class="level2">
 <h2 class="anchored" data-anchor-id="limitations">Limitations</h2>
-<p>Coming soon.</p>
+<ul>
+<li><strong>A scenario, not a prediction.</strong> The results describe one credible earthquake, not what will happen. Another Cascadia rupture, or a different time of year or day, would give different numbers.</li>
+<li><strong>Shaking only.</strong> NRCan’s scenario covers shaking damage to buildings and the people in them. It does not include aftershocks, liquefaction, landslides, tsunami, or fire following the earthquake, damage to infrastructure such as roads, bridges, pipes, and power lines, or land subsidence. In low-lying areas such as Richmond and Delta, and on the outer coast, these could change the picture considerably.</li>
+<li><strong>Typical buildings, not real ones.</strong> NRCan’s building model assigns typical buildings to areas from land use, census data, and building age. It represents typical conditions in an area and, as NRCan notes, should not be used for any individual building or property.</li>
+<li><strong>Two population sources.</strong> NRCan’s model is based on 2016-era data. Its night-time population in the study area is 3,631,937, compared with 3,913,044 residents in the 2021 census. In 2,406 DAs the two differ by more than 25%. A sensitivity analysis restricted to DAs where they agree gives the same main results.</li>
+<li><strong>Areas, not people.</strong> All results are ecological. A rate ratio of 2 for renters means renters are more likely to live in the most affected neighbourhoods, not that any renter’s building is more likely to be damaged. Within a neighbourhood, renters and owners may live in very different buildings.</li>
+<li><strong>Crude comparisons.</strong> The groups overlap (for example, many people who live alone are also renters or older adults), and the rate ratios are not adjusted for one another. They should not be read as independent effects.</li>
+<li><strong>Boundary changes.</strong> For the minority of DAs that changed between 2016 and 2021, results were shared out by population, which assumes damage is spread evenly within the old DA.</li>
+<li><strong>Census suppression.</strong> Some small DAs have suppressed census values and are left out of the analyses that use them, mostly in rural areas and First Nations reserves. Results there are less certain.</li>
+<li><strong>Uncertainty.</strong> Confidence intervals cover variation between areas only. The larger uncertainty in the earthquake, building, and damage models is not quantified here.</li>
+</ul>
+</section>
+<section id="software" class="level2">
+<h2 class="anchored" data-anchor-id="software">Software</h2>
+<p>R (dplyr, readr, tidyr, purrr, sf, rmapshaper), Quarto, Observable Plot, and Leaflet. The analysis scripts are in the <code>R/</code> folder of the <a href="https://github.com/emmabranch/bc-cascadia-scenario">repository</a>, numbered in the order they run.</p>
 
 
 </section>
