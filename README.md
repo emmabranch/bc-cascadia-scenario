@@ -38,6 +38,7 @@ R/04_sensitivity.R          sensitivity analyses for the rate ratios
 R/rr_functions.R            shared functions for R/03 and R/04
 R/05_map_data.R             simplified DA boundaries with results, for the web map
 R/06_extra_analyses.R       day vs night deaths, concentration indices, older housing
+R/07_retrofit_nnt.R         retrofit "number needed to treat"
 data/                       processed outputs (committed)
 data-raw/                   downloaded inputs (not committed)
 ```
@@ -46,7 +47,7 @@ data-raw/                   downloaded inputs (not committed)
 
 1. Download these files into `data-raw/` (leave the zip files zipped):
    - `dsra_SIM9p0_CascadiaInterfaceBestFault_indicators_s.zip` from the [v1.2.2 release](https://github.com/OpenDRR/earthquake-scenarios/releases/tag/v1.2.2)
-   - `s_consequences_SIM9p0_CascadiaInterfaceBestFault_b0_317_b.csv` and `s_dmgbyasset_SIM9p0_CascadiaInterfaceBestFault_b0_317_b.csv` (per-building results, used for night-time occupants) from the same release
+   - `s_consequences_SIM9p0_CascadiaInterfaceBestFault_b0_317_b.csv`, `s_dmgbyasset_SIM9p0_CascadiaInterfaceBestFault_b0_317_b.csv`, and `s_dmgbyasset_SIM9p0_CascadiaInterfaceBestFault_r1_318_b.csv` (per-building results, used for occupants and for finding retrofitted buildings) from the same release
    - `2021_92-156-X_DA_AD.zip` (Dissemination Areas, 2021) from [92-156-X](https://www150.statcan.gc.ca/n1/en/catalogue/92-156-X)
    - `2021_92-151_X.zip` (CSV, 2021) from [92-151-X](https://www150.statcan.gc.ca/n1/en/catalogue/92-151-X)
    - the 2021 Census Profile for BC dissemination areas (98-401-X2021006, CSV), saved as `census_profile_bc.zip`

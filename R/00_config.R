@@ -19,6 +19,8 @@ nrcan_layer <- "dsra_sim9p0_cascadiainterfacebestfault_indicators_s"
 # Used only for night-time occupants, the displacement-rate denominator.
 nrcan_consequences_csv <- "data-raw/s_consequences_SIM9p0_CascadiaInterfaceBestFault_b0_317_b.csv"
 nrcan_dmgbyasset_csv   <- "data-raw/s_dmgbyasset_SIM9p0_CascadiaInterfaceBestFault_b0_317_b.csv"
+# Retrofit (r1) damage by building, used only to find upgraded buildings (R/07)
+nrcan_dmgbyasset_r1_csv <- "data-raw/s_dmgbyasset_SIM9p0_CascadiaInterfaceBestFault_r1_318_b.csv"
 
 # Statistics Canada, Correspondence Files (92-156-X), 2021 edition:
 # one row per 2021 dissemination block (DB), with its 2021 DA and 2016 DA
