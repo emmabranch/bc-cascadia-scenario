@@ -63,3 +63,23 @@ html { scroll-padding-top: 70px; }
 // Wide tables inside fold-out sections scroll sideways on phones
 .callout-body-container { overflow-x: auto; }
 .callout-body-container table { min-width: 36rem; }
+
+// ---- Map page ---------------------------------------------------------------
+.scenario-map { height: 70vh; min-height: 420px; width: 100%; border: 2px solid #111111; box-shadow: 6px 6px 0 #111111; margin: 0.5rem 0 1rem; }
+.leaflet-container { font-family: inherit; background: #F3EEE3; }
+.map-card { font-size: 0.88rem; line-height: 1.4; }
+.map-card p { margin: 0.35rem 0; }
+.map-card-place { font-weight: 800; font-size: 1.05rem; }
+.map-card-id { color: #5A544A; font-size: 0.78rem; }
+.map-card-alt { color: #5A544A; }
+.map-card-flag { color: #00737D; font-weight: 700; }
+.map-card-census { color: #3a352d; font-size: 0.8rem; border-top: 1px solid #DCD4C4; padding-top: 0.35rem; margin-top: 0.4rem; }
+.map-legend { font-size: 0.82rem; margin-bottom: 0.5rem; }
+.map-legend-title { font-weight: 700; margin-bottom: 0.25rem; }
+.map-legend-row { display: flex; flex-wrap: wrap; gap: 0.3rem 0.9rem; }
+.map-legend-item { display: inline-flex; align-items: center; gap: 0.3rem; }
+.map-legend i { display: inline-block; width: 1.1rem; height: 1.1rem; border: 1px solid #111111; }
+.map-legend-note, .small-note { color: #5A544A; font-size: 0.78rem; }
+.map-legend-biv { display: flex; gap: 1rem; align-items: center; }
+.map-biv-grid { display: grid; grid-template-columns: repeat(3, 1.4rem); gap: 0; flex: none; }
+.map-biv-grid i { width: 1.4rem; height: 1.4rem; border: 0.5px solid #111111; }

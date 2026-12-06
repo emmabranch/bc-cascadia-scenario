@@ -10,6 +10,7 @@ project:
   resources:
     - .nojekyll
     - images/motif.svg
+    - data/da_map.geojson
 
 website:
   title: "The Big One, Block by Block"

@@ -26,6 +26,41 @@ ul.task-list li input[type="checkbox"] {
   margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
   vertical-align: middle;
 }
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
 </style>
 
 
@@ -49,9 +84,9 @@ ul.task-list li input[type="checkbox"] {
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-06df27c8158acedd5d263560cd4ba62e.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-14262d42dd18b7ac7aa1599272a70cad.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="site_libs/bootstrap/bootstrap-dark-028c52e852ab6cc64fc6030acbea06d5.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="light">
-<link href="site_libs/bootstrap/bootstrap-14262d42dd18b7ac7aa1599272a70cad.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-b8dc9771c3237224e6a5c14d9b57b88f.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-b0da2d8dc16985d8afa6e8e06471cca2.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-b8dc9771c3237224e6a5c14d9b57b88f.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -79,6 +114,8 @@ ul.task-list li input[type="checkbox"] {
     "search-label": "Search"
   }
 }</script>
+<script type="module" src="site_libs/quarto-ojs/quarto-ojs-runtime.js"></script>
+<link href="site_libs/quarto-ojs/quarto-ojs.css" rel="stylesheet">
 
 
 </head>
@@ -144,7 +181,7 @@ ul.task-list li input[type="checkbox"] {
 <!-- margin-sidebar -->
     
 <!-- main -->
-<main class="content" id="quarto-document-content" tabindex="-1">
+<main class="content page-columns page-full" id="quarto-document-content" tabindex="-1">
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
@@ -165,13 +202,454 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
-<p>Explore the scenario for every neighbourhood in southwest BC.</p>
-<section id="map" class="level2">
-<h2 class="anchored" data-anchor-id="map">Map</h2>
-<p>Coming soon: one map with a switch between heavy building damage and displacement, a baseline and retrofit toggle, an address search, and a census layer to compare with.</p>
+<p>Explore the scenario for every neighbourhood (2021 census dissemination area) in southwest BC. Click a neighbourhood, or search for an address, to see its numbers in plain language. These are model estimates for an area, not for any one building.</p>
+<div id="map-controls" class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code hidden" id="cb1" data-startfrom="9" data-source-offset="-0"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 8;"><span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> {eb} <span class="im">from</span> <span class="st">"./js/eb_charts.js"</span></span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>viewof measure <span class="op">=</span> Inputs<span class="op">.</span><span class="fu">radio</span>(</span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>  <span class="kw">new</span> <span class="bu">Map</span>([[<span class="st">"Heavy building damage"</span><span class="op">,</span> <span class="st">"heavy"</span>]<span class="op">,</span> [<span class="st">"Displaced at 90 days"</span><span class="op">,</span> <span class="st">"displ"</span>]])<span class="op">,</span></span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>  {<span class="dt">value</span><span class="op">:</span> <span class="st">"displ"</span><span class="op">,</span> <span class="dt">label</span><span class="op">:</span> <span class="st">"Show"</span>})</span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a>viewof variant <span class="op">=</span> Inputs<span class="op">.</span><span class="fu">radio</span>(</span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a>  <span class="kw">new</span> <span class="bu">Map</span>([[<span class="st">"As built"</span><span class="op">,</span> <span class="st">"base"</span>]<span class="op">,</span> [<span class="st">"With retrofits"</span><span class="op">,</span> <span class="st">"retro"</span>]])<span class="op">,</span></span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a>  {<span class="dt">value</span><span class="op">:</span> <span class="st">"base"</span><span class="op">,</span> <span class="dt">label</span><span class="op">:</span> <span class="st">"Buildings"</span>})</span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a>viewof compare <span class="op">=</span> Inputs<span class="op">.</span><span class="fu">select</span>(</span>
+<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a>  <span class="kw">new</span> <span class="bu">Map</span>([[<span class="st">"Nothing (damage only)"</span><span class="op">,</span> <span class="st">"none"</span>]<span class="op">,</span> [<span class="st">"% renter households"</span><span class="op">,</span> <span class="st">"renter"</span>]<span class="op">,</span></span>
+<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a>           [<span class="st">"% in low income"</span><span class="op">,</span> <span class="st">"lowinc"</span>]<span class="op">,</span> [<span class="st">"% age 65 and over"</span><span class="op">,</span> <span class="st">"age65"</span>]<span class="op">,</span></span>
+<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a>           [<span class="st">"% living alone"</span><span class="op">,</span> <span class="st">"alone"</span>]<span class="op">,</span> [<span class="st">"% no English or French"</span><span class="op">,</span> <span class="st">"nolang"</span>]])<span class="op">,</span></span>
+<span id="cb1-23"><a href="#cb1-23" aria-hidden="true" tabindex="-1"></a>  {<span class="dt">value</span><span class="op">:</span> <span class="st">"none"</span><span class="op">,</span> <span class="dt">label</span><span class="op">:</span> <span class="st">"Compare with"</span>})</span>
+<span id="cb1-24"><a href="#cb1-24" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-25"><a href="#cb1-25" aria-hidden="true" tabindex="-1"></a>viewof address <span class="op">=</span> Inputs<span class="op">.</span><span class="fu">text</span>({<span class="dt">placeholder</span><span class="op">:</span> <span class="st">"Street address, city"</span><span class="op">,</span> <span class="dt">label</span><span class="op">:</span> <span class="st">"Find an address"</span><span class="op">,</span></span>
+<span id="cb1-26"><a href="#cb1-26" aria-hidden="true" tabindex="-1"></a>                              <span class="dt">submit</span><span class="op">:</span> <span class="st">"Search"</span><span class="op">,</span> <span class="dt">width</span><span class="op">:</span> <span class="dv">300</span>})</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display">
+<div id="map-controls-1">
+<div id="ojs-cell-1-1" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+<div class="cell-output cell-output-display">
+<div id="map-controls-2">
+<div id="ojs-cell-1-2" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+<div class="cell-output cell-output-display">
+<div id="map-controls-3">
+<div id="ojs-cell-1-3" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+<div class="cell-output cell-output-display">
+<div id="map-controls-4">
+<div id="ojs-cell-1-4" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+<div class="cell-output cell-output-display">
+<div id="map-controls-5">
+<div id="ojs-cell-1-5" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+</div>
+<div class="cell page-columns page-full">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code hidden" id="cb2" data-startfrom="31" data-source-offset="0"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 30;"><span id="cb2-31"><a href="#cb2-31" aria-hidden="true" tabindex="-1"></a>mapDiv <span class="op">=</span> {</span>
+<span id="cb2-32"><a href="#cb2-32" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> div <span class="op">=</span> <span class="fu">html</span><span class="vs">`&lt;div class="scenario-map"&gt;&lt;/div&gt;`</span><span class="op">;</span></span>
+<span id="cb2-33"><a href="#cb2-33" aria-hidden="true" tabindex="-1"></a>  <span class="kw">yield</span> div<span class="op">;</span></span>
+<span id="cb2-34"><a href="#cb2-34" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div id="map" class="cell-output cell-output-display column-page">
+<div id="ojs-cell-2" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code hidden" id="cb3" data-startfrom="39" data-source-offset="0"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 38;"><span id="cb3-39"><a href="#cb3-39" aria-hidden="true" tabindex="-1"></a>legend <span class="op">=</span> {</span>
+<span id="cb3-40"><a href="#cb3-40" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> (compare <span class="op">===</span> <span class="st">"none"</span>) {</span>
+<span id="cb3-41"><a href="#cb3-41" aria-hidden="true" tabindex="-1"></a>    <span class="kw">const</span> b <span class="op">=</span> breaks[measure]<span class="op">;</span></span>
+<span id="cb3-42"><a href="#cb3-42" aria-hidden="true" tabindex="-1"></a>    <span class="kw">const</span> f <span class="op">=</span> measure <span class="op">===</span> <span class="st">"heavy"</span> <span class="op">?</span> (x <span class="kw">=&gt;</span> <span class="vs">`</span><span class="sc">${</span><span class="fu">fmt1</span>(x)<span class="sc">}</span><span class="vs">%`</span>) <span class="op">:</span> (x <span class="kw">=&gt;</span> <span class="fu">fmt0</span>(x))<span class="op">;</span></span>
+<span id="cb3-43"><a href="#cb3-43" aria-hidden="true" tabindex="-1"></a>    <span class="kw">const</span> labels <span class="op">=</span> [<span class="vs">`under </span><span class="sc">${</span><span class="fu">f</span>(b[<span class="dv">0</span>])<span class="sc">}</span><span class="vs">`</span><span class="op">,</span> <span class="vs">`</span><span class="sc">${</span><span class="fu">f</span>(b[<span class="dv">0</span>])<span class="sc">}</span><span class="vs"> to </span><span class="sc">${</span><span class="fu">f</span>(b[<span class="dv">1</span>])<span class="sc">}</span><span class="vs">`</span><span class="op">,</span> <span class="vs">`</span><span class="sc">${</span><span class="fu">f</span>(b[<span class="dv">1</span>])<span class="sc">}</span><span class="vs"> to </span><span class="sc">${</span><span class="fu">f</span>(b[<span class="dv">2</span>])<span class="sc">}</span><span class="vs">`</span><span class="op">,</span></span>
+<span id="cb3-44"><a href="#cb3-44" aria-hidden="true" tabindex="-1"></a>                    <span class="vs">`</span><span class="sc">${</span><span class="fu">f</span>(b[<span class="dv">2</span>])<span class="sc">}</span><span class="vs"> to </span><span class="sc">${</span><span class="fu">f</span>(b[<span class="dv">3</span>])<span class="sc">}</span><span class="vs">`</span><span class="op">,</span> <span class="vs">`</span><span class="sc">${</span><span class="fu">f</span>(b[<span class="dv">3</span>])<span class="sc">}</span><span class="vs"> or more`</span>]<span class="op">;</span></span>
+<span id="cb3-45"><a href="#cb3-45" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> <span class="fu">html</span><span class="vs">`&lt;div class="map-legend"&gt;</span></span>
+<span id="cb3-46"><a href="#cb3-46" aria-hidden="true" tabindex="-1"></a><span class="vs">      &lt;div class="map-legend-title"&gt;</span><span class="sc">${</span>measure <span class="op">===</span> <span class="st">"heavy"</span> <span class="op">?</span> <span class="st">"% of buildings with heavy damage"</span> <span class="op">:</span> <span class="st">"Displaced at 90 days, per 1,000 people"</span><span class="sc">}${</span>variant <span class="op">===</span> <span class="st">"retro"</span> <span class="op">?</span> <span class="st">", with retrofits"</span> <span class="op">:</span> <span class="st">""</span><span class="sc">}</span><span class="vs">&lt;/div&gt;</span></span>
+<span id="cb3-47"><a href="#cb3-47" aria-hidden="true" tabindex="-1"></a><span class="vs">      &lt;div class="map-legend-row"&gt;</span><span class="sc">${</span>labels<span class="op">.</span><span class="fu">map</span>((l<span class="op">,</span> i) <span class="kw">=&gt;</span> <span class="fu">html</span><span class="vs">`&lt;span class="map-legend-item"&gt;&lt;i style="background:</span><span class="sc">${</span>seqColours[i]<span class="sc">}</span><span class="vs">"&gt;&lt;/i&gt;</span><span class="sc">${</span>l<span class="sc">}</span><span class="vs">&lt;/span&gt;`</span>)<span class="sc">}</span></span>
+<span id="cb3-48"><a href="#cb3-48" aria-hidden="true" tabindex="-1"></a><span class="vs">      &lt;span class="map-legend-item"&gt;&lt;i style="background:</span><span class="sc">${</span>eb<span class="op">.</span><span class="at">context</span><span class="sc">}</span><span class="vs">"&gt;&lt;/i&gt;no results&lt;/span&gt;&lt;/div&gt;</span></span>
+<span id="cb3-49"><a href="#cb3-49" aria-hidden="true" tabindex="-1"></a><span class="vs">      &lt;div class="map-legend-note"&gt;Breaks are fifths of neighbourhoods, as built.&lt;/div&gt;</span></span>
+<span id="cb3-50"><a href="#cb3-50" aria-hidden="true" tabindex="-1"></a><span class="vs">    &lt;/div&gt;`</span><span class="op">;</span></span>
+<span id="cb3-51"><a href="#cb3-51" aria-hidden="true" tabindex="-1"></a>  }</span>
+<span id="cb3-52"><a href="#cb3-52" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> cells <span class="op">=</span> [<span class="dv">2</span><span class="op">,</span> <span class="dv">1</span><span class="op">,</span> <span class="dv">0</span>]<span class="op">.</span><span class="fu">map</span>(c <span class="kw">=&gt;</span> [<span class="dv">0</span><span class="op">,</span> <span class="dv">1</span><span class="op">,</span> <span class="dv">2</span>]<span class="op">.</span><span class="fu">map</span>(d <span class="kw">=&gt;</span> <span class="fu">html</span><span class="vs">`&lt;i style="background:</span><span class="sc">${</span>biv[c][d]<span class="sc">}</span><span class="vs">"&gt;&lt;/i&gt;`</span>))<span class="op">;</span></span>
+<span id="cb3-53"><a href="#cb3-53" aria-hidden="true" tabindex="-1"></a>  <span class="cf">return</span> <span class="fu">html</span><span class="vs">`&lt;div class="map-legend map-legend-biv"&gt;</span></span>
+<span id="cb3-54"><a href="#cb3-54" aria-hidden="true" tabindex="-1"></a><span class="vs">    &lt;div class="map-biv-grid"&gt;</span><span class="sc">${</span>cells<span class="op">.</span><span class="fu">flat</span>()<span class="sc">}</span><span class="vs">&lt;/div&gt;</span></span>
+<span id="cb3-55"><a href="#cb3-55" aria-hidden="true" tabindex="-1"></a><span class="vs">    &lt;div class="map-biv-text"&gt;</span></span>
+<span id="cb3-56"><a href="#cb3-56" aria-hidden="true" tabindex="-1"></a><span class="vs">      &lt;div&gt;&lt;strong&gt;Across:&lt;/strong&gt; </span><span class="sc">${</span>measure <span class="op">===</span> <span class="st">"heavy"</span> <span class="op">?</span> <span class="st">"heavy building damage"</span> <span class="op">:</span> <span class="st">"displacement"</span><span class="sc">}</span><span class="vs">, low to high&lt;/div&gt;</span></span>
+<span id="cb3-57"><a href="#cb3-57" aria-hidden="true" tabindex="-1"></a><span class="vs">      &lt;div&gt;&lt;strong&gt;Up:&lt;/strong&gt; % </span><span class="sc">${</span>compareText[compare]<span class="sc">}</span><span class="vs">, low to high&lt;/div&gt;</span></span>
+<span id="cb3-58"><a href="#cb3-58" aria-hidden="true" tabindex="-1"></a><span class="vs">      &lt;div&gt;Each in thirds of neighbourhoods. The darkest squares are high on both.&lt;/div&gt;</span></span>
+<span id="cb3-59"><a href="#cb3-59" aria-hidden="true" tabindex="-1"></a><span class="vs">    &lt;/div&gt;</span></span>
+<span id="cb3-60"><a href="#cb3-60" aria-hidden="true" tabindex="-1"></a><span class="vs">  &lt;/div&gt;`</span><span class="op">;</span></span>
+<span id="cb3-61"><a href="#cb3-61" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div id="map-legend" class="cell-output cell-output-display">
+<div id="ojs-cell-3" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+<div class="small-note">
+<p>Search uses the <a href="https://www2.gov.bc.ca/gov/content/data/geographic-data-services/location-services/geocoder">BC Address Geocoder</a>. The address you type is sent to that service to find its location and is not stored by this site. Basemap: Esri, light grey canvas.</p>
+</div>
+<div id="map-setup" class="cell hidden">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code hidden" id="cb4" data-startfrom="74" data-source-offset="-52"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 73;"><span id="cb4-74"><a href="#cb4-74" aria-hidden="true" tabindex="-1"></a>L <span class="op">=</span> {</span>
+<span id="cb4-75"><a href="#cb4-75" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> lib <span class="op">=</span> <span class="cf">await</span> <span class="pp">require</span>(<span class="st">"leaflet@1.9.4/dist/leaflet.js"</span>)<span class="op">;</span></span>
+<span id="cb4-76"><a href="#cb4-76" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> (<span class="op">!</span><span class="bu">document</span><span class="op">.</span><span class="fu">getElementById</span>(<span class="st">"leaflet-css"</span>)) {</span>
+<span id="cb4-77"><a href="#cb4-77" aria-hidden="true" tabindex="-1"></a>    <span class="kw">const</span> link <span class="op">=</span> <span class="bu">document</span><span class="op">.</span><span class="fu">createElement</span>(<span class="st">"link"</span>)<span class="op">;</span></span>
+<span id="cb4-78"><a href="#cb4-78" aria-hidden="true" tabindex="-1"></a>    link<span class="op">.</span><span class="at">id</span> <span class="op">=</span> <span class="st">"leaflet-css"</span><span class="op">;</span> link<span class="op">.</span><span class="at">rel</span> <span class="op">=</span> <span class="st">"stylesheet"</span><span class="op">;</span></span>
+<span id="cb4-79"><a href="#cb4-79" aria-hidden="true" tabindex="-1"></a>    link<span class="op">.</span><span class="at">href</span> <span class="op">=</span> <span class="st">"https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css"</span><span class="op">;</span></span>
+<span id="cb4-80"><a href="#cb4-80" aria-hidden="true" tabindex="-1"></a>    <span class="bu">document</span><span class="op">.</span><span class="at">head</span><span class="op">.</span><span class="fu">appendChild</span>(link)<span class="op">;</span></span>
+<span id="cb4-81"><a href="#cb4-81" aria-hidden="true" tabindex="-1"></a>  }</span>
+<span id="cb4-82"><a href="#cb4-82" aria-hidden="true" tabindex="-1"></a>  <span class="cf">return</span> lib<span class="op">;</span></span>
+<span id="cb4-83"><a href="#cb4-83" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb4-84"><a href="#cb4-84" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-85"><a href="#cb4-85" aria-hidden="true" tabindex="-1"></a><span class="co">// One small GeoJSON file of 2021 dissemination areas with results (R/05_map_data.R)</span></span>
+<span id="cb4-86"><a href="#cb4-86" aria-hidden="true" tabindex="-1"></a>geo <span class="op">=</span> <span class="fu">FileAttachment</span>(<span class="st">"data/da_map.geojson"</span>)<span class="op">.</span><span class="fu">json</span>()</span>
+<span id="cb4-87"><a href="#cb4-87" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-88"><a href="#cb4-88" aria-hidden="true" tabindex="-1"></a><span class="co">// Fields: baseline and retrofit versions of each measure</span></span>
+<span id="cb4-89"><a href="#cb4-89" aria-hidden="true" tabindex="-1"></a>field <span class="op">=</span> ({<span class="dt">heavy</span><span class="op">:</span> {<span class="dt">base</span><span class="op">:</span> <span class="st">"heavy"</span><span class="op">,</span> <span class="dt">retro</span><span class="op">:</span> <span class="st">"heavy_r"</span>}<span class="op">,</span> <span class="dt">displ</span><span class="op">:</span> {<span class="dt">base</span><span class="op">:</span> <span class="st">"displ"</span><span class="op">,</span> <span class="dt">retro</span><span class="op">:</span> <span class="st">"displ_r"</span>}})</span>
+<span id="cb4-90"><a href="#cb4-90" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-91"><a href="#cb4-91" aria-hidden="true" tabindex="-1"></a>measureText <span class="op">=</span> ({<span class="dt">heavy</span><span class="op">:</span> <span class="st">"of buildings with heavy damage"</span><span class="op">,</span> <span class="dt">displ</span><span class="op">:</span> <span class="st">"displaced at 90 days per 1,000 people"</span>})</span>
+<span id="cb4-92"><a href="#cb4-92" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-93"><a href="#cb4-93" aria-hidden="true" tabindex="-1"></a><span class="co">// Five classes from the baseline values (quintiles of neighbourhoods), so the</span></span>
+<span id="cb4-94"><a href="#cb4-94" aria-hidden="true" tabindex="-1"></a><span class="co">// retrofit view uses the same breaks and the two can be compared directly</span></span>
+<span id="cb4-95"><a href="#cb4-95" aria-hidden="true" tabindex="-1"></a>breaks <span class="op">=</span> {</span>
+<span id="cb4-96"><a href="#cb4-96" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> out <span class="op">=</span> {}<span class="op">;</span></span>
+<span id="cb4-97"><a href="#cb4-97" aria-hidden="true" tabindex="-1"></a>  <span class="cf">for</span> (<span class="kw">const</span> m <span class="kw">of</span> [<span class="st">"heavy"</span><span class="op">,</span> <span class="st">"displ"</span>]) {</span>
+<span id="cb4-98"><a href="#cb4-98" aria-hidden="true" tabindex="-1"></a>    <span class="kw">const</span> v <span class="op">=</span> geo<span class="op">.</span><span class="at">features</span><span class="op">.</span><span class="fu">map</span>(f <span class="kw">=&gt;</span> f<span class="op">.</span><span class="at">properties</span>[m])<span class="op">.</span><span class="fu">filter</span>(x <span class="kw">=&gt;</span> x <span class="op">!=</span> <span class="kw">null</span>)<span class="op">;</span></span>
+<span id="cb4-99"><a href="#cb4-99" aria-hidden="true" tabindex="-1"></a>    out[m] <span class="op">=</span> [<span class="fl">0.2</span><span class="op">,</span> <span class="fl">0.4</span><span class="op">,</span> <span class="fl">0.6</span><span class="op">,</span> <span class="fl">0.8</span>]<span class="op">.</span><span class="fu">map</span>(p <span class="kw">=&gt;</span> d3<span class="op">.</span><span class="fu">quantile</span>(v<span class="op">,</span> p))<span class="op">;</span></span>
+<span id="cb4-100"><a href="#cb4-100" aria-hidden="true" tabindex="-1"></a>  }</span>
+<span id="cb4-101"><a href="#cb4-101" aria-hidden="true" tabindex="-1"></a>  <span class="cf">return</span> out<span class="op">;</span></span>
+<span id="cb4-102"><a href="#cb4-102" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb4-103"><a href="#cb4-103" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-104"><a href="#cb4-104" aria-hidden="true" tabindex="-1"></a><span class="co">// Sequential ramp in the project colours: paper to light cyan to deep cyan to ink</span></span>
+<span id="cb4-105"><a href="#cb4-105" aria-hidden="true" tabindex="-1"></a>seqColours <span class="op">=</span> d3<span class="op">.</span><span class="fu">quantize</span>(d3<span class="op">.</span><span class="fu">interpolateRgbBasis</span>([eb<span class="op">.</span><span class="at">paper</span><span class="op">,</span> <span class="st">"#00E5FF"</span><span class="op">,</span> <span class="st">"#00737D"</span><span class="op">,</span> <span class="st">"#0B2B2E"</span>])<span class="op">,</span> <span class="dv">5</span>)</span>
+<span id="cb4-106"><a href="#cb4-106" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-107"><a href="#cb4-107" aria-hidden="true" tabindex="-1"></a><span class="co">// Bivariate view: thirds of damage (cyan) by thirds of the census measure</span></span>
+<span id="cb4-108"><a href="#cb4-108" aria-hidden="true" tabindex="-1"></a><span class="co">// (orange), combined by multiplying the two colours, as in a printed overlay</span></span>
+<span id="cb4-109"><a href="#cb4-109" aria-hidden="true" tabindex="-1"></a>cyan3   <span class="op">=</span> [<span class="st">"#FFFFFF"</span><span class="op">,</span> <span class="st">"#9FE6EC"</span><span class="op">,</span> <span class="st">"#2BA4AE"</span>]</span>
+<span id="cb4-110"><a href="#cb4-110" aria-hidden="true" tabindex="-1"></a>orange3 <span class="op">=</span> [<span class="st">"#FFFFFF"</span><span class="op">,</span> <span class="st">"#FFD2AA"</span><span class="op">,</span> <span class="st">"#FF8A2E"</span>]</span>
+<span id="cb4-111"><a href="#cb4-111" aria-hidden="true" tabindex="-1"></a>multiply <span class="op">=</span> (a<span class="op">,</span> b) <span class="kw">=&gt;</span> { <span class="kw">const</span> x <span class="op">=</span> d3<span class="op">.</span><span class="fu">rgb</span>(a)<span class="op">,</span> y <span class="op">=</span> d3<span class="op">.</span><span class="fu">rgb</span>(b)<span class="op">;</span></span>
+<span id="cb4-112"><a href="#cb4-112" aria-hidden="true" tabindex="-1"></a>  <span class="cf">return</span> d3<span class="op">.</span><span class="fu">rgb</span>(x<span class="op">.</span><span class="at">r</span> <span class="op">*</span> y<span class="op">.</span><span class="at">r</span> <span class="op">/</span> <span class="dv">255</span><span class="op">,</span> x<span class="op">.</span><span class="at">g</span> <span class="op">*</span> y<span class="op">.</span><span class="at">g</span> <span class="op">/</span> <span class="dv">255</span><span class="op">,</span> x<span class="op">.</span><span class="at">b</span> <span class="op">*</span> y<span class="op">.</span><span class="at">b</span> <span class="op">/</span> <span class="dv">255</span>)<span class="op">.</span><span class="fu">formatHex</span>()<span class="op">;</span> }</span>
+<span id="cb4-113"><a href="#cb4-113" aria-hidden="true" tabindex="-1"></a>biv <span class="op">=</span> d3<span class="op">.</span><span class="fu">range</span>(<span class="dv">3</span>)<span class="op">.</span><span class="fu">map</span>(c <span class="kw">=&gt;</span> d3<span class="op">.</span><span class="fu">range</span>(<span class="dv">3</span>)<span class="op">.</span><span class="fu">map</span>(d <span class="kw">=&gt;</span> <span class="fu">multiply</span>(cyan3[d]<span class="op">,</span> orange3[c])))  <span class="co">// biv[census][damage]</span></span>
+<span id="cb4-114"><a href="#cb4-114" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-115"><a href="#cb4-115" aria-hidden="true" tabindex="-1"></a>tertiles <span class="op">=</span> {</span>
+<span id="cb4-116"><a href="#cb4-116" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> out <span class="op">=</span> {}<span class="op">;</span></span>
+<span id="cb4-117"><a href="#cb4-117" aria-hidden="true" tabindex="-1"></a>  <span class="cf">for</span> (<span class="kw">const</span> k <span class="kw">of</span> [<span class="st">"heavy"</span><span class="op">,</span> <span class="st">"displ"</span><span class="op">,</span> <span class="st">"renter"</span><span class="op">,</span> <span class="st">"lowinc"</span><span class="op">,</span> <span class="st">"age65"</span><span class="op">,</span> <span class="st">"alone"</span><span class="op">,</span> <span class="st">"nolang"</span>]) {</span>
+<span id="cb4-118"><a href="#cb4-118" aria-hidden="true" tabindex="-1"></a>    <span class="kw">const</span> v <span class="op">=</span> geo<span class="op">.</span><span class="at">features</span><span class="op">.</span><span class="fu">map</span>(f <span class="kw">=&gt;</span> f<span class="op">.</span><span class="at">properties</span>[k])<span class="op">.</span><span class="fu">filter</span>(x <span class="kw">=&gt;</span> x <span class="op">!=</span> <span class="kw">null</span>)<span class="op">;</span></span>
+<span id="cb4-119"><a href="#cb4-119" aria-hidden="true" tabindex="-1"></a>    out[k] <span class="op">=</span> [d3<span class="op">.</span><span class="fu">quantile</span>(v<span class="op">,</span> <span class="dv">1</span> <span class="op">/</span> <span class="dv">3</span>)<span class="op">,</span> d3<span class="op">.</span><span class="fu">quantile</span>(v<span class="op">,</span> <span class="dv">2</span> <span class="op">/</span> <span class="dv">3</span>)]<span class="op">;</span></span>
+<span id="cb4-120"><a href="#cb4-120" aria-hidden="true" tabindex="-1"></a>  }</span>
+<span id="cb4-121"><a href="#cb4-121" aria-hidden="true" tabindex="-1"></a>  <span class="cf">return</span> out<span class="op">;</span></span>
+<span id="cb4-122"><a href="#cb4-122" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb4-123"><a href="#cb4-123" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-124"><a href="#cb4-124" aria-hidden="true" tabindex="-1"></a>classOf <span class="op">=</span> (x<span class="op">,</span> br) <span class="kw">=&gt;</span> x <span class="op">==</span> <span class="kw">null</span> <span class="op">?</span> <span class="kw">null</span> <span class="op">:</span> d3<span class="op">.</span><span class="fu">bisectRight</span>(br<span class="op">,</span> x)</span>
+<span id="cb4-125"><a href="#cb4-125" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-126"><a href="#cb4-126" aria-hidden="true" tabindex="-1"></a>compareText <span class="op">=</span> ({<span class="dt">renter</span><span class="op">:</span> <span class="st">"renter households"</span><span class="op">,</span> <span class="dt">lowinc</span><span class="op">:</span> <span class="st">"in low income"</span><span class="op">,</span> <span class="dt">age65</span><span class="op">:</span> <span class="st">"age 65 and over"</span><span class="op">,</span></span>
+<span id="cb4-127"><a href="#cb4-127" aria-hidden="true" tabindex="-1"></a>                <span class="dt">alone</span><span class="op">:</span> <span class="st">"living alone"</span><span class="op">,</span> <span class="dt">nolang</span><span class="op">:</span> <span class="st">"no English or French"</span>})</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display hidden">
+<div id="map-setup-1">
+<div id="ojs-cell-4-1" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+<div class="cell-output cell-output-display hidden">
+<div id="map-setup-2">
+<div id="ojs-cell-4-2" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+<div class="cell-output cell-output-display hidden">
+<div id="map-setup-3">
+<div id="ojs-cell-4-3" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+<div class="cell-output cell-output-display hidden">
+<div id="map-setup-4">
+<div id="ojs-cell-4-4" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+<div class="cell-output cell-output-display hidden">
+<div id="map-setup-5">
+<div id="ojs-cell-4-5" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+<div class="cell-output cell-output-display hidden">
+<div id="map-setup-6">
+<div id="ojs-cell-4-6" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+<div class="cell-output cell-output-display hidden">
+<div id="map-setup-7">
+<div id="ojs-cell-4-7" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+<div class="cell-output cell-output-display hidden">
+<div id="map-setup-8">
+<div id="ojs-cell-4-8" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+<div class="cell-output cell-output-display hidden">
+<div id="map-setup-9">
+<div id="ojs-cell-4-9" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+<div class="cell-output cell-output-display hidden">
+<div id="map-setup-10">
+<div id="ojs-cell-4-10" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+<div class="cell-output cell-output-display hidden">
+<div id="map-setup-11">
+<div id="ojs-cell-4-11" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+<div class="cell-output cell-output-display hidden">
+<div id="map-setup-12">
+<div id="ojs-cell-4-12" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+<div class="cell-output cell-output-display hidden">
+<div id="map-setup-13">
+<div id="ojs-cell-4-13" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+</div>
+<div id="map-build" class="cell hidden">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code hidden" id="cb5" data-startfrom="135" data-source-offset="-52"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 134;"><span id="cb5-135"><a href="#cb5-135" aria-hidden="true" tabindex="-1"></a>map <span class="op">=</span> {</span>
+<span id="cb5-136"><a href="#cb5-136" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> m <span class="op">=</span> L<span class="op">.</span><span class="fu">map</span>(mapDiv<span class="op">,</span> {<span class="dt">preferCanvas</span><span class="op">:</span> <span class="kw">true</span><span class="op">,</span> <span class="dt">minZoom</span><span class="op">:</span> <span class="dv">6</span><span class="op">,</span> <span class="dt">maxZoom</span><span class="op">:</span> <span class="dv">16</span><span class="op">,</span> <span class="dt">scrollWheelZoom</span><span class="op">:</span> <span class="kw">false</span>})</span>
+<span id="cb5-137"><a href="#cb5-137" aria-hidden="true" tabindex="-1"></a>    <span class="op">.</span><span class="fu">setView</span>([<span class="fl">49.1</span><span class="op">,</span> <span class="op">-</span><span class="fl">123.6</span>]<span class="op">,</span> <span class="dv">8</span>)<span class="op">;</span></span>
+<span id="cb5-138"><a href="#cb5-138" aria-hidden="true" tabindex="-1"></a>  L<span class="op">.</span><span class="fu">tileLayer</span>(<span class="st">"https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}"</span><span class="op">,</span></span>
+<span id="cb5-139"><a href="#cb5-139" aria-hidden="true" tabindex="-1"></a>              {<span class="dt">attribution</span><span class="op">:</span> <span class="st">"Tiles &amp;copy; Esri"</span><span class="op">,</span> <span class="dt">maxZoom</span><span class="op">:</span> <span class="dv">16</span>})<span class="op">.</span><span class="fu">addTo</span>(m)<span class="op">;</span></span>
+<span id="cb5-140"><a href="#cb5-140" aria-hidden="true" tabindex="-1"></a>  <span class="co">// Place names above the colours</span></span>
+<span id="cb5-141"><a href="#cb5-141" aria-hidden="true" tabindex="-1"></a>  m<span class="op">.</span><span class="fu">createPane</span>(<span class="st">"labels"</span>)<span class="op">;</span> m<span class="op">.</span><span class="fu">getPane</span>(<span class="st">"labels"</span>)<span class="op">.</span><span class="at">style</span><span class="op">.</span><span class="at">zIndex</span> <span class="op">=</span> <span class="dv">650</span><span class="op">;</span> m<span class="op">.</span><span class="fu">getPane</span>(<span class="st">"labels"</span>)<span class="op">.</span><span class="at">style</span><span class="op">.</span><span class="at">pointerEvents</span> <span class="op">=</span> <span class="st">"none"</span><span class="op">;</span></span>
+<span id="cb5-142"><a href="#cb5-142" aria-hidden="true" tabindex="-1"></a>  L<span class="op">.</span><span class="fu">tileLayer</span>(<span class="st">"https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Reference/MapServer/tile/{z}/{y}/{x}"</span><span class="op">,</span></span>
+<span id="cb5-143"><a href="#cb5-143" aria-hidden="true" tabindex="-1"></a>              {<span class="dt">pane</span><span class="op">:</span> <span class="st">"labels"</span><span class="op">,</span> <span class="dt">maxZoom</span><span class="op">:</span> <span class="dv">16</span>})<span class="op">.</span><span class="fu">addTo</span>(m)<span class="op">;</span></span>
+<span id="cb5-144"><a href="#cb5-144" aria-hidden="true" tabindex="-1"></a>  <span class="co">// Leaflet needs a size check whenever the page layout changes the map's size</span></span>
+<span id="cb5-145"><a href="#cb5-145" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> ro <span class="op">=</span> <span class="kw">new</span> <span class="fu">ResizeObserver</span>(() <span class="kw">=&gt;</span> m<span class="op">.</span><span class="fu">invalidateSize</span>())<span class="op">;</span></span>
+<span id="cb5-146"><a href="#cb5-146" aria-hidden="true" tabindex="-1"></a>  ro<span class="op">.</span><span class="fu">observe</span>(mapDiv)<span class="op">;</span></span>
+<span id="cb5-147"><a href="#cb5-147" aria-hidden="true" tabindex="-1"></a>  invalidation<span class="op">.</span><span class="fu">then</span>(() <span class="kw">=&gt;</span> { ro<span class="op">.</span><span class="fu">disconnect</span>()<span class="op">;</span> m<span class="op">.</span><span class="fu">remove</span>()<span class="op">;</span> })<span class="op">;</span></span>
+<span id="cb5-148"><a href="#cb5-148" aria-hidden="true" tabindex="-1"></a>  <span class="cf">return</span> m<span class="op">;</span></span>
+<span id="cb5-149"><a href="#cb5-149" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb5-150"><a href="#cb5-150" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-151"><a href="#cb5-151" aria-hidden="true" tabindex="-1"></a>layer <span class="op">=</span> {</span>
+<span id="cb5-152"><a href="#cb5-152" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> lyr <span class="op">=</span> L<span class="op">.</span><span class="fu">geoJSON</span>(geo<span class="op">,</span> {</span>
+<span id="cb5-153"><a href="#cb5-153" aria-hidden="true" tabindex="-1"></a>    <span class="dt">style</span><span class="op">:</span> {<span class="dt">weight</span><span class="op">:</span> <span class="fl">0.3</span><span class="op">,</span> <span class="dt">color</span><span class="op">:</span> <span class="st">"#FFFFFF"</span><span class="op">,</span> <span class="dt">opacity</span><span class="op">:</span> <span class="fl">0.6</span><span class="op">,</span> <span class="dt">fillOpacity</span><span class="op">:</span> <span class="fl">0.85</span>}<span class="op">,</span></span>
+<span id="cb5-154"><a href="#cb5-154" aria-hidden="true" tabindex="-1"></a>    <span class="dt">onEachFeature</span><span class="op">:</span> (f<span class="op">,</span> l) <span class="kw">=&gt;</span> l<span class="op">.</span><span class="fu">on</span>(<span class="st">"click"</span><span class="op">,</span> e <span class="kw">=&gt;</span> <span class="fu">openCard</span>(f<span class="op">,</span> e<span class="op">.</span><span class="at">latlng</span>))</span>
+<span id="cb5-155"><a href="#cb5-155" aria-hidden="true" tabindex="-1"></a>  })<span class="op">.</span><span class="fu">addTo</span>(map)<span class="op">;</span></span>
+<span id="cb5-156"><a href="#cb5-156" aria-hidden="true" tabindex="-1"></a>  <span class="cf">return</span> lyr<span class="op">;</span></span>
+<span id="cb5-157"><a href="#cb5-157" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display hidden">
+<div id="map-build-1">
+<div id="ojs-cell-5-1" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+<div class="cell-output cell-output-display hidden">
+<div id="map-build-2">
+<div id="ojs-cell-5-2" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+</div>
+<div id="map-style" class="cell hidden">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code hidden" id="cb6" data-startfrom="165" data-source-offset="-39"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 164;"><span id="cb6-165"><a href="#cb6-165" aria-hidden="true" tabindex="-1"></a>fillFor <span class="op">=</span> f <span class="kw">=&gt;</span> {</span>
+<span id="cb6-166"><a href="#cb6-166" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> p <span class="op">=</span> f<span class="op">.</span><span class="at">properties</span><span class="op">;</span></span>
+<span id="cb6-167"><a href="#cb6-167" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> v <span class="op">=</span> p[field[measure][variant]]<span class="op">;</span></span>
+<span id="cb6-168"><a href="#cb6-168" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> (v <span class="op">==</span> <span class="kw">null</span> <span class="op">||</span> <span class="op">!</span>p<span class="op">.</span><span class="at">pop</span>) <span class="cf">return</span> eb<span class="op">.</span><span class="at">context</span><span class="op">;</span></span>
+<span id="cb6-169"><a href="#cb6-169" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> (compare <span class="op">===</span> <span class="st">"none"</span>) <span class="cf">return</span> seqColours[<span class="fu">classOf</span>(v<span class="op">,</span> breaks[measure])]<span class="op">;</span></span>
+<span id="cb6-170"><a href="#cb6-170" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> c <span class="op">=</span> p[compare]<span class="op">;</span></span>
+<span id="cb6-171"><a href="#cb6-171" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> (c <span class="op">==</span> <span class="kw">null</span>) <span class="cf">return</span> eb<span class="op">.</span><span class="at">context</span><span class="op">;</span></span>
+<span id="cb6-172"><a href="#cb6-172" aria-hidden="true" tabindex="-1"></a>  <span class="cf">return</span> biv[<span class="fu">classOf</span>(c<span class="op">,</span> tertiles[compare])][<span class="fu">classOf</span>(v<span class="op">,</span> tertiles[measure])]<span class="op">;</span></span>
+<span id="cb6-173"><a href="#cb6-173" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb6-174"><a href="#cb6-174" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-175"><a href="#cb6-175" aria-hidden="true" tabindex="-1"></a>restyle <span class="op">=</span> layer<span class="op">.</span><span class="fu">setStyle</span>(f <span class="kw">=&gt;</span> ({<span class="dt">fillColor</span><span class="op">:</span> <span class="fu">fillFor</span>(f)}))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display hidden">
+<div id="map-style-1">
+<div id="ojs-cell-6-1" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+<div class="cell-output cell-output-display hidden">
+<div id="map-style-2">
+<div id="ojs-cell-6-2" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+</div>
+<div id="map-card" class="cell hidden">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code hidden" id="cb7" data-startfrom="182" data-source-offset="-1"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 181;"><span id="cb7-182"><a href="#cb7-182" aria-hidden="true" tabindex="-1"></a>fmt0 <span class="op">=</span> d3<span class="op">.</span><span class="fu">format</span>(<span class="st">",.0f"</span>)</span>
+<span id="cb7-183"><a href="#cb7-183" aria-hidden="true" tabindex="-1"></a>fmt1 <span class="op">=</span> d3<span class="op">.</span><span class="fu">format</span>(<span class="st">".1f"</span>)</span>
+<span id="cb7-184"><a href="#cb7-184" aria-hidden="true" tabindex="-1"></a>pct <span class="op">=</span> x <span class="kw">=&gt;</span> x <span class="op">==</span> <span class="kw">null</span> <span class="op">?</span> <span class="st">"not available"</span> <span class="op">:</span> <span class="vs">`</span><span class="sc">${</span><span class="fu">fmt1</span>(x)<span class="sc">}</span><span class="vs">%`</span></span>
+<span id="cb7-185"><a href="#cb7-185" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-186"><a href="#cb7-186" aria-hidden="true" tabindex="-1"></a><span class="co">// Plain-language card for one neighbourhood</span></span>
+<span id="cb7-187"><a href="#cb7-187" aria-hidden="true" tabindex="-1"></a>cardHtml <span class="op">=</span> p <span class="kw">=&gt;</span> {</span>
+<span id="cb7-188"><a href="#cb7-188" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> (<span class="op">!</span>p<span class="op">.</span><span class="at">pop</span> <span class="op">||</span> p<span class="op">.</span><span class="at">heavy</span> <span class="op">==</span> <span class="kw">null</span>) {</span>
+<span id="cb7-189"><a href="#cb7-189" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> <span class="vs">`&lt;div class="map-card"&gt;&lt;strong&gt;</span><span class="sc">${</span>p<span class="op">.</span><span class="at">csd</span><span class="sc">}</span><span class="vs">&lt;/strong&gt;&lt;br&gt;No scenario results or no residents for this area.&lt;/div&gt;`</span><span class="op">;</span></span>
+<span id="cb7-190"><a href="#cb7-190" aria-hidden="true" tabindex="-1"></a>  }</span>
+<span id="cb7-191"><a href="#cb7-191" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> top <span class="op">=</span> [p<span class="op">.</span><span class="at">top_h</span> <span class="op">?</span> <span class="st">"heavy building damage"</span> <span class="op">:</span> <span class="kw">null</span><span class="op">,</span> p<span class="op">.</span><span class="at">top_d</span> <span class="op">?</span> <span class="st">"displacement"</span> <span class="op">:</span> <span class="kw">null</span>]<span class="op">.</span><span class="fu">filter</span>(<span class="bu">Boolean</span>)<span class="op">;</span></span>
+<span id="cb7-192"><a href="#cb7-192" aria-hidden="true" tabindex="-1"></a>  <span class="cf">return</span> <span class="vs">`&lt;div class="map-card"&gt;</span></span>
+<span id="cb7-193"><a href="#cb7-193" aria-hidden="true" tabindex="-1"></a><span class="vs">    &lt;div class="map-card-place"&gt;</span><span class="sc">${</span>p<span class="op">.</span><span class="at">csd</span><span class="sc">}</span><span class="vs">&lt;/div&gt;</span></span>
+<span id="cb7-194"><a href="#cb7-194" aria-hidden="true" tabindex="-1"></a><span class="vs">    &lt;div class="map-card-id"&gt;Neighbourhood </span><span class="sc">${</span>p<span class="op">.</span><span class="at">id</span><span class="sc">}</span><span class="vs"> · </span><span class="sc">${</span><span class="fu">fmt0</span>(p<span class="op">.</span><span class="at">pop</span>)<span class="sc">}</span><span class="vs"> residents (2021)&lt;/div&gt;</span></span>
+<span id="cb7-195"><a href="#cb7-195" aria-hidden="true" tabindex="-1"></a><span class="vs">    &lt;p&gt;&lt;strong&gt;</span><span class="sc">${</span><span class="fu">fmt1</span>(p<span class="op">.</span><span class="at">heavy</span>)<span class="sc">}</span><span class="vs">%&lt;/strong&gt; of buildings with heavy damage</span></span>
+<span id="cb7-196"><a href="#cb7-196" aria-hidden="true" tabindex="-1"></a><span class="vs">       &lt;span class="map-card-alt"&gt;(</span><span class="sc">${</span><span class="fu">fmt1</span>(p<span class="op">.</span><span class="at">heavy_r</span>)<span class="sc">}</span><span class="vs">% with retrofits)&lt;/span&gt;&lt;/p&gt;</span></span>
+<span id="cb7-197"><a href="#cb7-197" aria-hidden="true" tabindex="-1"></a><span class="vs">    &lt;p&gt;&lt;strong&gt;</span><span class="sc">${</span><span class="fu">fmt0</span>(p<span class="op">.</span><span class="at">displ</span>)<span class="sc">}</span><span class="vs">&lt;/strong&gt; per 1,000 people still displaced after 90 days</span></span>
+<span id="cb7-198"><a href="#cb7-198" aria-hidden="true" tabindex="-1"></a><span class="vs">       &lt;span class="map-card-alt"&gt;(</span><span class="sc">${</span><span class="fu">fmt0</span>(p<span class="op">.</span><span class="at">displ_r</span>)<span class="sc">}</span><span class="vs"> with retrofits)&lt;/span&gt;&lt;/p&gt;</span></span>
+<span id="cb7-199"><a href="#cb7-199" aria-hidden="true" tabindex="-1"></a><span class="vs">    </span><span class="sc">${</span>top<span class="op">.</span><span class="at">length</span> <span class="op">?</span> <span class="vs">`&lt;p class="map-card-flag"&gt;In the most affected fifth of southwest BC for </span><span class="sc">${</span>top<span class="op">.</span><span class="fu">join</span>(<span class="st">" and "</span>)<span class="sc">}</span><span class="vs">.&lt;/p&gt;`</span> <span class="op">:</span> <span class="st">""</span><span class="sc">}</span></span>
+<span id="cb7-200"><a href="#cb7-200" aria-hidden="true" tabindex="-1"></a><span class="vs">    &lt;div class="map-card-census"&gt;2021 census: renters </span><span class="sc">${</span><span class="fu">pct</span>(p<span class="op">.</span><span class="at">renter</span>)<span class="sc">}</span><span class="vs">, low income </span><span class="sc">${</span><span class="fu">pct</span>(p<span class="op">.</span><span class="at">lowinc</span>)<span class="sc">}</span><span class="vs">,</span></span>
+<span id="cb7-201"><a href="#cb7-201" aria-hidden="true" tabindex="-1"></a><span class="vs">      age 65+ </span><span class="sc">${</span><span class="fu">pct</span>(p<span class="op">.</span><span class="at">age65</span>)<span class="sc">}</span><span class="vs">, living alone </span><span class="sc">${</span><span class="fu">pct</span>(p<span class="op">.</span><span class="at">alone</span>)<span class="sc">}</span><span class="vs">, no English or French </span><span class="sc">${</span><span class="fu">pct</span>(p<span class="op">.</span><span class="at">nolang</span>)<span class="sc">}</span><span class="vs">.&lt;/div&gt;</span></span>
+<span id="cb7-202"><a href="#cb7-202" aria-hidden="true" tabindex="-1"></a><span class="vs">  &lt;/div&gt;`</span><span class="op">;</span></span>
+<span id="cb7-203"><a href="#cb7-203" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb7-204"><a href="#cb7-204" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-205"><a href="#cb7-205" aria-hidden="true" tabindex="-1"></a>openCard <span class="op">=</span> (f<span class="op">,</span> latlng) <span class="kw">=&gt;</span> L<span class="op">.</span><span class="fu">popup</span>({<span class="dt">maxWidth</span><span class="op">:</span> <span class="dv">300</span>})<span class="op">.</span><span class="fu">setLatLng</span>(latlng)<span class="op">.</span><span class="fu">setContent</span>(<span class="fu">cardHtml</span>(f<span class="op">.</span><span class="at">properties</span>))<span class="op">.</span><span class="fu">openOn</span>(map)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display hidden">
+<div id="map-card-1">
+<div id="ojs-cell-7-1" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+<div class="cell-output cell-output-display hidden">
+<div id="map-card-2">
+<div id="ojs-cell-7-2" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+<div class="cell-output cell-output-display hidden">
+<div id="map-card-3">
+<div id="ojs-cell-7-3" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+<div class="cell-output cell-output-display hidden">
+<div id="map-card-4">
+<div id="ojs-cell-7-4" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+<div class="cell-output cell-output-display hidden">
+<div id="map-card-5">
+<div id="ojs-cell-7-5" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+</div>
+<div id="map-search" class="cell hidden">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code hidden" id="cb8" data-startfrom="215" data-source-offset="-242"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 214;"><span id="cb8-215"><a href="#cb8-215" aria-hidden="true" tabindex="-1"></a>inRing <span class="op">=</span> (ring<span class="op">,</span> x<span class="op">,</span> y) <span class="kw">=&gt;</span> {</span>
+<span id="cb8-216"><a href="#cb8-216" aria-hidden="true" tabindex="-1"></a>  <span class="kw">let</span> inside <span class="op">=</span> <span class="kw">false</span><span class="op">;</span></span>
+<span id="cb8-217"><a href="#cb8-217" aria-hidden="true" tabindex="-1"></a>  <span class="cf">for</span> (<span class="kw">let</span> i <span class="op">=</span> <span class="dv">0</span><span class="op">,</span> j <span class="op">=</span> ring<span class="op">.</span><span class="at">length</span> <span class="op">-</span> <span class="dv">1</span><span class="op">;</span> i <span class="op">&lt;</span> ring<span class="op">.</span><span class="at">length</span><span class="op">;</span> j <span class="op">=</span> i<span class="op">++</span>) {</span>
+<span id="cb8-218"><a href="#cb8-218" aria-hidden="true" tabindex="-1"></a>    <span class="kw">const</span> [xi<span class="op">,</span> yi] <span class="op">=</span> ring[i]<span class="op">,</span> [xj<span class="op">,</span> yj] <span class="op">=</span> ring[j]<span class="op">;</span></span>
+<span id="cb8-219"><a href="#cb8-219" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> ((yi <span class="op">&gt;</span> y) <span class="op">!==</span> (yj <span class="op">&gt;</span> y) <span class="op">&amp;&amp;</span> x <span class="op">&lt;</span> (xj <span class="op">-</span> xi) <span class="op">*</span> (y <span class="op">-</span> yi) <span class="op">/</span> (yj <span class="op">-</span> yi) <span class="op">+</span> xi) inside <span class="op">=</span> <span class="op">!</span>inside<span class="op">;</span></span>
+<span id="cb8-220"><a href="#cb8-220" aria-hidden="true" tabindex="-1"></a>  }</span>
+<span id="cb8-221"><a href="#cb8-221" aria-hidden="true" tabindex="-1"></a>  <span class="cf">return</span> inside<span class="op">;</span></span>
+<span id="cb8-222"><a href="#cb8-222" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb8-223"><a href="#cb8-223" aria-hidden="true" tabindex="-1"></a>inPolygon <span class="op">=</span> (rings<span class="op">,</span> x<span class="op">,</span> y) <span class="kw">=&gt;</span> <span class="fu">inRing</span>(rings[<span class="dv">0</span>]<span class="op">,</span> x<span class="op">,</span> y) <span class="op">&amp;&amp;</span> <span class="op">!</span>rings<span class="op">.</span><span class="fu">slice</span>(<span class="dv">1</span>)<span class="op">.</span><span class="fu">some</span>(h <span class="kw">=&gt;</span> <span class="fu">inRing</span>(h<span class="op">,</span> x<span class="op">,</span> y))</span>
+<span id="cb8-224"><a href="#cb8-224" aria-hidden="true" tabindex="-1"></a>inFeature <span class="op">=</span> (f<span class="op">,</span> x<span class="op">,</span> y) <span class="kw">=&gt;</span> {</span>
+<span id="cb8-225"><a href="#cb8-225" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> g <span class="op">=</span> f<span class="op">.</span><span class="at">geometry</span><span class="op">;</span></span>
+<span id="cb8-226"><a href="#cb8-226" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> (g<span class="op">.</span><span class="at">type</span> <span class="op">===</span> <span class="st">"Polygon"</span>) <span class="cf">return</span> <span class="fu">inPolygon</span>(g<span class="op">.</span><span class="at">coordinates</span><span class="op">,</span> x<span class="op">,</span> y)<span class="op">;</span></span>
+<span id="cb8-227"><a href="#cb8-227" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> (g<span class="op">.</span><span class="at">type</span> <span class="op">===</span> <span class="st">"MultiPolygon"</span>) <span class="cf">return</span> g<span class="op">.</span><span class="at">coordinates</span><span class="op">.</span><span class="fu">some</span>(p <span class="kw">=&gt;</span> <span class="fu">inPolygon</span>(p<span class="op">,</span> x<span class="op">,</span> y))<span class="op">;</span></span>
+<span id="cb8-228"><a href="#cb8-228" aria-hidden="true" tabindex="-1"></a>  <span class="cf">return</span> <span class="kw">false</span><span class="op">;</span></span>
+<span id="cb8-229"><a href="#cb8-229" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb8-230"><a href="#cb8-230" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-231"><a href="#cb8-231" aria-hidden="true" tabindex="-1"></a>searchResult <span class="op">=</span> {</span>
+<span id="cb8-232"><a href="#cb8-232" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> (<span class="op">!</span>address <span class="op">||</span> address<span class="op">.</span><span class="fu">trim</span>()<span class="op">.</span><span class="at">length</span> <span class="op">&lt;</span> <span class="dv">4</span>) <span class="cf">return</span> <span class="kw">null</span><span class="op">;</span></span>
+<span id="cb8-233"><a href="#cb8-233" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> url <span class="op">=</span> <span class="st">"https://geocoder.api.gov.bc.ca/addresses.json?maxResults=1&amp;outputSRS=4326&amp;addressString="</span> <span class="op">+</span></span>
+<span id="cb8-234"><a href="#cb8-234" aria-hidden="true" tabindex="-1"></a>              <span class="pp">encodeURIComponent</span>(address)<span class="op">;</span></span>
+<span id="cb8-235"><a href="#cb8-235" aria-hidden="true" tabindex="-1"></a>  <span class="cf">try</span> {</span>
+<span id="cb8-236"><a href="#cb8-236" aria-hidden="true" tabindex="-1"></a>    <span class="kw">const</span> res <span class="op">=</span> <span class="cf">await</span> <span class="fu">fetch</span>(url)<span class="op">.</span><span class="fu">then</span>(r <span class="kw">=&gt;</span> r<span class="op">.</span><span class="fu">json</span>())<span class="op">;</span></span>
+<span id="cb8-237"><a href="#cb8-237" aria-hidden="true" tabindex="-1"></a>    <span class="kw">const</span> hit <span class="op">=</span> res<span class="op">.</span><span class="at">features</span> <span class="op">&amp;&amp;</span> res<span class="op">.</span><span class="at">features</span>[<span class="dv">0</span>]<span class="op">;</span></span>
+<span id="cb8-238"><a href="#cb8-238" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> (<span class="op">!</span>hit <span class="op">||</span> hit<span class="op">.</span><span class="at">properties</span><span class="op">.</span><span class="at">score</span> <span class="op">&lt;</span> <span class="dv">60</span>) {</span>
+<span id="cb8-239"><a href="#cb8-239" aria-hidden="true" tabindex="-1"></a>      L<span class="op">.</span><span class="fu">popup</span>()<span class="op">.</span><span class="fu">setLatLng</span>(map<span class="op">.</span><span class="fu">getCenter</span>())<span class="op">.</span><span class="fu">setContent</span>(<span class="st">"Address not found. Try adding the city."</span>)<span class="op">.</span><span class="fu">openOn</span>(map)<span class="op">;</span></span>
+<span id="cb8-240"><a href="#cb8-240" aria-hidden="true" tabindex="-1"></a>      <span class="cf">return</span> <span class="kw">null</span><span class="op">;</span></span>
+<span id="cb8-241"><a href="#cb8-241" aria-hidden="true" tabindex="-1"></a>    }</span>
+<span id="cb8-242"><a href="#cb8-242" aria-hidden="true" tabindex="-1"></a>    <span class="kw">const</span> [lon<span class="op">,</span> lat] <span class="op">=</span> hit<span class="op">.</span><span class="at">geometry</span><span class="op">.</span><span class="at">coordinates</span><span class="op">;</span></span>
+<span id="cb8-243"><a href="#cb8-243" aria-hidden="true" tabindex="-1"></a>    <span class="kw">const</span> f <span class="op">=</span> geo<span class="op">.</span><span class="at">features</span><span class="op">.</span><span class="fu">find</span>(g <span class="kw">=&gt;</span> <span class="fu">inFeature</span>(g<span class="op">,</span> lon<span class="op">,</span> lat))<span class="op">;</span></span>
+<span id="cb8-244"><a href="#cb8-244" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> (<span class="op">!</span>f) {</span>
+<span id="cb8-245"><a href="#cb8-245" aria-hidden="true" tabindex="-1"></a>      map<span class="op">.</span><span class="fu">setView</span>([lat<span class="op">,</span> lon]<span class="op">,</span> <span class="dv">12</span>)<span class="op">;</span></span>
+<span id="cb8-246"><a href="#cb8-246" aria-hidden="true" tabindex="-1"></a>      L<span class="op">.</span><span class="fu">popup</span>()<span class="op">.</span><span class="fu">setLatLng</span>([lat<span class="op">,</span> lon])<span class="op">.</span><span class="fu">setContent</span>(<span class="st">"This address is outside the study area (southwest BC)."</span>)<span class="op">.</span><span class="fu">openOn</span>(map)<span class="op">;</span></span>
+<span id="cb8-247"><a href="#cb8-247" aria-hidden="true" tabindex="-1"></a>      <span class="cf">return</span> <span class="kw">null</span><span class="op">;</span></span>
+<span id="cb8-248"><a href="#cb8-248" aria-hidden="true" tabindex="-1"></a>    }</span>
+<span id="cb8-249"><a href="#cb8-249" aria-hidden="true" tabindex="-1"></a>    map<span class="op">.</span><span class="fu">fitBounds</span>(L<span class="op">.</span><span class="fu">geoJSON</span>(f)<span class="op">.</span><span class="fu">getBounds</span>()<span class="op">,</span> {<span class="dt">maxZoom</span><span class="op">:</span> <span class="dv">14</span>})<span class="op">;</span></span>
+<span id="cb8-250"><a href="#cb8-250" aria-hidden="true" tabindex="-1"></a>    <span class="fu">openCard</span>(f<span class="op">,</span> [lat<span class="op">,</span> lon])<span class="op">;</span></span>
+<span id="cb8-251"><a href="#cb8-251" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> hit<span class="op">.</span><span class="at">properties</span><span class="op">.</span><span class="at">fullAddress</span><span class="op">;</span></span>
+<span id="cb8-252"><a href="#cb8-252" aria-hidden="true" tabindex="-1"></a>  } <span class="cf">catch</span> (e) {</span>
+<span id="cb8-253"><a href="#cb8-253" aria-hidden="true" tabindex="-1"></a>    L<span class="op">.</span><span class="fu">popup</span>()<span class="op">.</span><span class="fu">setLatLng</span>(map<span class="op">.</span><span class="fu">getCenter</span>())<span class="op">.</span><span class="fu">setContent</span>(<span class="st">"The address search is not available right now."</span>)<span class="op">.</span><span class="fu">openOn</span>(map)<span class="op">;</span></span>
+<span id="cb8-254"><a href="#cb8-254" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> <span class="kw">null</span><span class="op">;</span></span>
+<span id="cb8-255"><a href="#cb8-255" aria-hidden="true" tabindex="-1"></a>  }</span>
+<span id="cb8-256"><a href="#cb8-256" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display hidden">
+<div id="map-search-1">
+<div id="ojs-cell-8-1" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+<div class="cell-output cell-output-display hidden">
+<div id="map-search-2">
+<div id="ojs-cell-8-2" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+<div class="cell-output cell-output-display hidden">
+<div id="map-search-3">
+<div id="ojs-cell-8-3" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+<div class="cell-output cell-output-display hidden">
+<div id="map-search-4">
+<div id="ojs-cell-8-4" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+</div>
 
 
-</section>
 
 </main> <!-- /main -->
 <!-- Shared portfolio footer. Master copy: /Users/ecox/projects/_brand-kit/footer.html -->
@@ -252,6 +730,17 @@ ul.task-list li input[type="checkbox"] {
       if (!el.children.length && !el.textContent.replace(/[\s\u00a0]/g, "")) el.style.display = "none";
     });
   });
+</script>
+<script type="ojs-module-contents">
+eyJjb250ZW50cyI6W3sibWV0aG9kTmFtZSI6ImludGVycHJldCIsImNlbGxOYW1lIjoib2pzLWNlbGwtMSIsImlubGluZSI6ZmFsc2UsInNvdXJjZSI6ImltcG9ydCB7ZWJ9IGZyb20gXCIuL2pzL2ViX2NoYXJ0cy5qc1wiXG5cbnZpZXdvZiBtZWFzdXJlID0gSW5wdXRzLnJhZGlvKFxuICBuZXcgTWFwKFtbXCJIZWF2eSBidWlsZGluZyBkYW1hZ2VcIiwgXCJoZWF2eVwiXSwgW1wiRGlzcGxhY2VkIGF0IDkwIGRheXNcIiwgXCJkaXNwbFwiXV0pLFxuICB7dmFsdWU6IFwiZGlzcGxcIiwgbGFiZWw6IFwiU2hvd1wifSlcblxudmlld29mIHZhcmlhbnQgPSBJbnB1dHMucmFkaW8oXG4gIG5ldyBNYXAoW1tcIkFzIGJ1aWx0XCIsIFwiYmFzZVwiXSwgW1wiV2l0aCByZXRyb2ZpdHNcIiwgXCJyZXRyb1wiXV0pLFxuICB7dmFsdWU6IFwiYmFzZVwiLCBsYWJlbDogXCJCdWlsZGluZ3NcIn0pXG5cbnZpZXdvZiBjb21wYXJlID0gSW5wdXRzLnNlbGVjdChcbiAgbmV3IE1hcChbW1wiTm90aGluZyAoZGFtYWdlIG9ubHkpXCIsIFwibm9uZVwiXSwgW1wiJSByZW50ZXIgaG91c2Vob2xkc1wiLCBcInJlbnRlclwiXSxcbiAgICAgICAgICAgW1wiJSBpbiBsb3cgaW5jb21lXCIsIFwibG93aW5jXCJdLCBbXCIlIGFnZSA2NSBhbmQgb3ZlclwiLCBcImFnZTY1XCJdLFxuICAgICAgICAgICBbXCIlIGxpdmluZyBhbG9uZVwiLCBcImFsb25lXCJdLCBbXCIlIG5vIEVuZ2xpc2ggb3IgRnJlbmNoXCIsIFwibm9sYW5nXCJdXSksXG4gIHt2YWx1ZTogXCJub25lXCIsIGxhYmVsOiBcIkNvbXBhcmUgd2l0aFwifSlcblxudmlld29mIGFkZHJlc3MgPSBJbnB1dHMudGV4dCh7cGxhY2Vob2xkZXI6IFwiU3RyZWV0IGFkZHJlc3MsIGNpdHlcIiwgbGFiZWw6IFwiRmluZCBhbiBhZGRyZXNzXCIsXG4gICAgICAgICAgICAgICAgICAgICAgICAgICAgICBzdWJtaXQ6IFwiU2VhcmNoXCIsIHdpZHRoOiAzMDB9KVxuIn0seyJtZXRob2ROYW1lIjoiaW50ZXJwcmV0IiwiY2VsbE5hbWUiOiJvanMtY2VsbC0yIiwiaW5saW5lIjpmYWxzZSwic291cmNlIjoibWFwRGl2ID0ge1xuICBjb25zdCBkaXYgPSBodG1sYDxkaXYgY2xhc3M9XCJzY2VuYXJpby1tYXBcIj48L2Rpdj5gO1xuICB5aWVsZCBkaXY7XG59XG4ifSx7Im1ldGhvZE5hbWUiOiJpbnRlcnByZXQiLCJjZWxsTmFtZSI6Im9qcy1jZWxsLTMiLCJpbmxpbmUiOmZhbHNlLCJzb3VyY2UiOiJsZWdlbmQgPSB7XG4gIGlmIChjb21wYXJlID09PSBcIm5vbmVcIikge1xuICAgIGNvbnN0IGIgPSBicmVha3NbbWVhc3VyZV07XG4gICAgY29uc3QgZiA9IG1lYXN1cmUgPT09IFwiaGVhdnlcIiA/ICh4ID0+IGAke2ZtdDEoeCl9JWApIDogKHggPT4gZm10MCh4KSk7XG4gICAgY29uc3QgbGFiZWxzID0gW2B1bmRlciAke2YoYlswXSl9YCwgYCR7ZihiWzBdKX0gdG8gJHtmKGJbMV0pfWAsIGAke2YoYlsxXSl9IHRvICR7ZihiWzJdKX1gLFxuICAgICAgICAgICAgICAgICAgICBgJHtmKGJbMl0pfSB0byAke2YoYlszXSl9YCwgYCR7ZihiWzNdKX0gb3IgbW9yZWBdO1xuICAgIHJldHVybiBodG1sYDxkaXYgY2xhc3M9XCJtYXAtbGVnZW5kXCI+XG4gICAgICA8ZGl2IGNsYXNzPVwibWFwLWxlZ2VuZC10aXRsZVwiPiR7bWVhc3VyZSA9PT0gXCJoZWF2eVwiID8gXCIlIG9mIGJ1aWxkaW5ncyB3aXRoIGhlYXZ5IGRhbWFnZVwiIDogXCJEaXNwbGFjZWQgYXQgOTAgZGF5cywgcGVyIDEsMDAwIHBlb3BsZVwifSR7dmFyaWFudCA9PT0gXCJyZXRyb1wiID8gXCIsIHdpdGggcmV0cm9maXRzXCIgOiBcIlwifTwvZGl2PlxuICAgICAgPGRpdiBjbGFzcz1cIm1hcC1sZWdlbmQtcm93XCI+JHtsYWJlbHMubWFwKChsLCBpKSA9PiBodG1sYDxzcGFuIGNsYXNzPVwibWFwLWxlZ2VuZC1pdGVtXCI+PGkgc3R5bGU9XCJiYWNrZ3JvdW5kOiR7c2VxQ29sb3Vyc1tpXX1cIj48L2k+JHtsfTwvc3Bhbj5gKX1cbiAgICAgIDxzcGFuIGNsYXNzPVwibWFwLWxlZ2VuZC1pdGVtXCI+PGkgc3R5bGU9XCJiYWNrZ3JvdW5kOiR7ZWIuY29udGV4dH1cIj48L2k+bm8gcmVzdWx0czwvc3Bhbj48L2Rpdj5cbiAgICAgIDxkaXYgY2xhc3M9XCJtYXAtbGVnZW5kLW5vdGVcIj5CcmVha3MgYXJlIGZpZnRocyBvZiBuZWlnaGJvdXJob29kcywgYXMgYnVpbHQuPC9kaXY+XG4gICAgPC9kaXY+YDtcbiAgfVxuICBjb25zdCBjZWxscyA9IFsyLCAxLCAwXS5tYXAoYyA9PiBbMCwgMSwgMl0ubWFwKGQgPT4gaHRtbGA8aSBzdHlsZT1cImJhY2tncm91bmQ6JHtiaXZbY11bZF19XCI+PC9pPmApKTtcbiAgcmV0dXJuIGh0bWxgPGRpdiBjbGFzcz1cIm1hcC1sZWdlbmQgbWFwLWxlZ2VuZC1iaXZcIj5cbiAgICA8ZGl2IGNsYXNzPVwibWFwLWJpdi1ncmlkXCI+JHtjZWxscy5mbGF0KCl9PC9kaXY+XG4gICAgPGRpdiBjbGFzcz1cIm1hcC1iaXYtdGV4dFwiPlxuICAgICAgPGRpdj48c3Ryb25nPkFjcm9zczo8L3N0cm9uZz4gJHttZWFzdXJlID09PSBcImhlYXZ5XCIgPyBcImhlYXZ5IGJ1aWxkaW5nIGRhbWFnZVwiIDogXCJkaXNwbGFjZW1lbnRcIn0sIGxvdyB0byBoaWdoPC9kaXY+XG4gICAgICA8ZGl2PjxzdHJvbmc+VXA6PC9zdHJvbmc+ICUgJHtjb21wYXJlVGV4dFtjb21wYXJlXX0sIGxvdyB0byBoaWdoPC9kaXY+XG4gICAgICA8ZGl2PkVhY2ggaW4gdGhpcmRzIG9mIG5laWdoYm91cmhvb2RzLiBUaGUgZGFya2VzdCBzcXVhcmVzIGFyZSBoaWdoIG9uIGJvdGguPC9kaXY+XG4gICAgPC9kaXY+XG4gIDwvZGl2PmA7XG59XG4ifSx7Im1ldGhvZE5hbWUiOiJpbnRlcnByZXQiLCJjZWxsTmFtZSI6Im9qcy1jZWxsLTQiLCJpbmxpbmUiOmZhbHNlLCJzb3VyY2UiOiJcbi8vIExlYWZsZXQsIGxvYWRlZCBmcm9tIGEgQ0ROLCB3aXRoIGl0cyBzdHlsZXNoZWV0XG5MID0ge1xuICBjb25zdCBsaWIgPSBhd2FpdCByZXF1aXJlKFwibGVhZmxldEAxLjkuNC9kaXN0L2xlYWZsZXQuanNcIik7XG4gIGlmICghZG9jdW1lbnQuZ2V0RWxlbWVudEJ5SWQoXCJsZWFmbGV0LWNzc1wiKSkge1xuICAgIGNvbnN0IGxpbmsgPSBkb2N1bWVudC5jcmVhdGVFbGVtZW50KFwibGlua1wiKTtcbiAgICBsaW5rLmlkID0gXCJsZWFmbGV0LWNzc1wiOyBsaW5rLnJlbCA9IFwic3R5bGVzaGVldFwiO1xuICAgIGxpbmsuaHJlZiA9IFwiaHR0cHM6Ly9jZG4uanNkZWxpdnIubmV0L25wbS9sZWFmbGV0QDEuOS40L2Rpc3QvbGVhZmxldC5jc3NcIjtcbiAgICBkb2N1bWVudC5oZWFkLmFwcGVuZENoaWxkKGxpbmspO1xuICB9XG4gIHJldHVybiBsaWI7XG59XG5cbi8vIE9uZSBzbWFsbCBHZW9KU09OIGZpbGUgb2YgMjAyMSBkaXNzZW1pbmF0aW9uIGFyZWFzIHdpdGggcmVzdWx0cyAoUi8wNV9tYXBfZGF0YS5SKVxuZ2VvID0gRmlsZUF0dGFjaG1lbnQoXCJkYXRhL2RhX21hcC5nZW9qc29uXCIpLmpzb24oKVxuXG4vLyBGaWVsZHM6IGJhc2VsaW5lIGFuZCByZXRyb2ZpdCB2ZXJzaW9ucyBvZiBlYWNoIG1lYXN1cmVcbmZpZWxkID0gKHtoZWF2eToge2Jhc2U6IFwiaGVhdnlcIiwgcmV0cm86IFwiaGVhdnlfclwifSwgZGlzcGw6IHtiYXNlOiBcImRpc3BsXCIsIHJldHJvOiBcImRpc3BsX3JcIn19KVxuXG5tZWFzdXJlVGV4dCA9ICh7aGVhdnk6IFwib2YgYnVpbGRpbmdzIHdpdGggaGVhdnkgZGFtYWdlXCIsIGRpc3BsOiBcImRpc3BsYWNlZCBhdCA5MCBkYXlzIHBlciAxLDAwMCBwZW9wbGVcIn0pXG5cbi8vIEZpdmUgY2xhc3NlcyBmcm9tIHRoZSBiYXNlbGluZSB2YWx1ZXMgKHF1aW50aWxlcyBvZiBuZWlnaGJvdXJob29kcyksIHNvIHRoZVxuLy8gcmV0cm9maXQgdmlldyB1c2VzIHRoZSBzYW1lIGJyZWFrcyBhbmQgdGhlIHR3byBjYW4gYmUgY29tcGFyZWQgZGlyZWN0bHlcbmJyZWFrcyA9IHtcbiAgY29uc3Qgb3V0ID0ge307XG4gIGZvciAoY29uc3QgbSBvZiBbXCJoZWF2eVwiLCBcImRpc3BsXCJdKSB7XG4gICAgY29uc3QgdiA9IGdlby5mZWF0dXJlcy5tYXAoZiA9PiBmLnByb3BlcnRpZXNbbV0pLmZpbHRlcih4ID0+IHggIT0gbnVsbCk7XG4gICAgb3V0W21dID0gWzAuMiwgMC40LCAwLjYsIDAuOF0ubWFwKHAgPT4gZDMucXVhbnRpbGUodiwgcCkpO1xuICB9XG4gIHJldHVybiBvdXQ7XG59XG5cbi8vIFNlcXVlbnRpYWwgcmFtcCBpbiB0aGUgcHJvamVjdCBjb2xvdXJzOiBwYXBlciB0byBsaWdodCBjeWFuIHRvIGRlZXAgY3lhbiB0byBpbmtcbnNlcUNvbG91cnMgPSBkMy5xdWFudGl6ZShkMy5pbnRlcnBvbGF0ZVJnYkJhc2lzKFtlYi5wYXBlciwgXCIjMDBFNUZGXCIsIFwiIzAwNzM3RFwiLCBcIiMwQjJCMkVcIl0pLCA1KVxuXG4vLyBCaXZhcmlhdGUgdmlldzogdGhpcmRzIG9mIGRhbWFnZSAoY3lhbikgYnkgdGhpcmRzIG9mIHRoZSBjZW5zdXMgbWVhc3VyZVxuLy8gKG9yYW5nZSksIGNvbWJpbmVkIGJ5IG11bHRpcGx5aW5nIHRoZSB0d28gY29sb3VycywgYXMgaW4gYSBwcmludGVkIG92ZXJsYXlcbmN5YW4zICAgPSBbXCIjRkZGRkZGXCIsIFwiIzlGRTZFQ1wiLCBcIiMyQkE0QUVcIl1cbm9yYW5nZTMgPSBbXCIjRkZGRkZGXCIsIFwiI0ZGRDJBQVwiLCBcIiNGRjhBMkVcIl1cbm11bHRpcGx5ID0gKGEsIGIpID0+IHsgY29uc3QgeCA9IGQzLnJnYihhKSwgeSA9IGQzLnJnYihiKTtcbiAgcmV0dXJuIGQzLnJnYih4LnIgKiB5LnIgLyAyNTUsIHguZyAqIHkuZyAvIDI1NSwgeC5iICogeS5iIC8gMjU1KS5mb3JtYXRIZXgoKTsgfVxuYml2ID0gZDMucmFuZ2UoMykubWFwKGMgPT4gZDMucmFuZ2UoMykubWFwKGQgPT4gbXVsdGlwbHkoY3lhbjNbZF0sIG9yYW5nZTNbY10pKSkgIC8vIGJpdltjZW5zdXNdW2RhbWFnZV1cblxudGVydGlsZXMgPSB7XG4gIGNvbnN0IG91dCA9IHt9O1xuICBmb3IgKGNvbnN0IGsgb2YgW1wiaGVhdnlcIiwgXCJkaXNwbFwiLCBcInJlbnRlclwiLCBcImxvd2luY1wiLCBcImFnZTY1XCIsIFwiYWxvbmVcIiwgXCJub2xhbmdcIl0pIHtcbiAgICBjb25zdCB2ID0gZ2VvLmZlYXR1cmVzLm1hcChmID0+IGYucHJvcGVydGllc1trXSkuZmlsdGVyKHggPT4geCAhPSBudWxsKTtcbiAgICBvdXRba10gPSBbZDMucXVhbnRpbGUodiwgMSAvIDMpLCBkMy5xdWFudGlsZSh2LCAyIC8gMyldO1xuICB9XG4gIHJldHVybiBvdXQ7XG59XG5cbmNsYXNzT2YgPSAoeCwgYnIpID0+IHggPT0gbnVsbCA/IG51bGwgOiBkMy5iaXNlY3RSaWdodChiciwgeClcblxuY29tcGFyZVRleHQgPSAoe3JlbnRlcjogXCJyZW50ZXIgaG91c2Vob2xkc1wiLCBsb3dpbmM6IFwiaW4gbG93IGluY29tZVwiLCBhZ2U2NTogXCJhZ2UgNjUgYW5kIG92ZXJcIixcbiAgICAgICAgICAgICAgICBhbG9uZTogXCJsaXZpbmcgYWxvbmVcIiwgbm9sYW5nOiBcIm5vIEVuZ2xpc2ggb3IgRnJlbmNoXCJ9KVxuIn0seyJtZXRob2ROYW1lIjoiaW50ZXJwcmV0IiwiY2VsbE5hbWUiOiJvanMtY2VsbC01IiwiaW5saW5lIjpmYWxzZSwic291cmNlIjoiXG4vLyBCdWlsZCB0aGUgbWFwIG9uY2U7IGxhdGVyIGNlbGxzIG9ubHkgcmVzdHlsZSBpdFxubWFwID0ge1xuICBjb25zdCBtID0gTC5tYXAobWFwRGl2LCB7cHJlZmVyQ2FudmFzOiB0cnVlLCBtaW5ab29tOiA2LCBtYXhab29tOiAxNiwgc2Nyb2xsV2hlZWxab29tOiBmYWxzZX0pXG4gICAgLnNldFZpZXcoWzQ5LjEsIC0xMjMuNl0sIDgpO1xuICBMLnRpbGVMYXllcihcImh0dHBzOi8vc2VydmVyLmFyY2dpc29ubGluZS5jb20vQXJjR0lTL3Jlc3Qvc2VydmljZXMvQ2FudmFzL1dvcmxkX0xpZ2h0X0dyYXlfQmFzZS9NYXBTZXJ2ZXIvdGlsZS97en0ve3l9L3t4fVwiLFxuICAgICAgICAgICAgICB7YXR0cmlidXRpb246IFwiVGlsZXMgJmNvcHk7IEVzcmlcIiwgbWF4Wm9vbTogMTZ9KS5hZGRUbyhtKTtcbiAgLy8gUGxhY2UgbmFtZXMgYWJvdmUgdGhlIGNvbG91cnNcbiAgbS5jcmVhdGVQYW5lKFwibGFiZWxzXCIpOyBtLmdldFBhbmUoXCJsYWJlbHNcIikuc3R5bGUuekluZGV4ID0gNjUwOyBtLmdldFBhbmUoXCJsYWJlbHNcIikuc3R5bGUucG9pbnRlckV2ZW50cyA9IFwibm9uZVwiO1xuICBMLnRpbGVMYXllcihcImh0dHBzOi8vc2VydmVyLmFyY2dpc29ubGluZS5jb20vQXJjR0lTL3Jlc3Qvc2VydmljZXMvQ2FudmFzL1dvcmxkX0xpZ2h0X0dyYXlfUmVmZXJlbmNlL01hcFNlcnZlci90aWxlL3t6fS97eX0ve3h9XCIsXG4gICAgICAgICAgICAgIHtwYW5lOiBcImxhYmVsc1wiLCBtYXhab29tOiAxNn0pLmFkZFRvKG0pO1xuICAvLyBMZWFmbGV0IG5lZWRzIGEgc2l6ZSBjaGVjayB3aGVuZXZlciB0aGUgcGFnZSBsYXlvdXQgY2hhbmdlcyB0aGUgbWFwJ3Mgc2l6ZVxuICBjb25zdCBybyA9IG5ldyBSZXNpemVPYnNlcnZlcigoKSA9PiBtLmludmFsaWRhdGVTaXplKCkpO1xuICByby5vYnNlcnZlKG1hcERpdik7XG4gIGludmFsaWRhdGlvbi50aGVuKCgpID0+IHsgcm8uZGlzY29ubmVjdCgpOyBtLnJlbW92ZSgpOyB9KTtcbiAgcmV0dXJuIG07XG59XG5cbmxheWVyID0ge1xuICBjb25zdCBseXIgPSBMLmdlb0pTT04oZ2VvLCB7XG4gICAgc3R5bGU6IHt3ZWlnaHQ6IDAuMywgY29sb3I6IFwiI0ZGRkZGRlwiLCBvcGFjaXR5OiAwLjYsIGZpbGxPcGFjaXR5OiAwLjg1fSxcbiAgICBvbkVhY2hGZWF0dXJlOiAoZiwgbCkgPT4gbC5vbihcImNsaWNrXCIsIGUgPT4gb3BlbkNhcmQoZiwgZS5sYXRsbmcpKVxuICB9KS5hZGRUbyhtYXApO1xuICByZXR1cm4gbHlyO1xufVxuIn0seyJtZXRob2ROYW1lIjoiaW50ZXJwcmV0IiwiY2VsbE5hbWUiOiJvanMtY2VsbC02IiwiaW5saW5lIjpmYWxzZSwic291cmNlIjoiXG4vLyBSZXN0eWxlIHdoZW5ldmVyIGEgY29udHJvbCBjaGFuZ2VzXG5maWxsRm9yID0gZiA9PiB7XG4gIGNvbnN0IHAgPSBmLnByb3BlcnRpZXM7XG4gIGNvbnN0IHYgPSBwW2ZpZWxkW21lYXN1cmVdW3ZhcmlhbnRdXTtcbiAgaWYgKHYgPT0gbnVsbCB8fCAhcC5wb3ApIHJldHVybiBlYi5jb250ZXh0O1xuICBpZiAoY29tcGFyZSA9PT0gXCJub25lXCIpIHJldHVybiBzZXFDb2xvdXJzW2NsYXNzT2YodiwgYnJlYWtzW21lYXN1cmVdKV07XG4gIGNvbnN0IGMgPSBwW2NvbXBhcmVdO1xuICBpZiAoYyA9PSBudWxsKSByZXR1cm4gZWIuY29udGV4dDtcbiAgcmV0dXJuIGJpdltjbGFzc09mKGMsIHRlcnRpbGVzW2NvbXBhcmVdKV1bY2xhc3NPZih2LCB0ZXJ0aWxlc1ttZWFzdXJlXSldO1xufVxuXG5yZXN0eWxlID0gbGF5ZXIuc2V0U3R5bGUoZiA9PiAoe2ZpbGxDb2xvcjogZmlsbEZvcihmKX0pKVxuIn0seyJtZXRob2ROYW1lIjoiaW50ZXJwcmV0IiwiY2VsbE5hbWUiOiJvanMtY2VsbC03IiwiaW5saW5lIjpmYWxzZSwic291cmNlIjoiXG5mbXQwID0gZDMuZm9ybWF0KFwiLC4wZlwiKVxuZm10MSA9IGQzLmZvcm1hdChcIi4xZlwiKVxucGN0ID0geCA9PiB4ID09IG51bGwgPyBcIm5vdCBhdmFpbGFibGVcIiA6IGAke2ZtdDEoeCl9JWBcblxuLy8gUGxhaW4tbGFuZ3VhZ2UgY2FyZCBmb3Igb25lIG5laWdoYm91cmhvb2RcbmNhcmRIdG1sID0gcCA9PiB7XG4gIGlmICghcC5wb3AgfHwgcC5oZWF2eSA9PSBudWxsKSB7XG4gICAgcmV0dXJuIGA8ZGl2IGNsYXNzPVwibWFwLWNhcmRcIj48c3Ryb25nPiR7cC5jc2R9PC9zdHJvbmc+PGJyPk5vIHNjZW5hcmlvIHJlc3VsdHMgb3Igbm8gcmVzaWRlbnRzIGZvciB0aGlzIGFyZWEuPC9kaXY+YDtcbiAgfVxuICBjb25zdCB0b3AgPSBbcC50b3BfaCA/IFwiaGVhdnkgYnVpbGRpbmcgZGFtYWdlXCIgOiBudWxsLCBwLnRvcF9kID8gXCJkaXNwbGFjZW1lbnRcIiA6IG51bGxdLmZpbHRlcihCb29sZWFuKTtcbiAgcmV0dXJuIGA8ZGl2IGNsYXNzPVwibWFwLWNhcmRcIj5cbiAgICA8ZGl2IGNsYXNzPVwibWFwLWNhcmQtcGxhY2VcIj4ke3AuY3NkfTwvZGl2PlxuICAgIDxkaXYgY2xhc3M9XCJtYXAtY2FyZC1pZFwiPk5laWdoYm91cmhvb2QgJHtwLmlkfSDCtyAke2ZtdDAocC5wb3ApfSByZXNpZGVudHMgKDIwMjEpPC9kaXY+XG4gICAgPHA+PHN0cm9uZz4ke2ZtdDEocC5oZWF2eSl9JTwvc3Ryb25nPiBvZiBidWlsZGluZ3Mgd2l0aCBoZWF2eSBkYW1hZ2VcbiAgICAgICA8c3BhbiBjbGFzcz1cIm1hcC1jYXJkLWFsdFwiPigke2ZtdDEocC5oZWF2eV9yKX0lIHdpdGggcmV0cm9maXRzKTwvc3Bhbj48L3A+XG4gICAgPHA+PHN0cm9uZz4ke2ZtdDAocC5kaXNwbCl9PC9zdHJvbmc+IHBlciAxLDAwMCBwZW9wbGUgc3RpbGwgZGlzcGxhY2VkIGFmdGVyIDkwIGRheXNcbiAgICAgICA8c3BhbiBjbGFzcz1cIm1hcC1jYXJkLWFsdFwiPigke2ZtdDAocC5kaXNwbF9yKX0gd2l0aCByZXRyb2ZpdHMpPC9zcGFuPjwvcD5cbiAgICAke3RvcC5sZW5ndGggPyBgPHAgY2xhc3M9XCJtYXAtY2FyZC1mbGFnXCI+SW4gdGhlIG1vc3QgYWZmZWN0ZWQgZmlmdGggb2Ygc291dGh3ZXN0IEJDIGZvciAke3RvcC5qb2luKFwiIGFuZCBcIil9LjwvcD5gIDogXCJcIn1cbiAgICA8ZGl2IGNsYXNzPVwibWFwLWNhcmQtY2Vuc3VzXCI+MjAyMSBjZW5zdXM6IHJlbnRlcnMgJHtwY3QocC5yZW50ZXIpfSwgbG93IGluY29tZSAke3BjdChwLmxvd2luYyl9LFxuICAgICAgYWdlIDY1KyAke3BjdChwLmFnZTY1KX0sIGxpdmluZyBhbG9uZSAke3BjdChwLmFsb25lKX0sIG5vIEVuZ2xpc2ggb3IgRnJlbmNoICR7cGN0KHAubm9sYW5nKX0uPC9kaXY+XG4gIDwvZGl2PmA7XG59XG5cbm9wZW5DYXJkID0gKGYsIGxhdGxuZykgPT4gTC5wb3B1cCh7bWF4V2lkdGg6IDMwMH0pLnNldExhdExuZyhsYXRsbmcpLnNldENvbnRlbnQoY2FyZEh0bWwoZi5wcm9wZXJ0aWVzKSkub3Blbk9uKG1hcClcbiJ9LHsibWV0aG9kTmFtZSI6ImludGVycHJldCIsImNlbGxOYW1lIjoib2pzLWNlbGwtOCIsImlubGluZSI6ZmFsc2UsInNvdXJjZSI6IlxuLy8gQWRkcmVzcyBzZWFyY2g6IEJDIEFkZHJlc3MgR2VvY29kZXIsIHRoZW4gZmluZCB0aGUgbmVpZ2hib3VyaG9vZCB0aGF0IGNvbnRhaW5zIHRoZSBwb2ludC5cbi8vIFBsYW5hciBwb2ludC1pbi1wb2x5Z29uIChyYXkgY2FzdGluZykuIGQzLmdlb0NvbnRhaW5zIGlzIG5vdCB1c2VkIGJlY2F1c2UgaXRcbi8vIHJlYWRzIHJpbmcgZGlyZWN0aW9uIHRoZSBvcHBvc2l0ZSB3YXkgZnJvbSB0aGUgR2VvSlNPTiBzdGFuZGFyZC5cbmluUmluZyA9IChyaW5nLCB4LCB5KSA9PiB7XG4gIGxldCBpbnNpZGUgPSBmYWxzZTtcbiAgZm9yIChsZXQgaSA9IDAsIGogPSByaW5nLmxlbmd0aCAtIDE7IGkgPCByaW5nLmxlbmd0aDsgaiA9IGkrKykge1xuICAgIGNvbnN0IFt4aSwgeWldID0gcmluZ1tpXSwgW3hqLCB5al0gPSByaW5nW2pdO1xuICAgIGlmICgoeWkgPiB5KSAhPT0gKHlqID4geSkgJiYgeCA8ICh4aiAtIHhpKSAqICh5IC0geWkpIC8gKHlqIC0geWkpICsgeGkpIGluc2lkZSA9ICFpbnNpZGU7XG4gIH1cbiAgcmV0dXJuIGluc2lkZTtcbn1cbmluUG9seWdvbiA9IChyaW5ncywgeCwgeSkgPT4gaW5SaW5nKHJpbmdzWzBdLCB4LCB5KSAmJiAhcmluZ3Muc2xpY2UoMSkuc29tZShoID0+IGluUmluZyhoLCB4LCB5KSlcbmluRmVhdHVyZSA9IChmLCB4LCB5KSA9PiB7XG4gIGNvbnN0IGcgPSBmLmdlb21ldHJ5O1xuICBpZiAoZy50eXBlID09PSBcIlBvbHlnb25cIikgcmV0dXJuIGluUG9seWdvbihnLmNvb3JkaW5hdGVzLCB4LCB5KTtcbiAgaWYgKGcudHlwZSA9PT0gXCJNdWx0aVBvbHlnb25cIikgcmV0dXJuIGcuY29vcmRpbmF0ZXMuc29tZShwID0+IGluUG9seWdvbihwLCB4LCB5KSk7XG4gIHJldHVybiBmYWxzZTtcbn1cblxuc2VhcmNoUmVzdWx0ID0ge1xuICBpZiAoIWFkZHJlc3MgfHwgYWRkcmVzcy50cmltKCkubGVuZ3RoIDwgNCkgcmV0dXJuIG51bGw7XG4gIGNvbnN0IHVybCA9IFwiaHR0cHM6Ly9nZW9jb2Rlci5hcGkuZ292LmJjLmNhL2FkZHJlc3Nlcy5qc29uP21heFJlc3VsdHM9MSZvdXRwdXRTUlM9NDMyNiZhZGRyZXNzU3RyaW5nPVwiICtcbiAgICAgICAgICAgICAgZW5jb2RlVVJJQ29tcG9uZW50KGFkZHJlc3MpO1xuICB0cnkge1xuICAgIGNvbnN0IHJlcyA9IGF3YWl0IGZldGNoKHVybCkudGhlbihyID0+IHIuanNvbigpKTtcbiAgICBjb25zdCBoaXQgPSByZXMuZmVhdHVyZXMgJiYgcmVzLmZlYXR1cmVzWzBdO1xuICAgIGlmICghaGl0IHx8IGhpdC5wcm9wZXJ0aWVzLnNjb3JlIDwgNjApIHtcbiAgICAgIEwucG9wdXAoKS5zZXRMYXRMbmcobWFwLmdldENlbnRlcigpKS5zZXRDb250ZW50KFwiQWRkcmVzcyBub3QgZm91bmQuIFRyeSBhZGRpbmcgdGhlIGNpdHkuXCIpLm9wZW5PbihtYXApO1xuICAgICAgcmV0dXJuIG51bGw7XG4gICAgfVxuICAgIGNvbnN0IFtsb24sIGxhdF0gPSBoaXQuZ2VvbWV0cnkuY29vcmRpbmF0ZXM7XG4gICAgY29uc3QgZiA9IGdlby5mZWF0dXJlcy5maW5kKGcgPT4gaW5GZWF0dXJlKGcsIGxvbiwgbGF0KSk7XG4gICAgaWYgKCFmKSB7XG4gICAgICBtYXAuc2V0VmlldyhbbGF0LCBsb25dLCAxMik7XG4gICAgICBMLnBvcHVwKCkuc2V0TGF0TG5nKFtsYXQsIGxvbl0pLnNldENvbnRlbnQoXCJUaGlzIGFkZHJlc3MgaXMgb3V0c2lkZSB0aGUgc3R1ZHkgYXJlYSAoc291dGh3ZXN0IEJDKS5cIikub3Blbk9uKG1hcCk7XG4gICAgICByZXR1cm4gbnVsbDtcbiAgICB9XG4gICAgbWFwLmZpdEJvdW5kcyhMLmdlb0pTT04oZikuZ2V0Qm91bmRzKCksIHttYXhab29tOiAxNH0pO1xuICAgIG9wZW5DYXJkKGYsIFtsYXQsIGxvbl0pO1xuICAgIHJldHVybiBoaXQucHJvcGVydGllcy5mdWxsQWRkcmVzcztcbiAgfSBjYXRjaCAoZSkge1xuICAgIEwucG9wdXAoKS5zZXRMYXRMbmcobWFwLmdldENlbnRlcigpKS5zZXRDb250ZW50KFwiVGhlIGFkZHJlc3Mgc2VhcmNoIGlzIG5vdCBhdmFpbGFibGUgcmlnaHQgbm93LlwiKS5vcGVuT24obWFwKTtcbiAgICByZXR1cm4gbnVsbDtcbiAgfVxufVxuIn0seyJtZXRob2ROYW1lIjoiaW50ZXJwcmV0UXVpZXQiLCJzb3VyY2UiOiJzaGlueUlucHV0KCdtZWFzdXJlJykifSx7Im1ldGhvZE5hbWUiOiJpbnRlcnByZXRRdWlldCIsInNvdXJjZSI6InNoaW55SW5wdXQoJ3ZhcmlhbnQnKSJ9LHsibWV0aG9kTmFtZSI6ImludGVycHJldFF1aWV0Iiwic291cmNlIjoic2hpbnlJbnB1dCgnY29tcGFyZScpIn0seyJtZXRob2ROYW1lIjoiaW50ZXJwcmV0UXVpZXQiLCJzb3VyY2UiOiJzaGlueUlucHV0KCdhZGRyZXNzJykifV19
+</script>
+<script type="module">
+if (window.location.protocol === "file:") { alert("The OJS runtime does not work with file:// URLs. Please use a web server to view this document."); }
+window._ojs.paths.runtimeToDoc = "../..";
+window._ojs.paths.runtimeToRoot = "../..";
+window._ojs.paths.docToRoot = "";
+window._ojs.selfContained = false;
+window._ojs.runtime.interpretFromScriptTags();
 </script>
 <script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {

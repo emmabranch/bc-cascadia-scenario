@@ -2,8 +2,256 @@
 title: "Map"
 ---
 
-Explore the scenario for every neighbourhood in southwest BC.
+Explore the scenario for every neighbourhood (2021 census dissemination area) in southwest BC. Click a neighbourhood, or search for an address, to see its numbers in plain language. These are model estimates for an area, not for any one building.
 
-## Map
+```{ojs}
+//| label: map-controls
+import {eb} from "./js/eb_charts.js"
 
-Coming soon: one map with a switch between heavy building damage and displacement, a baseline and retrofit toggle, an address search, and a census layer to compare with.
+viewof measure = Inputs.radio(
+  new Map([["Heavy building damage", "heavy"], ["Displaced at 90 days", "displ"]]),
+  {value: "displ", label: "Show"})
+
+viewof variant = Inputs.radio(
+  new Map([["As built", "base"], ["With retrofits", "retro"]]),
+  {value: "base", label: "Buildings"})
+
+viewof compare = Inputs.select(
+  new Map([["Nothing (damage only)", "none"], ["% renter households", "renter"],
+           ["% in low income", "lowinc"], ["% age 65 and over", "age65"],
+           ["% living alone", "alone"], ["% no English or French", "nolang"]]),
+  {value: "none", label: "Compare with"})
+
+viewof address = Inputs.text({placeholder: "Street address, city", label: "Find an address",
+                              submit: "Search", width: 300})
+```
+
+```{ojs}
+//| label: map
+//| column: page
+mapDiv = {
+  const div = html`<div class="scenario-map"></div>`;
+  yield div;
+}
+```
+
+```{ojs}
+//| label: map-legend
+legend = {
+  if (compare === "none") {
+    const b = breaks[measure];
+    const f = measure === "heavy" ? (x => `${fmt1(x)}%`) : (x => fmt0(x));
+    const labels = [`under ${f(b[0])}`, `${f(b[0])} to ${f(b[1])}`, `${f(b[1])} to ${f(b[2])}`,
+                    `${f(b[2])} to ${f(b[3])}`, `${f(b[3])} or more`];
+    return html`<div class="map-legend">
+      <div class="map-legend-title">${measure === "heavy" ? "% of buildings with heavy damage" : "Displaced at 90 days, per 1,000 people"}${variant === "retro" ? ", with retrofits" : ""}</div>
+      <div class="map-legend-row">${labels.map((l, i) => html`<span class="map-legend-item"><i style="background:${seqColours[i]}"></i>${l}</span>`)}
+      <span class="map-legend-item"><i style="background:${eb.context}"></i>no results</span></div>
+      <div class="map-legend-note">Breaks are fifths of neighbourhoods, as built.</div>
+    </div>`;
+  }
+  const cells = [2, 1, 0].map(c => [0, 1, 2].map(d => html`<i style="background:${biv[c][d]}"></i>`));
+  return html`<div class="map-legend map-legend-biv">
+    <div class="map-biv-grid">${cells.flat()}</div>
+    <div class="map-biv-text">
+      <div><strong>Across:</strong> ${measure === "heavy" ? "heavy building damage" : "displacement"}, low to high</div>
+      <div><strong>Up:</strong> % ${compareText[compare]}, low to high</div>
+      <div>Each in thirds of neighbourhoods. The darkest squares are high on both.</div>
+    </div>
+  </div>`;
+}
+```
+
+::: {.small-note}
+Search uses the [BC Address Geocoder](https://www2.gov.bc.ca/gov/content/data/geographic-data-services/location-services/geocoder). The address you type is sent to that service to find its location and is not stored by this site. Basemap: Esri, light grey canvas.
+:::
+
+```{ojs}
+//| label: map-setup
+//| output: false
+
+// Leaflet, loaded from a CDN, with its stylesheet
+L = {
+  const lib = await require("leaflet@1.9.4/dist/leaflet.js");
+  if (!document.getElementById("leaflet-css")) {
+    const link = document.createElement("link");
+    link.id = "leaflet-css"; link.rel = "stylesheet";
+    link.href = "https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css";
+    document.head.appendChild(link);
+  }
+  return lib;
+}
+
+// One small GeoJSON file of 2021 dissemination areas with results (R/05_map_data.R)
+geo = FileAttachment("data/da_map.geojson").json()
+
+// Fields: baseline and retrofit versions of each measure
+field = ({heavy: {base: "heavy", retro: "heavy_r"}, displ: {base: "displ", retro: "displ_r"}})
+
+measureText = ({heavy: "of buildings with heavy damage", displ: "displaced at 90 days per 1,000 people"})
+
+// Five classes from the baseline values (quintiles of neighbourhoods), so the
+// retrofit view uses the same breaks and the two can be compared directly
+breaks = {
+  const out = {};
+  for (const m of ["heavy", "displ"]) {
+    const v = geo.features.map(f => f.properties[m]).filter(x => x != null);
+    out[m] = [0.2, 0.4, 0.6, 0.8].map(p => d3.quantile(v, p));
+  }
+  return out;
+}
+
+// Sequential ramp in the project colours: paper to light cyan to deep cyan to ink
+seqColours = d3.quantize(d3.interpolateRgbBasis([eb.paper, "#00E5FF", "#00737D", "#0B2B2E"]), 5)
+
+// Bivariate view: thirds of damage (cyan) by thirds of the census measure
+// (orange), combined by multiplying the two colours, as in a printed overlay
+cyan3   = ["#FFFFFF", "#9FE6EC", "#2BA4AE"]
+orange3 = ["#FFFFFF", "#FFD2AA", "#FF8A2E"]
+multiply = (a, b) => { const x = d3.rgb(a), y = d3.rgb(b);
+  return d3.rgb(x.r * y.r / 255, x.g * y.g / 255, x.b * y.b / 255).formatHex(); }
+biv = d3.range(3).map(c => d3.range(3).map(d => multiply(cyan3[d], orange3[c])))  // biv[census][damage]
+
+tertiles = {
+  const out = {};
+  for (const k of ["heavy", "displ", "renter", "lowinc", "age65", "alone", "nolang"]) {
+    const v = geo.features.map(f => f.properties[k]).filter(x => x != null);
+    out[k] = [d3.quantile(v, 1 / 3), d3.quantile(v, 2 / 3)];
+  }
+  return out;
+}
+
+classOf = (x, br) => x == null ? null : d3.bisectRight(br, x)
+
+compareText = ({renter: "renter households", lowinc: "in low income", age65: "age 65 and over",
+                alone: "living alone", nolang: "no English or French"})
+```
+
+```{ojs}
+//| label: map-build
+//| output: false
+
+// Build the map once; later cells only restyle it
+map = {
+  const m = L.map(mapDiv, {preferCanvas: true, minZoom: 6, maxZoom: 16, scrollWheelZoom: false})
+    .setView([49.1, -123.6], 8);
+  L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}",
+              {attribution: "Tiles &copy; Esri", maxZoom: 16}).addTo(m);
+  // Place names above the colours
+  m.createPane("labels"); m.getPane("labels").style.zIndex = 650; m.getPane("labels").style.pointerEvents = "none";
+  L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Reference/MapServer/tile/{z}/{y}/{x}",
+              {pane: "labels", maxZoom: 16}).addTo(m);
+  // Leaflet needs a size check whenever the page layout changes the map's size
+  const ro = new ResizeObserver(() => m.invalidateSize());
+  ro.observe(mapDiv);
+  invalidation.then(() => { ro.disconnect(); m.remove(); });
+  return m;
+}
+
+layer = {
+  const lyr = L.geoJSON(geo, {
+    style: {weight: 0.3, color: "#FFFFFF", opacity: 0.6, fillOpacity: 0.85},
+    onEachFeature: (f, l) => l.on("click", e => openCard(f, e.latlng))
+  }).addTo(map);
+  return lyr;
+}
+```
+
+```{ojs}
+//| label: map-style
+//| output: false
+
+// Restyle whenever a control changes
+fillFor = f => {
+  const p = f.properties;
+  const v = p[field[measure][variant]];
+  if (v == null || !p.pop) return eb.context;
+  if (compare === "none") return seqColours[classOf(v, breaks[measure])];
+  const c = p[compare];
+  if (c == null) return eb.context;
+  return biv[classOf(c, tertiles[compare])][classOf(v, tertiles[measure])];
+}
+
+restyle = layer.setStyle(f => ({fillColor: fillFor(f)}))
+```
+
+```{ojs}
+//| label: map-card
+//| output: false
+
+fmt0 = d3.format(",.0f")
+fmt1 = d3.format(".1f")
+pct = x => x == null ? "not available" : `${fmt1(x)}%`
+
+// Plain-language card for one neighbourhood
+cardHtml = p => {
+  if (!p.pop || p.heavy == null) {
+    return `<div class="map-card"><strong>${p.csd}</strong><br>No scenario results or no residents for this area.</div>`;
+  }
+  const top = [p.top_h ? "heavy building damage" : null, p.top_d ? "displacement" : null].filter(Boolean);
+  return `<div class="map-card">
+    <div class="map-card-place">${p.csd}</div>
+    <div class="map-card-id">Neighbourhood ${p.id} · ${fmt0(p.pop)} residents (2021)</div>
+    <p><strong>${fmt1(p.heavy)}%</strong> of buildings with heavy damage
+       <span class="map-card-alt">(${fmt1(p.heavy_r)}% with retrofits)</span></p>
+    <p><strong>${fmt0(p.displ)}</strong> per 1,000 people still displaced after 90 days
+       <span class="map-card-alt">(${fmt0(p.displ_r)} with retrofits)</span></p>
+    ${top.length ? `<p class="map-card-flag">In the most affected fifth of southwest BC for ${top.join(" and ")}.</p>` : ""}
+    <div class="map-card-census">2021 census: renters ${pct(p.renter)}, low income ${pct(p.lowinc)},
+      age 65+ ${pct(p.age65)}, living alone ${pct(p.alone)}, no English or French ${pct(p.nolang)}.</div>
+  </div>`;
+}
+
+openCard = (f, latlng) => L.popup({maxWidth: 300}).setLatLng(latlng).setContent(cardHtml(f.properties)).openOn(map)
+```
+
+```{ojs}
+//| label: map-search
+//| output: false
+
+// Address search: BC Address Geocoder, then find the neighbourhood that contains the point.
+// Planar point-in-polygon (ray casting). d3.geoContains is not used because it
+// reads ring direction the opposite way from the GeoJSON standard.
+inRing = (ring, x, y) => {
+  let inside = false;
+  for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) {
+    const [xi, yi] = ring[i], [xj, yj] = ring[j];
+    if ((yi > y) !== (yj > y) && x < (xj - xi) * (y - yi) / (yj - yi) + xi) inside = !inside;
+  }
+  return inside;
+}
+inPolygon = (rings, x, y) => inRing(rings[0], x, y) && !rings.slice(1).some(h => inRing(h, x, y))
+inFeature = (f, x, y) => {
+  const g = f.geometry;
+  if (g.type === "Polygon") return inPolygon(g.coordinates, x, y);
+  if (g.type === "MultiPolygon") return g.coordinates.some(p => inPolygon(p, x, y));
+  return false;
+}
+
+searchResult = {
+  if (!address || address.trim().length < 4) return null;
+  const url = "https://geocoder.api.gov.bc.ca/addresses.json?maxResults=1&outputSRS=4326&addressString=" +
+              encodeURIComponent(address);
+  try {
+    const res = await fetch(url).then(r => r.json());
+    const hit = res.features && res.features[0];
+    if (!hit || hit.properties.score < 60) {
+      L.popup().setLatLng(map.getCenter()).setContent("Address not found. Try adding the city.").openOn(map);
+      return null;
+    }
+    const [lon, lat] = hit.geometry.coordinates;
+    const f = geo.features.find(g => inFeature(g, lon, lat));
+    if (!f) {
+      map.setView([lat, lon], 12);
+      L.popup().setLatLng([lat, lon]).setContent("This address is outside the study area (southwest BC).").openOn(map);
+      return null;
+    }
+    map.fitBounds(L.geoJSON(f).getBounds(), {maxZoom: 14});
+    openCard(f, [lat, lon]);
+    return hit.properties.fullAddress;
+  } catch (e) {
+    L.popup().setLatLng(map.getCenter()).setContent("The address search is not available right now.").openOn(map);
+    return null;
+  }
+}
+```
