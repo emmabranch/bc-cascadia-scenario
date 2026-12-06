@@ -2,24 +2,268 @@
 title: "Findings"
 ---
 
-Who lives where the modelled damage would be greatest, and how unevenly the burden falls.
+```{r}
+#| label: setup
+library(dplyr)
+library(readr)
+
+# Results from the scripts in R/ (see the Methods page)
+rr     <- read_csv("data/results_rate_ratios.csv", show_col_types = FALSE)
+sens   <- read_csv("data/results_sensitivity.csv", show_col_types = FALSE)
+older  <- read_csv("data/results_older_housing.csv", show_col_types = FALSE)
+conc   <- read_csv("data/results_concentration.csv", show_col_types = FALSE)
+curves <- read_csv("data/curves_concentration.csv", show_col_types = FALSE)
+dn     <- read_csv("data/results_day_night.csv", show_col_types = FALSE)
+nnt    <- read_csv("data/results_retrofit_nnt.csv", show_col_types = FALSE)
+scen   <- read_csv("data/scenario_da2021.csv", show_col_types = FALSE)
+
+# Formatting helpers
+f0 <- function(x) format(round(x), big.mark = ",")
+f1 <- function(x) formatC(x, format = "f", digits = 1)
+f2 <- function(x) formatC(x, format = "f", digits = 2)
+ci <- function(lo, hi, f = f2) paste0(f(lo), " to ", f(hi))
+
+# Headline numbers used in the text
+renter_displ <- filter(rr, scope == "Study area", measure == "displ", group == "renter")
+dn_study     <- filter(dn, area == "Study area")
+nnt_study    <- filter(nnt, area == "Study area")
+conc_renter  <- filter(conc, measure == "displ", ranking == "renter")
+conc_lowinc  <- filter(conc, measure == "displ", ranking == "lowinc")
+gini_displ   <- filter(curves, measure == "displ", ranking == "gini")
+top10_share  <- 1 - approx(gini_displ$pop_share, gini_displ$burden_share, xout = 0.9)$y
+
+# Data for the interactive charts
+ojs_define(rr_data = rr, curve_data = filter(curves, ranking != "gini"), conc_data = conc)
+```
+
+Who lives in the neighbourhoods where the modelled damage would be greatest, and how unevenly the burden falls. All results describe areas, not individuals, and come from one scenario, not a forecast. The [Methods](methods.qmd) page explains how they were calculated.
 
 ## Who lives in the most affected areas
 
-Coming soon: rate ratios with 95% confidence intervals, by region.
+For each group, the chart compares the share of the group living in the most affected fifth of neighbourhoods with the share of its comparison group. A rate ratio above 1 means the group is more likely to live there.
+
+For example, `r f1(renter_displ$pct_group_in_top)`% of renter households live in the fifth of neighbourhoods with the most displacement, compared with `r f1(renter_displ$pct_comp_in_top)`% of owner households: a rate ratio of `r f2(renter_displ$rr)` (95% confidence interval `r ci(renter_displ$rr_lo, renter_displ$rr_hi)`).
+
+```{ojs}
+//| label: rr-controls
+import {eb, ebPlot} from "./js/eb_charts.js"
+
+viewof rr_measure = Inputs.radio(
+  new Map([["Heavy building damage", "heavy"], ["Displaced at 90 days", "displ"]]),
+  {value: "displ", label: "Measure"})
+
+viewof rr_scope = Inputs.radio(
+  ["Study area", "Vancouver Island and Coast", "Lower Mainland-Southwest"],
+  {value: "Study area", label: "Area",
+   format: d => d === "Study area" ? "All of southwest BC" : d.replace("-", "–")})
+```
+
+```{ojs}
+//| label: rr-data
+//| output: false
+rr_rows = transpose(rr_data)
+  .filter(d => d.measure === rr_measure && d.scope === rr_scope)
+  .sort((a, b) => b.rr - a.rr)
+
+rr_measure_words = rr_measure === "heavy" ? "the most heavy building damage" : "the most displacement"
+```
+
+```{ojs}
+//| label: rr-chart
+// Narrow screens (phones) get shorter labels and fewer ticks
+rr_narrow = width < 560
+rr_short = new Map([["renter", "Renters"], ["alone", "Living alone"], ["lowinc", "Low income"],
+                    ["age65", "Age 65+"], ["age014", "Age 0 to 14"], ["nolang", "No Eng. or Fr."]])
+rr_lab = d => rr_narrow ? rr_short.get(d.group) : d.group_label
+
+ebPlot(Plot, {
+  width: Math.min(width, 760), height: 360,
+  marginLeft: rr_narrow ? 104 : 170, marginRight: 24, marginTop: 34,
+  x: {type: "log", domain: [0.4, 3.2], ticks: rr_narrow ? [0.5, 1, 2, 3] : [0.5, 0.75, 1, 1.5, 2, 3],
+      tickFormat: d => d.toFixed(2), label: rr_narrow ? "Rate ratio (log scale), 95% CI" : "Rate ratio (log scale), with 95% confidence interval",
+      labelAnchor: "center", labelArrow: "none", grid: true},
+  y: {domain: rr_rows.map(rr_lab), label: null, grid: false},
+  marks: [
+    Plot.ruleX([1], {stroke: eb.ink, strokeWidth: 1.2}),
+    Plot.text([rr_narrow ? "less likely" : "less likely to live there"], {x: 0.97, frameAnchor: "top", dy: -24, textAnchor: "end", fill: eb.muted}),
+    Plot.text([rr_narrow ? "more likely" : "more likely to live there"], {x: 1.03, frameAnchor: "top", dy: -24, textAnchor: "start", fill: eb.muted}),
+    Plot.ruleY(rr_rows, {y: rr_lab, x1: "rr_lo", x2: "rr_hi", stroke: "#00737D", strokeWidth: 6, strokeLinecap: "round"}),
+    Plot.dot(rr_rows, {y: rr_lab, x: "rr", r: 8, fill: "#FF7A1A", stroke: eb.ink, strokeWidth: 1.5}),
+    Plot.text(rr_rows, {y: rr_lab, x: "rr", text: d => d.rr.toFixed(2), dy: -17, fontFamily: eb.mono, fill: eb.ink}),
+    Plot.tip(rr_rows, Plot.pointerY({
+      y: rr_lab, x: "rr",
+      title: d => `${d.group_label}: ${d.pct_group_in_top.toFixed(1)}% live in the areas with ${rr_measure_words}\n` +
+                  `${d.comparison}: ${d.pct_comp_in_top.toFixed(1)}%\n` +
+                  `Rate ratio ${d.rr.toFixed(2)} (95% CI ${d.rr_lo.toFixed(2)} to ${d.rr_hi.toFixed(2)})`
+    }))
+  ]
+})
+```
+
+Renter households, people living alone, and people in low income are more likely than their comparison groups to live in the most affected neighbourhoods, for both measures and in both regions. Older adults are slightly more likely to live there, and children and people who know neither English nor French are less likely. The results for older adults and for language are the least robust: they lose statistical significance in one sensitivity analysis (see [How robust are the results?](#how-robust-are-the-results)).
 
 ## How unevenly the burden falls
 
-Coming soon: concentration curves and indices.
+Displacement is concentrated in a small part of the population. The 10% of residents in the most affected neighbourhoods account for `r round(100 * top10_share)`% of everyone displaced at 90 days.
+
+The curves rank residents from the most to the least disadvantaged neighbourhood. A curve above the dashed line means those neighbourhoods carry more than an equal share of the burden.
+
+```{ojs}
+//| label: conc-controls
+viewof conc_measure = Inputs.radio(
+  new Map([["Heavy building damage", "heavy"], ["Displaced at 90 days", "displ"]]),
+  {value: "displ", label: "Measure"})
+```
+
+```{ojs}
+//| label: conc-data
+//| output: false
+conc_rows = transpose(curve_data).filter(d => d.measure === conc_measure)
+conc_names = new Map([["renter", "Ranked by % renter households"], ["lowinc", "Ranked by % low income"]])
+conc_burden = conc_measure === "heavy" ? "heavily damaged buildings" : "displacement"
+```
+
+```{ojs}
+//| label: conc-chart
+ebPlot(Plot, {
+  width: Math.min(width, 760), height: 420, marginLeft: 56, marginBottom: 44,
+  x: {domain: [0, 1], tickFormat: d => `${Math.round(d * 100)}%`,
+      label: width < 560 ? "Residents, most disadvantaged first" : "Residents, from the most to the least disadvantaged neighbourhood",
+      labelAnchor: "center", labelArrow: "none", grid: true},
+  y: {domain: [0, 1], tickFormat: d => `${Math.round(d * 100)}%`,
+      label: conc_measure === "heavy" ? "Share of heavy building damage" : "Share of all displacement", labelArrow: "none"},
+  color: {domain: ["renter", "lowinc"], range: ["#C2410C", "#00737D"],
+          legend: true, tickFormat: d => conc_names.get(d)},
+  marks: [
+    Plot.line([[0, 0], [1, 1]], {stroke: eb.muted, strokeDasharray: "5,4"}),
+    Plot.text([[0.62, 0.55]], {text: ["equal share"], rotate: -38, fill: eb.muted}),
+    Plot.line(conc_rows, {x: "pop_share", y: "burden_share", stroke: "ranking", strokeWidth: 3}),
+    Plot.tip(conc_rows, Plot.pointerX({
+      x: "pop_share", y: "burden_share", stroke: "ranking",
+      title: d => `${conc_names.get(d.ranking)}:\nthe ${Math.round(d.pop_share * 100)}% of residents in these neighbourhoods\n` +
+                  `carry ${Math.round(d.burden_share * 100)}% of ${conc_burden}`
+    }))
+  ]
+})
+```
+
+The concentration index summarizes each curve in one number, from −1 to 1. Negative values mean the burden is concentrated in more disadvantaged neighbourhoods; 0 means it is spread evenly. For displacement, the index is `r f2(conc_renter$index)` (95% CI `r ci(conc_renter$lo, conc_renter$hi)`) with neighbourhoods ranked by renter households, and `r f2(conc_lowinc$index)` (`r ci(conc_lowinc$lo, conc_lowinc$hi)`) ranked by low income.
 
 ## Day and night
 
-Coming soon: death rates for a daytime and a night-time earthquake.
+NRCan models the same earthquake at two times of day. Many more people would die in a daytime earthquake than at night. This is consistent with more people being in larger non-wood buildings such as offices, shops, and schools during the day, and at home in wood-frame houses at night (verify against NRCan's documentation).
+
+:::: {.stat-row}
+::: {.stat-box}
+[`r f0(dn_study$rate_day)`]{.num}
+
+[deaths per 100,000 occupants in a daytime earthquake]{.lab}
+:::
+::: {.stat-box}
+[`r f0(dn_study$rate_night)`]{.num}
+
+[deaths per 100,000 occupants in a night-time earthquake]{.lab}
+:::
+::: {.stat-box}
+[`r f1(dn_study$rr)`×]{.num}
+
+[rate ratio, day vs night (95% CI `r ci(dn_study$rr_lo, dn_study$rr_hi, f1)`)]{.lab}
+:::
+::::
+
+The gap is smallest in Victoria (rate ratio `r f1(dn$rr[dn$area == "Victoria"])`), where the night-time death rate is among the highest in the study area. This fits a city with many older homes (verify against building types).
+
+::: {.callout-note collapse="true" appearance="simple"}
+## By municipality
+
+Municipalities with at least 20 daytime deaths in the scenario.
+
+```{r}
+#| label: dn-table
+dn |>
+  filter(area != "Study area") |>
+  arrange(desc(rr)) |>
+  transmute(Municipality = area,
+            `Day, per 100,000` = f0(rate_day),
+            `Night, per 100,000` = f0(rate_night),
+            `Rate ratio (95% CI)` = paste0(f1(rr), " (", ci(rr_lo, rr_hi, f1), ")")) |>
+  knitr::kable(align = "lrrr")
+```
+:::
 
 ## What retrofitting would change
 
-Coming soon: the retrofit variant and a "number needed to treat".
+NRCan also runs the scenario with older buildings upgraded to a higher seismic design level. This is a model comparison, not a costed plan.
+
+:::: {.stat-row}
+::: {.stat-box}
+[`r f0(sum(scen$res_displ_90d))` → `r f0(sum(scen$r1_res_displ_90d))`]{.num}
+
+[residents displaced at 90 days, without and with retrofits]{.lab}
+:::
+::: {.stat-box}
+[`r f1(nnt_study$housed_per_building)`]{.num}
+
+[residents kept in their homes for each building upgraded]{.lab}
+:::
+::: {.stat-box}
+[`r f0(nnt_study$per_death_avoided)`]{.num}
+
+[buildings upgraded for each daytime death avoided]{.lab}
+:::
+::::
+
+The last two numbers borrow the idea of a "number needed to treat" from clinical epidemiology. Retrofits keep the most people housed per building in the denser cities: `r f1(nnt$housed_per_building[nnt$area == "Victoria"])` residents per building in Victoria and `r f1(nnt$housed_per_building[nnt$area == "Vancouver"])` in Vancouver. In Port Alberni, which has the highest share of heavily damaged buildings in the study area, retrofits do less for displacement but still avoid one daytime death for every `r f0(nnt$per_death_avoided[nnt$area == "Port Alberni"])` buildings upgraded.
+
+::: {.callout-note collapse="true" appearance="simple"}
+## By municipality
+
+Municipalities where retrofits avoid at least 1,000 displaced residents, plus Port Alberni.
+
+```{r}
+#| label: nnt-table
+nnt |>
+  filter(area != "Study area") |>
+  arrange(desc(housed_per_building)) |>
+  transmute(Municipality = area,
+            `Buildings upgraded` = f0(upgraded),
+            `Displaced residents avoided` = f0(displ_avoided),
+            `Residents housed per building` = f1(housed_per_building),
+            `Buildings per daytime death avoided` = f0(per_death_avoided)) |>
+  knitr::kable(align = "lrrrr")
+```
+:::
 
 ## How robust are the results?
 
-Coming soon: sensitivity analyses.
+Each sensitivity analysis changes one choice and repeats the study-area rate ratios. The direction of every result holds in every analysis. In one, limited to neighbourhoods where NRCan's population estimate and the 2021 census agree within 25%, the results for older adults and for language lose statistical significance.
+
+::: {.callout-note collapse="true" appearance="simple"}
+## Sensitivity analyses
+
+Rate ratios (95% CI) for the study area.
+
+```{r}
+#| label: sens-table
+analysis_labels <- c(
+  main = "Main analysis",
+  complete = "Complete damage only",
+  top_tenth = "Most affected tenth, not fifth",
+  retrofit = "Retrofit variant",
+  unchanged_da = "Neighbourhoods with unchanged boundaries",
+  quality_ok = "No census data quality flag",
+  census_denom = "Census population as the denominator",
+  pop_agree = "NRCan and census populations within 25%"
+)
+sens |>
+  mutate(cell = paste0(f2(rr), " (", ci(rr_lo, rr_hi), ")"),
+         Measure = if_else(measure_label == "heavy", "Heavy damage", "Displacement"),
+         Analysis = analysis_labels[analysis]) |>
+  arrange(desc(measure_label), match(analysis, names(analysis_labels))) |>
+  select(Measure, Analysis, group_label, cell) |>
+  tidyr::pivot_wider(names_from = group_label, values_from = cell) |>
+  knitr::kable()
+```
+
+As a check on the model rather than an equity finding, homes built in 1980 or earlier are more likely than newer homes to be in the most affected neighbourhoods (rate ratio `r f2(older$rr[older$measure == "displ"])` for displacement, 95% CI `r ci(older$rr_lo[older$measure == "displ"], older$rr_hi[older$measure == "displ"])`). This is expected, because NRCan's model uses building age.
+:::

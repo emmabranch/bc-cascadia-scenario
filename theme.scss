@@ -59,3 +59,7 @@
 /* ---------- Spacing ---------- */
 h3 { margin-top: 1.8rem; }
 html { scroll-padding-top: 70px; }
+
+// Wide tables inside fold-out sections scroll sideways on phones
+.callout-body-container { overflow-x: auto; }
+.callout-body-container table { min-width: 36rem; }

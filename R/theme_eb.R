@@ -51,7 +51,8 @@ eb_projects <- list(
   "gravel-geometry"            = c("#526340", "#AEB7FD", "#B7C48F"),
   "scotland-seas-indicators"   = c("#546700", "#FF8A3D", "#B0E020"),
   "bc-sasquatch"               = c("#2E6B00", "#FF6A13", "#A8E04A"),
-  "bc-bear-conflict"           = c("#4A3399", "#FFD166", "#B9AEF5")
+  "bc-bear-conflict"           = c("#4A3399", "#FFD166", "#B9AEF5"),
+  "bc-cascadia-scenario"       = c("#00737D", "#FF7A1A", "#00E5FF")
 )
 
 .eb <- new.env()
