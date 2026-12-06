@@ -17,6 +17,8 @@ project:
     - data/results_day_night.csv
     - data/results_concentration.csv
     - data/results_retrofit_nnt.csv
+    - data/results_floodplain.csv
+    - data/floodplain_by_csd.csv
 
 website:
   title: "The Big One, Block by Block"

@@ -15,6 +15,8 @@ conc   <- read_csv("data/results_concentration.csv", show_col_types = FALSE)
 curves <- read_csv("data/curves_concentration.csv", show_col_types = FALSE)
 dn     <- read_csv("data/results_day_night.csv", show_col_types = FALSE)
 nnt    <- read_csv("data/results_retrofit_nnt.csv", show_col_types = FALSE)
+fpl    <- read_csv("data/results_floodplain.csv", show_col_types = FALSE)
+fp_csd <- read_csv("data/floodplain_by_csd.csv", show_col_types = FALSE)
 scen   <- read_csv("data/scenario_da2021.csv", show_col_types = FALSE)
 
 # Formatting helpers
@@ -233,6 +235,68 @@ nnt |>
   knitr::kable(align = "lrrrr")
 ```
 :::
+
+## Shaking and river floodplains
+
+NRCan's scenario covers shaking only. As a first look at water, this section adds BC's historical floodplain maps: 200-year river floodplains and alluvial fans mapped between 1976 and 1997. They do not cover coastal or tsunami flooding, or the diked Fraser delta, so Richmond and most of Delta are not included. A neighbourhood counts as "in a floodplain" if at least half its area is.
+
+```{r}
+#| label: fp-numbers
+fp_main <- filter(fpl, outcome == "Floodplain and most shaken fifth (main)")
+fp_alone <- filter(fp_main, group == "alone"); fp_low <- filter(fp_main, group == "lowinc")
+fp_nolang <- filter(fp_main, group == "nolang")
+res_fp   <- sum(fp_csd$res_in_fp)
+res_both <- sum(fp_csd$res_both)
+```
+
+:::: {.stat-row}
+::: {.stat-box}
+[`r f0(res_fp)`]{.num}
+
+[residents in neighbourhoods mostly inside a mapped river floodplain]{.lab}
+:::
+::: {.stat-box}
+[`r f0(res_both)`]{.num}
+
+[of them also in the most shaken fifth of neighbourhoods (heavy building damage)]{.lab}
+:::
+::::
+
+Few people live in both, so the confidence intervals are wide. People living alone are `r f2(fp_alone$rr)` times as likely as people in other households to live in a neighbourhood that is both floodplain and most shaken (95% CI `r ci(fp_alone$rr_lo, fp_alone$rr_hi)`), and people in low income `r f2(fp_low$rr)` times as likely (`r ci(fp_low$rr_lo, fp_low$rr_hi)`). People who know neither English nor French are less likely (`r f2(fp_nolang$rr)`, `r ci(fp_nolang$rr_lo, fp_nolang$rr_hi)`). Many of these neighbourhoods are in Port Coquitlam, Squamish, Langley, Campbell River, and the Cowichan Valley.
+
+::: {.callout-note collapse="true" appearance="simple"}
+## Rate ratios and municipalities
+
+Rate ratios (95% CI) for living in a neighbourhood that is in a floodplain, and one that is both in a floodplain and in the most shaken fifth. The sensitivity analysis counts a neighbourhood as in a floodplain if at least 10% of its area is.
+
+```{r}
+#| label: fp-table
+fpl |>
+  mutate(cell = paste0(f2(rr), " (", ci(rr_lo, rr_hi), ")"),
+         outcome = recode(outcome,
+           "Floodplain (at least half the DA)" = "Floodplain",
+           "Floodplain and most shaken fifth (main)" = "Floodplain and most shaken",
+           "Floodplain (10% or more of the DA) and most shaken fifth (sensitivity)" = "Sensitivity: 10% of area")) |>
+  select(Group = group_label, outcome, cell) |>
+  tidyr::pivot_wider(names_from = outcome, values_from = cell) |>
+  knitr::kable(align = "lrrr")
+```
+
+Municipalities with at least 1,000 residents in floodplain neighbourhoods, plus the story places.
+
+```{r}
+#| label: fp-csd-table
+fp_csd |>
+  filter(res_in_fp >= 1000 | csdname %in% c("Victoria", "Port Alberni", "Vancouver", "Richmond")) |>
+  transmute(Municipality = csdname,
+            `Residents in floodplain neighbourhoods` = f0(res_in_fp),
+            `% of residents` = f1(pct_in_fp),
+            `Also most shaken` = f0(res_both)) |>
+  knitr::kable(align = "lrrr")
+```
+:::
+
+Liquefaction, which matters most on the Fraser delta, is not yet included.
 
 ## How robust are the results?
 

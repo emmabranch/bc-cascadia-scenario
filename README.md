@@ -20,6 +20,7 @@ Draft. The project:
 ## Data and licences
 
 - **Earthquake scenario:** Natural Resources Canada, National Earthquake Scenario Catalogue, scenario "Cascadia Interface Best Fault, Magnitude 9.0" (SIM9p0_CascadiaInterfaceBestFault), release v1.2.2, settled-area indicators. [GitHub](https://github.com/OpenDRR/earthquake-scenarios) · [Open Government Portal](https://open.canada.ca/data/en/dataset/26c57e53-2646-491b-b385-5813b23d8a96). Contains information licensed under the [Open Government Licence – Canada](https://open.canada.ca/en/open-government-licence-canada).
+- **River floodplains:** Province of British Columbia, Mapped Floodplains in BC (Historical), [BC Data Catalogue](https://catalogue.data.gov.bc.ca/dataset/mapped-floodplains-in-bc-historical). Contains information licensed under the [Open Government Licence – British Columbia](https://www2.gov.bc.ca/gov/content/data/policy-standards/open-data/open-government-licence-bc). Downloaded by R/09_floodplain.R.
 - **Census:** Statistics Canada, 2021 Census Profile for dissemination areas (98-401-X2021006); Correspondence Files (92-156-X), 2021 edition; Geographic Attribute File (92-151-X), 2021 edition; 2021 dissemination area cartographic boundary file. Used under the [Statistics Canada Open Licence](https://www.statcan.gc.ca/en/reference/licence).
 - **Code:** MIT licence (see [LICENSE](LICENSE)).
 
@@ -39,6 +40,8 @@ R/rr_functions.R            shared functions for R/03 and R/04
 R/05_map_data.R             simplified DA boundaries with results, for the web map
 R/06_extra_analyses.R       day vs night deaths, concentration indices, older housing
 R/07_retrofit_nnt.R         retrofit "number needed to treat"
+R/08_story_maps.R           static maps and chart for the scroll story
+R/09_floodplain.R           shaking and river floodplains (downloads the BC layer)
 data/                       processed outputs (committed)
 data-raw/                   downloaded inputs (not committed)
 ```

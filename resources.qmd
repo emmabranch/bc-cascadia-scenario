@@ -95,6 +95,7 @@ CSV files from the R analysis. Column names are explained in the scripts on [Git
 - [Day and night death rates, by municipality](data/results_day_night.csv){download="cascadia_day_night.csv"}
 - [Concentration indices and Gini coefficients](data/results_concentration.csv){download="cascadia_concentration.csv"}
 - [Retrofit comparison, by municipality](data/results_retrofit_nnt.csv){download="cascadia_retrofit.csv"}
+- [River floodplain rate ratios](data/results_floodplain.csv){download="cascadia_floodplain_rate_ratios.csv"} and [by municipality](data/floodplain_by_csd.csv){download="cascadia_floodplain_by_municipality.csv"}
 - [Results for every neighbourhood](data/da_results.csv){download="cascadia_neighbourhoods.csv"}: scenario results and census percentages for each 2021 dissemination area
 - [Neighbourhood map (GeoJSON)](data/da_map.geojson){download="cascadia_neighbourhoods.geojson"}: simplified boundaries for mapping, not for measuring area
 
@@ -102,6 +103,7 @@ CSV files from the R analysis. Column names are explained in the scripts on [Git
 
 - **Charts, text, and files from this site:** free to reuse under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Please credit "Emma Branch, [Source to Sea Data](https://sourcetoseadata.ca)" and link to the page.
 - **Earthquake scenario:** Natural Resources Canada, National Earthquake Scenario Catalogue, Cascadia Interface Best Fault M9.0, release v1.2.2. Contains information licensed under the [Open Government Licence – Canada](https://open.canada.ca/en/open-government-licence-canada). Please also cite [Hobbs, Journeay, and Rotheram (2021)](https://doi.org/10.4095/328364).
+- **River floodplains:** Province of British Columbia, Mapped Floodplains in BC (Historical). Contains information licensed under the [Open Government Licence – British Columbia](https://www2.gov.bc.ca/gov/content/data/policy-standards/open-data/open-government-licence-bc).
 - **Census data:** Statistics Canada, 2021 Census of Population. Used under the [Statistics Canada Open Licence](https://www.statcan.gc.ca/en/reference/licence).
 - **Code:** MIT licence, on [GitHub](https://github.com/emmabranch/bc-cascadia-scenario).
 

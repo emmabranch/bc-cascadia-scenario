@@ -174,6 +174,7 @@ ul.task-list li input[type="checkbox"] {
 <h2 class="anchored" data-anchor-id="data-sources">Data sources</h2>
 <ul>
 <li><strong>Earthquake scenario.</strong> Natural Resources Canada (NRCan), National Earthquake Scenario Catalogue, “Cascadia Interface Best Fault, Magnitude 9.0”, release v1.2.2. Settled-area indicators, plus the per-building files for occupants and for the retrofit comparison. The scenario combines ground shaking from the 2020 Canadian Seismic Hazard Model, a national model of buildings and the people in them, a national soil model, and FEMA Hazus damage functions (<a href="https://doi.org/10.4095/328364">Hobbs, Journeay, and Rotheram, 2021</a>). Open Government Licence – Canada.</li>
+<li><strong>River floodplains.</strong> Province of British Columbia, Mapped Floodplains in BC (Historical), BC Data Catalogue. 200-year floodplains and alluvial fans digitized from 1:5,000 mapsheets designated between 1976 and 1997. Open Government Licence – British Columbia.</li>
 <li><strong>Census.</strong> Statistics Canada, 2021 Census Profile for dissemination areas (98-401-X2021006), the 2021 Correspondence Files (92-156-X), the 2021 Geographic Attribute File (92-151-X), and the 2021 dissemination area cartographic boundary file. Statistics Canada Open Licence.</li>
 </ul>
 </section>
@@ -247,6 +248,7 @@ ul.task-list li input[type="checkbox"] {
 <p><strong>Concentration curves and indices.</strong> Residents were ranked from the most to the least disadvantaged DA (by % low income, and separately by % renter households), and their cumulative share of each measure was plotted against their cumulative share of the population. The concentration index summarizes the curve, from −1 to 1; negative values mean the burden falls more on disadvantaged areas. The Gini coefficient uses the same method with residents ranked by the measure itself.</p>
 <p><strong>Day and night.</strong> NRCan models the scenario at two times of day, placing people in buildings by time of day as in Hazus (daytime 9 a.m. to 5 p.m., night-time 7 p.m. to 7 a.m.). Death rates per 100,000 occupants were compared as a rate ratio, day to night, for the study area and for each municipality with at least 20 daytime deaths.</p>
 <p><strong>Retrofit comparison.</strong> NRCan’s retrofit run raises every building below moderate seismic code to moderate code. Buildings with a post-disaster function, such as hospitals, go to high code, and unreinforced masonry can only reach low code (<a href="https://doi.org/10.4095/328364">Hobbs, Journeay, and Rotheram, 2021</a>). Buildings were counted as upgraded if their modelled damage differs between the two runs. The “number needed to treat” is buildings upgraded per resident kept from displacement, or per daytime death avoided. These are differences between two model runs, so no confidence intervals are given.</p>
+<p><strong>River floodplains.</strong> Each DA’s share of land area inside a mapped floodplain or alluvial fan was calculated by overlay in BC Albers. A DA was counted as in a floodplain if at least half its area was, and as “both” if it was also in the most affected fifth for heavy building damage. Rate ratios and bootstrap intervals were calculated as above. A sensitivity analysis counted DAs with at least 10% of their area in a floodplain.</p>
 </section>
 <section id="sensitivity-analyses" class="level2">
 <h2 class="anchored" data-anchor-id="sensitivity-analyses">Sensitivity analyses</h2>
@@ -273,6 +275,7 @@ ul.task-list li input[type="checkbox"] {
 <li><strong>Crude comparisons.</strong> The groups overlap (for example, many people who live alone are also renters or older adults), and the rate ratios are not adjusted for one another. They should not be read as independent effects.</li>
 <li><strong>Boundary changes.</strong> For the minority of DAs that changed between 2016 and 2021, results were shared out by population, which assumes damage is spread evenly within the old DA.</li>
 <li><strong>Census suppression.</strong> Some small DAs have suppressed census values and are left out of the analyses that use them, mostly in rural areas and First Nations reserves. Results there are less certain.</li>
+<li><strong>Floodplain maps.</strong> The provincial floodplain maps are decades old, cover river flooding only, and do not include the diked Fraser delta, coastal flooding, or tsunami. Residents are assumed to be spread evenly across each DA, which is an approximation. The floodplain results are context, not a flood model.</li>
 <li><strong>Uncertainty.</strong> Confidence intervals cover variation between areas only. The larger uncertainty in the earthquake, building, and damage models is not quantified here.</li>
 </ul>
 </section>
