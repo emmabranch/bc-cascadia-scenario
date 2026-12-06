@@ -64,7 +64,9 @@ census_ids <- c(
   age_65plus       = 24,    #   65 years and over
   hh_total_size    = 50,    # Total - Private households by household size - 100% data
   hh_one_person    = 51,    #   1 person
-  lim_at_pct       = 345,   # Prevalence of low income, LIM-AT (%)
+  lim_total        = 335,   # Total - LIM low-income status, population in private households
+  lim_at_count     = 340,   #   In low income, LIM-AT (count, used for rate ratios)
+  lim_at_pct       = 345,   # Prevalence of low income, LIM-AT (%) (matches VCH)
   lang_total       = 383,   # Total - Knowledge of official languages
   lang_neither     = 387,   #   Neither English nor French
   hh_total_tenure  = 1414,  # Total - Private households by tenure - 25% sample data
@@ -78,3 +80,4 @@ census_ids <- c(
 # Processed outputs (committed; small)
 # -----------------------------------------------------------------------------
 scenario_da2021_file <- "data/scenario_da2021.csv"
+da_analysis_file     <- "data/da_analysis.csv"
