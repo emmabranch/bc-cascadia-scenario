@@ -102,6 +102,7 @@ CSV files from the R analysis. Column names are explained in the scripts on [Git
 
 - [Rate ratios by group, measure, and region](data/results_rate_ratios.csv){download="cascadia_rate_ratios.csv"}
 - [Sensitivity analyses](data/results_sensitivity.csv){download="cascadia_sensitivity.csv"}
+- [Adjusted rate ratios (neighbourhood-level models)](data/results_adjusted_rr.csv){download="cascadia_adjusted_rate_ratios.csv"}
 - [Day and night death rates, by municipality](data/results_day_night.csv){download="cascadia_day_night.csv"}
 - [Concentration indices and Gini coefficients](data/results_concentration.csv){download="cascadia_concentration.csv"}
 - [Retrofit comparison, by municipality](data/results_retrofit_nnt.csv){download="cascadia_retrofit.csv"}

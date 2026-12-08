@@ -46,6 +46,7 @@ R/09_floodplain.R           shaking and river floodplains (downloads the BC laye
 R/10_banner.R               hero banner stripes
 R/11_liquefaction.R         shaking and liquefaction (MVSMMP maps)
 R/12_liquefaction_map.R     static liquefaction maps (Findings and story)
+R/13_adjusted_rr.R          adjusted rate ratios (neighbourhood-level regression)
 data/                       processed outputs (committed)
 data-raw/                   downloaded inputs (not committed)
 ```

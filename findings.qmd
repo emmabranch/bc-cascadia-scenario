@@ -17,6 +17,7 @@ dn     <- read_csv("data/results_day_night.csv", show_col_types = FALSE)
 nnt    <- read_csv("data/results_retrofit_nnt.csv", show_col_types = FALSE)
 fpl    <- read_csv("data/results_floodplain.csv", show_col_types = FALSE)
 fp_csd <- read_csv("data/floodplain_by_csd.csv", show_col_types = FALSE)
+adj    <- read_csv("data/results_adjusted_rr.csv", show_col_types = FALSE)
 liq    <- read_csv("data/results_liquefaction.csv", show_col_types = FALSE)
 liq_csd <- read_csv("data/liquefaction_by_csd.csv", show_col_types = FALSE)
 liq_da <- read_csv("data/da_liquefaction.csv", show_col_types = FALSE)
@@ -106,6 +107,57 @@ ebPlot(Plot, {
 ```
 
 Renter households, people living alone, and people in low income are more likely than their comparison groups to live in the most affected neighbourhoods, for both measures and in both regions. Older adults are slightly more likely to live there, and children and people who know neither English nor French are less likely. The results for older adults and for language are the least robust: they lose statistical significance in one sensitivity analysis (see [How robust are the results?](#how-robust-are-the-results)).
+
+
+## Adjusted for each other
+
+The groups above overlap: many people who live alone also rent, and many are older adults. To see which characteristics still go with more damage once the others are taken into account, the six census measures were put into one model at the neighbourhood level. Each rate ratio below compares neighbourhoods that differ by 10 percentage points in one characteristic (for example, 40% vs 30% renter households), with the other five held fixed. This is a different measure from the group rate ratios above, so the numbers should not be compared directly.
+
+```{r}
+#| label: adj-numbers
+adj_d <- filter(adj, outcome == "Displaced at 90 days", resample == "DA")
+ad <- function(x, m = "adjusted") filter(adj_d, exposure == x, model == m)
+adj_txt <- function(x, m = "adjusted") {
+  r <- ad(x, m); paste0(f2(r$rr), " (95% CI ", ci(r$rr_lo, r$rr_hi), ")")
+}
+```
+
+**Renting and living alone stand out.** For displacement at 90 days, the adjusted rate ratio is `r adj_txt("pct_alone")` per 10 percentage points more one-person households, and `r adj_txt("pct_renter")` per 10 points more renter households. Both stay above 1 when region or older housing is added, and when whole municipalities are resampled instead of neighbourhoods.
+
+**Two results reverse.** Low income goes from `r f2(ad("pct_lowinc", "crude")$rr)` on its own to `r adj_txt("pct_lowinc")` once the other measures are included, so its crude association seems to be carried mostly by renting and living alone. Children (age 0 to 14) go from `r f2(ad("pct_0_14", "crude")$rr)` to `r f2(ad("pct_0_14")$rr)`. Neighbourhoods with many children have few one-person households, so the model has trouble separating the two, and this result is more likely an artefact of that overlap than a real pattern.
+
+Older housing explains part of the renter result: adding the share of homes built in 1980 or earlier lowers it to `r f2(ad("pct_renter", "housing")$rr)`. These are neighbourhood-level results and say nothing about why any household lives where it does.
+
+::: {.callout-note collapse="true" appearance="simple"}
+## All adjusted models
+
+Rate ratios (95% CI) per 10 percentage points. **Crude:** each measure on its own. **Adjusted:** all six together. **+ region:** also adjusted for economic region. **+ older housing:** also adjusted for the share of homes built in 1980 or earlier, which shows how much of each result goes with older buildings. **Municipalities resampled:** the adjusted model, with confidence intervals from resampling whole municipalities, which allows for neighbouring areas being alike.
+
+```{r}
+#| label: adj-table
+adj_table <- function(out) {
+  adj |>
+    filter(outcome == out) |>
+    mutate(col = case_when(resample == "Municipality" ~ "Municipalities resampled",
+                           model == "crude" ~ "Crude", model == "adjusted" ~ "Adjusted",
+                           model == "region" ~ "+ region", model == "housing" ~ "+ older housing"),
+           cell = paste0(f2(rr), " (", ci(rr_lo, rr_hi), ")")) |>
+    select(Characteristic = exposure_label, col, cell) |>
+    tidyr::pivot_wider(names_from = col, values_from = cell) |>
+    knitr::kable(align = c("l", rep("r", 5)))
+}
+adj_table("Displaced at 90 days")
+```
+
+Heavy building damage (no municipality resampling):
+
+```{r}
+#| label: adj-table-heavy
+adj_table("Heavy building damage")
+```
+
+`r f0(adj$n_da[1])` neighbourhoods with complete census data. Quasi-Poisson models with the night-time occupants (displacement) or all modelled buildings (heavy damage) as the offset; see [Methods](methods.qmd#analysis).
+:::
 
 ## How unevenly the burden falls
 

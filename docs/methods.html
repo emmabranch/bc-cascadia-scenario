@@ -245,6 +245,7 @@ ul.task-list li input[type="checkbox"] {
 <h2 class="anchored" data-anchor-id="analysis">Analysis</h2>
 <p><strong>Rate ratios.</strong> For each group, the rate ratio is the share of the group living in the most affected fifth of DAs divided by the same share for its comparison group. A rate ratio of 2 means the group is twice as likely to live there. Rate ratios are unadjusted (crude). Each group is compared separately, so the results describe who lives where, not why.</p>
 <p><strong>Ratios of means.</strong> As a check that uses every DA rather than a cut-off, the population-weighted mean of each measure for the group was divided by the same mean for its comparison group.</p>
+<p><strong>Adjusted rate ratios.</strong> Because the groups overlap, the six census percentages were also modelled together at the DA level: a quasi-Poisson regression with a log link, with residents displaced at 90 days as the outcome and NRCan’s night-time occupants as the offset (and, separately, buildings with heavy damage, with all modelled buildings as the offset). Rate ratios are per 10 percentage points. Models were fitted for each characteristic alone (crude), all six together (adjusted), and the adjusted model plus economic region, or plus the share of dwellings built in 1980 or earlier. Building age is on the path from neighbourhood to damage in NRCan’s model, so that last model shows how much of each result goes with older housing rather than adjusting for a confounder. Confidence intervals are from the same DA bootstrap as below; a sensitivity analysis resampled whole municipalities. Strongly correlated characteristics, such as the shares of children and of one-person households, are hard to separate in these models.</p>
 <p><strong>Confidence intervals.</strong> 95% confidence intervals come from a cluster bootstrap over DAs (2,000 resamples, percentile intervals), with the most-affected flag held fixed. They describe variation between areas only. They do not include uncertainty in NRCan’s models of shaking, buildings, or damage, which is likely larger.</p>
 <p><strong>Concentration curves and indices.</strong> Residents were ranked from the most to the least disadvantaged DA (by % low income, and separately by % renter households), and their cumulative share of each measure was plotted against their cumulative share of the population. The concentration index summarizes the curve, from −1 to 1; negative values mean the burden falls more on disadvantaged areas. The Gini coefficient uses the same method with residents ranked by the measure itself.</p>
 <p><strong>Day and night.</strong> NRCan models the scenario at two times of day, placing people in buildings by time of day as in Hazus (daytime 9 a.m. to 5 p.m., night-time 7 p.m. to 7 a.m.). Death rates per 100,000 occupants were compared as a rate ratio, day to night, for the study area and for each municipality with at least 20 daytime deaths.</p>
@@ -274,7 +275,7 @@ ul.task-list li input[type="checkbox"] {
 <li><strong>Typical buildings, not real ones.</strong> NRCan’s building model assigns typical buildings to areas from land use, census data, and building age. It represents typical conditions in an area and, as NRCan notes, should not be used for any individual building or property.</li>
 <li><strong>Two population sources.</strong> NRCan’s model is based on 2016-era data. Its night-time population in the study area is 3,631,937, compared with 3,913,044 residents in the 2021 census. In 2,406 DAs the two differ by more than 25%. A sensitivity analysis restricted to DAs where they agree gives the same main results.</li>
 <li><strong>Areas, not people.</strong> All results are ecological. A rate ratio of 2 for renters means renters are more likely to live in the most affected neighbourhoods, not that any renter’s building is more likely to be damaged. Within a neighbourhood, renters and owners may live in very different buildings.</li>
-<li><strong>Crude comparisons.</strong> The groups overlap (for example, many people who live alone are also renters or older adults), and the rate ratios are not adjusted for one another. They should not be read as independent effects.</li>
+<li><strong>Crude comparisons.</strong> The groups overlap (for example, many people who live alone are also renters or older adults), and the main rate ratios are not adjusted for one another. The adjusted models on the Findings page help, but they are ecological: they describe neighbourhoods, and an association at the neighbourhood level may not hold for individuals (the ecological fallacy).</li>
 <li><strong>Boundary changes.</strong> For the minority of DAs that changed between 2016 and 2021, results were shared out by population, which assumes damage is spread evenly within the old DA.</li>
 <li><strong>Census suppression.</strong> Some small DAs have suppressed census values and are left out of the analyses that use them, mostly in rural areas and First Nations reserves. Results there are less certain.</li>
 <li><strong>Floodplain maps.</strong> The provincial floodplain maps are decades old, cover river flooding only, and do not include the diked Fraser delta, coastal flooding, or tsunami. Residents are assumed to be spread evenly across each DA, which is an approximation. The floodplain results are context, not a flood model.</li>
@@ -298,14 +299,14 @@ ul.task-list li input[type="checkbox"] {
     <div class="eb-footer-heading">Portfolio projects</div>
     <nav class="eb-footer-projects" aria-label="Portfolio projects">
       <a href="https://emmabranch.github.io/redcap-starter-kit/">REDCap starter kit</a>
-      <a href="https://emmabranch.github.io/bc-housing-indicators/">BC housing indicators</a>
+      <a href="https://emmabranch.github.io/bc-housing-indicators/">BC municipal housing indicators</a>
       <a href="https://emmabranch.github.io/bc-fish-stock-status/">BC fish stock status</a>
       <a href="https://emmabranch.github.io/bc-lightstation-qc/">BC lightstation sea temperatures</a>
       <a href="https://emmabranch.github.io/bc-wildfire-bigquery/">BC wildfire history</a>
       <a href="https://emmabranch.github.io/vch-climate-equity-profile/">VCH climate equity profile</a>
       <a href="https://emmabranch.shinyapps.io/bc-salmon-explorer">BC Salmon Explorer</a>
       <a href="https://emmabranch.github.io/ontario-claims-caribou/">Ontario mining claims and caribou</a>
-      <a href="https://emmabranch.github.io/salish-sea-whales/">Salish Sea whales</a>
+      <a href="https://emmabranch.github.io/salish-sea-whales/">Whales of the Salish Sea</a>
       <a href="https://emmabranch.github.io/bike-recall-surveillance/">Bike recall surveillance</a>
       <a href="https://emmabranch.github.io/gravel-geometry/">Gravel geometry explorer</a>
       <a href="https://emmabranch.github.io/scotland-seas-indicators/">State of Scotland's Seas</a>
@@ -313,6 +314,7 @@ ul.task-list li input[type="checkbox"] {
       <a href="https://emmabranch.github.io/bc-sasquatch/">Where would Sasquatch live?</a>
       <a href="https://emmabranch.github.io/bc-bear-conflict/">Bears, berries, and bins</a>
       <a href="https://emmabranch.github.io/bc-cascadia-scenario/">The Big One, Block by Block</a>
+      <a href="https://emmabranch.github.io/bc-white-christmas/">Will it be a white Christmas?</a>
     </nav>
     <div class="eb-footer-contact">
       <a href="https://github.com/emmabranch">GitHub</a>
