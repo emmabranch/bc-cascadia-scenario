@@ -62,7 +62,7 @@ outline <- study |> filter(csdname %in% story_places) |> group_by(csdname) |> su
 # -----------------------------------------------------------------------------
 # 2. Map helper
 # -----------------------------------------------------------------------------
-# bbox in longitude and latitude; the map itself is drawn in BC Albers
+# bbox in longitude and latitude; the map itself is drawn in UTM zone 10N
 story_map <- function(xlim, ylim, fill_col = "cl", place = NULL, title = NULL,
                       labels = NULL, line_w = 0.05) {
   p <- ggplot() +
@@ -82,7 +82,9 @@ story_map <- function(xlim, ylim, fill_col = "cl", place = NULL, title = NULL,
                         label.r = unit(0, "pt"), label.padding = unit(3, "pt"))
   }
   p +
-    coord_sf(crs = 3005, default_crs = 4326, xlim = xlim, ylim = ylim, expand = FALSE) +
+    # UTM zone 10N (central meridian 123 W) keeps north straight up in southwest
+    # BC; BC Albers (126 W) tilted Vancouver and Richmond by about 2 degrees
+    coord_sf(crs = 26910, default_crs = 4326, xlim = xlim, ylim = ylim, expand = FALSE) +
     labs(title = title, x = NULL, y = NULL) +
     theme_eb(base_size = 13, grid = "none") +
     theme(axis.text = element_blank(), axis.ticks = element_blank(), axis.ticks.x = element_blank(),

@@ -20,6 +20,10 @@ project:
     - data/results_retrofit_nnt.csv
     - data/results_floodplain.csv
     - data/floodplain_by_csd.csv
+    - data/results_liquefaction.csv
+    - data/liquefaction_by_csd.csv
+    - data/liquefaction_residents_by_band.csv
+    - data/da_liquefaction.csv
 
 website:
   title: "The Big One, Block by Block"

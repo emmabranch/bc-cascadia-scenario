@@ -45,22 +45,16 @@
   }
 }
 
-/* ---------- Hero title: orange with an ink outline and hard ink shadow ---------- */
-.hero-full h1 .hero-title-main {
-  color: #FF7A1A;
-  -webkit-text-stroke: 0.06em #111111;
-  paint-order: stroke fill;
-  text-shadow: 0.07em 0.07em 0 #111111;
-}
-/* Subtitle under the title: ink, lighter and smaller */
+/* ---------- Hero title and subtitle ----------
+   As on the other portfolio sites: title in the hero ink, subtitle in the pop
+   colour at the same size. Orange alone on cyan is only 1.9:1, so the subtitle
+   keeps a thin ink outline and hard ink shadow to carry the contrast. */
+.hero-full h1 .hero-title-main { color: #111111; }
 .hero-full h1 .accent {
-  color: #111111;
-  font-size: 0.42em;
-  font-weight: 700;
-  letter-spacing: -0.01em;
-  line-height: 1.25;
-  margin-top: 0.9rem;
-  max-width: 40rem;
+  color: #FF7A1A;
+  -webkit-text-stroke: 0.05em #111111;
+  paint-order: stroke fill;
+  text-shadow: 0.05em 0.05em 0 #111111;
 }
 /* Ink shadow on the motif badge */
 .hero-motif { box-shadow: 5px 5px 0 #111111; }
@@ -179,4 +173,11 @@ html { scroll-padding-top: 70px; }
   .cr-section .sticky-col .sticky-col-stack { padding: 1rem 1rem 0 0.75rem; align-items: start; }
   .cr-section .sticky-col .sticky-col-stack .sticky { margin: 0 auto auto !important; }
   .cr-section .narrative-col .narrative { font-size: 1.12rem; padding: 1.1rem 1.2rem; box-shadow: 5px 5px 0 #111111; border-left-width: 10px; }
+}
+
+// Observable Inputs: let radio rows use the full text width (the default
+// 640px cap wrapped the Area options onto two lines on Findings)
+form.oi-3a86ea.oi-3a86ea {  // doubled class: Inputs injects its own styles later
+  max-width: none;
+  --label-width: 5.5rem;
 }

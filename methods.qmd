@@ -33,6 +33,7 @@ This is an ecological, cross-sectional analysis of one earthquake scenario. The 
 
 - **Earthquake scenario.** Natural Resources Canada (NRCan), National Earthquake Scenario Catalogue, "Cascadia Interface Best Fault, Magnitude 9.0", release v1.2.2. Settled-area indicators, plus the per-building files for occupants and for the retrofit comparison. The scenario combines ground shaking from the 2020 Canadian Seismic Hazard Model, a national model of buildings and the people in them, a national soil model, and FEMA Hazus damage functions ([Hobbs, Journeay, and Rotheram, 2021](https://doi.org/10.4095/328364)). Open Government Licence – Canada.
 - **River floodplains.** Province of British Columbia, Mapped Floodplains in BC (Historical), BC Data Catalogue. 200-year floodplains and alluvial fans digitized from 1:5,000 mapsheets designated between 1976 and 1997. Open Government Licence – British Columbia.
+- **Liquefaction.** Metro Vancouver Seismic Microzonation Mapping Project ([MVSMMP](https://metrovanmicromap.ca/)), Western University, Map 13, Seismic-Induced Liquefaction Hazard Potential, 2% probability of exceedance in 50 years ([doi:10.5683/SP3/X23A5D](https://doi.org/10.5683/SP3/X23A5D)); Map 12, the same at 10% in 50 years ([doi:10.5683/SP3/2OSVI0](https://doi.org/10.5683/SP3/2OSVI0)); and Map 03, Liquefaction Susceptibility ([doi:10.5683/SP3/68QQXS](https://doi.org/10.5683/SP3/68QQXS)), on Borealis. Maps 12 and 13 give a liquefaction index (LPIish) for each geological subunit, from cone penetration tests and other site measurements, grouped into six hazard bands. Used with the permission of the map authors for this non-commercial site; the original map layers are not redistributed.
 - **Census.** Statistics Canada, 2021 Census Profile for dissemination areas (98-401-X2021006), the 2021 Correspondence Files (92-156-X), the 2021 Geographic Attribute File (92-151-X), and the 2021 dissemination area cartographic boundary file. Statistics Canada Open Licence.
 
 ## Geography
@@ -79,6 +80,8 @@ This is an ecological, cross-sectional analysis of one earthquake scenario. The 
 
 **River floodplains.** Each DA's share of land area inside a mapped floodplain or alluvial fan was calculated by overlay in BC Albers. A DA was counted as in a floodplain if at least half its area was, and as "both" if it was also in the most affected fifth for heavy building damage. Rate ratios and bootstrap intervals were calculated as above. A sensitivity analysis counted DAs with at least 10% of their area in a floodplain.
 
+**Liquefaction.** The MVSMMP maps cover western Metro Vancouver, so this analysis uses the DAs with at least half their area inside the mapped area. Each DA's share of area in the "very high" or "severe" bands of Map 13 (index above 15) was calculated by overlay in NAD83 / UTM zone 10N. A DA was counted as high hazard if at least half its area was in those bands, and residents in each band were estimated by areal weighting. Rate ratios and bootstrap intervals were calculated as above, within the mapped DAs. Sensitivity analyses used the severe band only, Map 12 (10% probability of exceedance in 50 years), and Map 03 (high or very high susceptibility). Maps 12 and 13 combine shaking from all earthquake sources over a return period, so they are context for NRCan's Cascadia scenario, not part of it.
+
 ## Sensitivity analyses
 
 Each sensitivity analysis changes one choice and repeats the study-area rate ratios:
@@ -104,6 +107,7 @@ The direction of every rate ratio is the same in every analysis. In the last one
 - **Boundary changes.** For the minority of DAs that changed between 2016 and 2021, results were shared out by population, which assumes damage is spread evenly within the old DA.
 - **Census suppression.** Some small DAs have suppressed census values and are left out of the analyses that use them, mostly in rural areas and First Nations reserves. Results there are less certain.
 - **Floodplain maps.** The provincial floodplain maps are decades old, cover river flooding only, and do not include the diked Fraser delta, coastal flooding, or tsunami. Residents are assumed to be spread evenly across each DA, which is an approximation. The floodplain results are context, not a flood model.
+- **Liquefaction maps.** The MVSMMP maps cover western Metro Vancouver only, are mapped at 1:50,000 by geological unit, and, as their authors note, are not for site-specific use. They describe hazard for shaking from all earthquake sources over a return period, not the Cascadia M9.0 scenario. The high-hazard area is mostly Richmond and low-lying Delta, so the rate ratios largely reflect who lives there. Residents are assumed to be spread evenly across each DA.
 - **Uncertainty.** Confidence intervals cover variation between areas only. The larger uncertainty in the earthquake, building, and damage models is not quantified here.
 
 ## Software

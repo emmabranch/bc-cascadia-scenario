@@ -51,6 +51,9 @@ vic <- p$Victoria; pa <- p$`Port Alberni`; van <- p$Vancouver; ric <- p$Richmond
 renter <- filter(rr, scope == "Study area", measure == "displ", group == "renter")
 alone  <- filter(rr, scope == "Study area", measure == "displ", group == "alone")
 lowinc <- filter(rr, scope == "Study area", measure == "displ", group == "lowinc")
+# Liquefaction (R/11): Richmond residents in very high or severe hazard areas
+liq_ric <- read_csv("data/liquefaction_by_csd.csv", show_col_types = FALSE) |>
+  filter(csdname == "Richmond")
 ```
 
 <!-- Hero background: data stripes west to east across southwest BC, made by R/10_banner.R. -->
@@ -65,9 +68,9 @@ lowinc <- filter(rr, scope == "Study area", measure == "displ", group == "lowinc
 
 [Personal project by Emma Branch · R · Quarto · open data]{.eyebrow}
 
-# [The Big One, Block by Block]{.hero-title-main} [A neighbourhood-level look at NRCan's Cascadia M9.0 earthquake scenario and who lives where the damage would be greatest.]{.accent}
+# [The Big One, Block by Block]{.hero-title-main} [A Cascadia M9.0 scenario, neighbourhood by neighbourhood.]{.accent}
 
-This is a scenario, not a prediction. It shows modelled shaking damage to buildings for one credible earthquake, and the people who live in the neighbourhoods most affected.
+A neighbourhood-level look at NRCan's Cascadia M9.0 earthquake scenario and who lives where the damage would be greatest. This is a scenario, not a prediction. It shows modelled shaking damage to buildings for one credible earthquake, and the people who live in the neighbourhoods most affected.
 
 [Code on GitHub](https://github.com/emmabranch/bc-cascadia-scenario){.btn .btn-accent}
 
@@ -122,7 +125,11 @@ Retrofits change less here than anywhere else in the story. In NRCan's retrofit 
 
 **Vancouver**'s displacement rate is closer to the regional average, at `r round(van$rate)` per 1,000. But it is a big city, so the numbers are the largest: `r f0(van$displ)` residents displaced, and `r f0(van$deaths_day)` deaths if the earthquake struck during the working day. @cr-vancouver
 
-**Richmond** looks moderate on this map, at `r round(ric$rate)` per 1,000. But the scenario covers shaking only. Richmond is built on the Fraser River delta, and the model leaves out liquefaction, land sinking, and flooding. Those are for a later part of this project. @cr-richmond
+**Richmond** looks moderate on this map, at `r round(ric$rate)` per 1,000. But NRCan's scenario covers shaking only, and Richmond is built on the Fraser River delta. @cr-richmond
+
+The ground itself is the problem. Strong shaking can turn loose, wet sand into something like a liquid, so the ground settles, cracks, and spreads. This is called liquefaction. On maps from the [Metro Vancouver Seismic Microzonation Mapping Project](https://metrovanmicromap.ca/), `r round(liq_ric$pct_veryhigh_severe)`% of Richmond residents live where the liquefaction hazard is very high or severe. @cr-richmond-liq
+
+Those maps are for strong shaking from any earthquake source, not this exact scenario, so they sit alongside NRCan's numbers rather than adding to them. Land sinking and flooding are still not included. The [Findings](findings.qmd#shaking-and-liquefaction) page has more. @cr-richmond-liq
 
 Across southwest BC, renter households are `r f1(renter$rr)` times as likely as owner households to live in the most displaced fifth of neighbourhoods. People living alone are `r f1(alone$rr)` times as likely, and people in low income `r f1(lowinc$rr)` times. @cr-who
 
@@ -150,6 +157,10 @@ This is one scenario, not a prediction. To get ready for the real thing, see [Pr
 
 :::{#cr-richmond}
 ![](images/story/s5_richmond.png){fig-alt="Map of Richmond outlined in orange. The western neighbourhoods are a mix of lighter and darker classes; the large eastern areas are darker."}
+:::
+
+:::{#cr-richmond-liq}
+![](images/story/s5b_richmond_liquefaction.png){fig-alt="The same view of Richmond, now shaded by the share of each neighbourhood's area in very high or severe liquefaction hazard. Almost all of Richmond, and the low-lying parts of Delta to the south, are in the darkest class, 75% or more. A few areas north of the river are lighter."}
 :::
 
 :::{#cr-who}

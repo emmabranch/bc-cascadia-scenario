@@ -17,6 +17,9 @@ dn     <- read_csv("data/results_day_night.csv", show_col_types = FALSE)
 nnt    <- read_csv("data/results_retrofit_nnt.csv", show_col_types = FALSE)
 fpl    <- read_csv("data/results_floodplain.csv", show_col_types = FALSE)
 fp_csd <- read_csv("data/floodplain_by_csd.csv", show_col_types = FALSE)
+liq    <- read_csv("data/results_liquefaction.csv", show_col_types = FALSE)
+liq_csd <- read_csv("data/liquefaction_by_csd.csv", show_col_types = FALSE)
+liq_da <- read_csv("data/da_liquefaction.csv", show_col_types = FALSE)
 scen   <- read_csv("data/scenario_da2021.csv", show_col_types = FALSE)
 
 # Formatting helpers
@@ -296,7 +299,78 @@ fp_csd |>
 ```
 :::
 
-Liquefaction, which matters most on the Fraser delta, is not yet included.
+## Shaking and liquefaction
+
+Liquefaction happens when strong shaking makes loose, water-saturated sand behave like a liquid, so the ground settles, cracks, or spreads. NRCan's scenario does not include it. This section adds liquefaction hazard maps from the [Metro Vancouver Seismic Microzonation Mapping Project](https://metrovanmicromap.ca/) (MVSMMP), which cover western Metro Vancouver: `r f0(nrow(liq_da))` of the `r f0(nrow(read_csv("data/da_results.csv", show_col_types = FALSE)))` neighbourhoods. The main map shows liquefaction hazard for shaking with a 2% chance of being exceeded in 50 years, from all earthquake sources combined. It is not a Cascadia M9.0 run, so these results sit beside NRCan's scenario rather than inside it. A neighbourhood counts as high hazard if at least half its area is in the map's "very high" or "severe" bands.
+
+```{r}
+#| label: liq-numbers
+liq_main <- filter(liq, outcome == "Map 13: very high or severe (main)")
+lq <- function(g) filter(liq_main, group == g)
+res_liq  <- sum(liq_csd$res13_veryhigh + liq_csd$res13_severe)
+res_liq_both <- sum(liq_csd$res_both)
+pct_csd  <- function(x) f0(filter(liq_csd, csdname == x)$pct_veryhigh_severe)
+```
+
+:::: {.stat-row}
+::: {.stat-box}
+[`r f0(res_liq)`]{.num}
+
+[residents in areas of very high or severe liquefaction hazard]{.lab}
+:::
+::: {.stat-box}
+[`r f0(res_liq_both)`]{.num}
+
+[residents of high-hazard neighbourhoods that are also in the most shaken fifth (heavy building damage)]{.lab}
+:::
+::::
+
+Nearly all of them live on the Fraser delta: `r pct_csd("Richmond")`% of Richmond's residents, and `r pct_csd("Delta")`% of Delta's. Because the high-hazard area is mostly Richmond and low-lying Delta, these rate ratios mostly describe who lives there, not a pattern across the region. People who know neither English nor French are `r f2(lq("nolang")$rr)` times as likely as people who know either language to live in a high-hazard neighbourhood (95% CI `r ci(lq("nolang")$rr_lo, lq("nolang")$rr_hi)`). People in low income are `r f2(lq("lowinc")$rr)` times as likely (`r ci(lq("lowinc")$rr_lo, lq("lowinc")$rr_hi)`), and people aged 65 and over `r f2(lq("age65")$rr)` times as likely (`r ci(lq("age65")$rr_lo, lq("age65")$rr_hi)`). Renter households are less likely than owner households (`r f2(lq("renter")$rr)`, `r ci(lq("renter")$rr_lo, lq("renter")$rr_hi)`), the reverse of the shaking results. The less extreme map (475-year return period) and the soil susceptibility map point the same way.
+
+![Share of each neighbourhood's area in very high or severe liquefaction hazard, MVSMMP Map 13. Neighbourhoods that are also in the most shaken fifth are outlined in orange.](images/liquefaction_map.png){fig-alt="Map of western Metro Vancouver. Almost all of Richmond and the low-lying parts of Delta are shaded darkest, meaning 75% or more of their area is in very high or severe liquefaction hazard, and most of Richmond is also outlined in orange as among the most shaken neighbourhoods. Vancouver, Burnaby, the North Shore, and most of Surrey are shaded palest, with no area in these bands. Small patches of higher hazard follow the Fraser River through New Westminster and Port Coquitlam."}
+
+::: {.callout-note collapse="true" appearance="simple"}
+## Rate ratios and municipalities
+
+Rate ratios (95% CI) for living in a high-hazard neighbourhood, within the mapped area. Each column defines "high hazard" a different way:
+
+- **Main:** at least half the neighbourhood is very high or severe on the main map (shaking with a 2% chance in 50 years, Map 13).
+- **Severe only:** the same, counting only the severe band.
+- **Less extreme shaking:** very high or severe on the map for shaking with a 10% chance in 50 years (Map 12).
+- **Soil only:** high or very high on the soil susceptibility map, which has no shaking level (Map 03).
+- **Also most shaken:** high hazard on the main map, and also in the most shaken fifth of neighbourhoods in NRCan's scenario.
+
+```{r}
+#| label: liq-table
+liq |>
+  mutate(cell = paste0(f2(rr), " (", ci(rr_lo, rr_hi), ")"),
+         outcome = recode(outcome,
+           "Map 13: very high or severe (main)" = "Main",
+           "Map 13: severe only (sensitivity)" = "Severe only",
+           "Map 12: very high or severe (sensitivity)" = "Less extreme shaking",
+           "Map 03: high or very high susceptibility (sensitivity)" = "Soil only",
+           "Map 13 very high or severe, and most shaken fifth" = "Also most shaken")) |>
+  select(Group = group_label, outcome, cell) |>
+  tidyr::pivot_wider(names_from = outcome, values_from = cell) |>
+  knitr::kable(align = "lrrrrr")
+```
+
+Mapped municipalities with at least 1,000 residents in very high or severe areas, plus Vancouver and Richmond. Residents are assumed to be spread evenly across each neighbourhood.
+
+```{r}
+#| label: liq-csd-table
+liq_csd |>
+  filter(res13_veryhigh + res13_severe >= 1000 | csdname %in% c("Vancouver", "Richmond")) |>
+  transmute(Municipality = csdname,
+            `Very high` = f0(res13_veryhigh),
+            Severe = f0(res13_severe),
+            `% of residents` = f1(pct_veryhigh_severe),
+            `Also most shaken` = f0(res_both)) |>
+  knitr::kable(align = "lrrrr")
+```
+
+Liquefaction maps: MVSMMP [Map 13](https://doi.org/10.5683/SP3/X23A5D), [Map 12](https://doi.org/10.5683/SP3/2OSVI0), and [Map 03](https://doi.org/10.5683/SP3/68QQXS), Western University and the Institute for Catastrophic Loss Reduction, on Borealis. Used with the permission of the map authors.
+:::
 
 ## How robust are the results?
 
