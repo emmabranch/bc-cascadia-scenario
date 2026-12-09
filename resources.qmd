@@ -103,6 +103,7 @@ CSV files from the R analysis. Column names are explained in the scripts on [Git
 - [Rate ratios by group, measure, and region](data/results_rate_ratios.csv){download="cascadia_rate_ratios.csv"}
 - [Sensitivity analyses](data/results_sensitivity.csv){download="cascadia_sensitivity.csv"}
 - [Adjusted rate ratios (neighbourhood-level models)](data/results_adjusted_rr.csv){download="cascadia_adjusted_rate_ratios.csv"}
+- [Damage by deprivation fifth](data/results_cimd_gradient.csv){download="cascadia_deprivation_fifths.csv"} and [concentration indices by deprivation](data/results_cimd_concentration.csv){download="cascadia_deprivation_concentration.csv"}
 - [Day and night death rates, by municipality](data/results_day_night.csv){download="cascadia_day_night.csv"}
 - [Concentration indices and Gini coefficients](data/results_concentration.csv){download="cascadia_concentration.csv"}
 - [Retrofit comparison, by municipality](data/results_retrofit_nnt.csv){download="cascadia_retrofit.csv"}
@@ -117,6 +118,7 @@ CSV files from the R analysis. Column names are explained in the scripts on [Git
 - **Earthquake scenario:** Natural Resources Canada, National Earthquake Scenario Catalogue, Cascadia Interface Best Fault M9.0, release v1.2.2. Contains information licensed under the [Open Government Licence – Canada](https://open.canada.ca/en/open-government-licence-canada). Please also cite [Hobbs, Journeay, and Rotheram (2021)](https://doi.org/10.4095/328364).
 - **River floodplains:** Province of British Columbia, Mapped Floodplains in BC (Historical). Contains information licensed under the [Open Government Licence – British Columbia](https://www2.gov.bc.ca/gov/content/data/policy-standards/open-data/open-government-licence-bc).
 - **Liquefaction:** Metro Vancouver Seismic Microzonation Mapping Project ([MVSMMP](https://metrovanmicromap.ca/)), Western University, Map 13, Seismic-Induced Liquefaction Hazard Potential, 2% probability of exceedance in 50 years ([doi:10.5683/SP3/X23A5D](https://doi.org/10.5683/SP3/X23A5D)); Map 12, the same at 10% in 50 years ([doi:10.5683/SP3/2OSVI0](https://doi.org/10.5683/SP3/2OSVI0)); and Map 03, Liquefaction Susceptibility ([doi:10.5683/SP3/68QQXS](https://doi.org/10.5683/SP3/68QQXS)), on Borealis. Used with the permission of the map authors. The liquefaction results above are released under CC BY 4.0; the original map layers are not included. Please cite the maps by their DOIs and link to the [project page](https://metrovanmicromap.ca/).
+- **Deprivation index:** Statistics Canada, Canadian Index of Multiple Deprivation, 2021. Contains information licensed under the [Open Government Licence – Canada](https://open.canada.ca/en/open-government-licence-canada).
 - **Census data:** Statistics Canada, 2021 Census of Population. Used under the [Statistics Canada Open Licence](https://www.statcan.gc.ca/en/reference/licence).
 - **Code:** MIT licence, on [GitHub](https://github.com/emmabranch/bc-cascadia-scenario).
 

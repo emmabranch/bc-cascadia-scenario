@@ -25,6 +25,8 @@ project:
     - data/liquefaction_residents_by_band.csv
     - data/da_liquefaction.csv
     - data/results_adjusted_rr.csv
+    - data/results_cimd_gradient.csv
+    - data/results_cimd_concentration.csv
 
 website:
   title: "The Big One, Block by Block"

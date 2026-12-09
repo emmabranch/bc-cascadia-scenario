@@ -18,6 +18,8 @@ nnt    <- read_csv("data/results_retrofit_nnt.csv", show_col_types = FALSE)
 fpl    <- read_csv("data/results_floodplain.csv", show_col_types = FALSE)
 fp_csd <- read_csv("data/floodplain_by_csd.csv", show_col_types = FALSE)
 adj    <- read_csv("data/results_adjusted_rr.csv", show_col_types = FALSE)
+cimd_g <- read_csv("data/results_cimd_gradient.csv", show_col_types = FALSE)
+cimd_c <- read_csv("data/results_cimd_concentration.csv", show_col_types = FALSE)
 liq    <- read_csv("data/results_liquefaction.csv", show_col_types = FALSE)
 liq_csd <- read_csv("data/liquefaction_by_csd.csv", show_col_types = FALSE)
 liq_da <- read_csv("data/da_liquefaction.csv", show_col_types = FALSE)
@@ -39,7 +41,8 @@ gini_displ   <- filter(curves, measure == "displ", ranking == "gini")
 top10_share  <- 1 - approx(gini_displ$pop_share, gini_displ$burden_share, xout = 0.9)$y
 
 # Data for the interactive charts
-ojs_define(rr_data = rr, curve_data = filter(curves, ranking != "gini"), conc_data = conc)
+ojs_define(rr_data = rr, curve_data = filter(curves, ranking != "gini"), conc_data = conc,
+           cimd_data = cimd_g)
 ```
 
 Who lives in the neighbourhoods where the modelled damage would be greatest, and how unevenly the burden falls. All results describe areas, not individuals, and come from one scenario, not a forecast. The [Methods](methods.qmd) page explains how they were calculated.
@@ -205,6 +208,103 @@ ebPlot(Plot, {
 ```
 
 The concentration index summarizes each curve in one number, from −1 to 1. Negative values mean the burden is concentrated in more disadvantaged neighbourhoods; 0 means it is spread evenly. For displacement, the index is `r f2(conc_renter$index)` (95% CI `r ci(conc_renter$lo, conc_renter$hi)`) with neighbourhoods ranked by renter households, and `r f2(conc_lowinc$index)` (`r ci(conc_lowinc$lo, conc_lowinc$hi)`) ranked by low income.
+
+
+## By deprivation
+
+Statistics Canada's [Canadian Index of Multiple Deprivation](https://www150.statcan.gc.ca/n1/en/catalogue/45200001) (2021) scores every neighbourhood on four dimensions built from the census. The BC version splits neighbourhoods into fifths on each one, from 1 (least) to 5 (most).
+
+- **Residential instability:** for example, renting, living alone, and moving often.
+- **Economic dependency:** for example, older age and income from government transfers.
+- **Ethno-cultural composition:** for example, recent immigration and not speaking English or French.
+- **Situational vulnerability:** for example, lower education, homes needing major repairs, and lone-parent families.
+
+```{r}
+#| label: cimd-numbers
+cg <- function(dim) filter(cimd_g, dimension == dim)
+q <- function(dim, k) filter(cg(dim), q == k)
+cimd_rr <- function(dim) {
+  r <- q(dim, 5); paste0(f2(r$rr_displ_q5q1), " (95% CI ", ci(r$rr_displ_lo, r$rr_displ_hi), ")")
+}
+```
+
+```{ojs}
+//| label: cimd-controls
+viewof cimd_measure = Inputs.radio(
+  new Map([["Heavy building damage", "heavy_pct"], ["Displaced at 90 days", "displ_rate"]]),
+  {value: "displ_rate", label: "Measure"})
+```
+
+```{ojs}
+//| label: cimd-chart
+cimd_rows = transpose(cimd_data)
+cimd_dims = ["Residential instability", "Situational vulnerability", "Economic dependency", "Ethno-cultural composition"]
+cimd_narrow = width < 560
+cimd_short = new Map([["Residential instability", "Instability"], ["Situational vulnerability", "Situational"],
+                      ["Economic dependency", "Economic"], ["Ethno-cultural composition", "Ethno-cult."]])
+ebPlot(Plot, {
+  width: Math.min(width, 760), height: 400,
+  marginLeft: 56, marginRight: cimd_narrow ? 96 : 190, marginBottom: 44,
+  x: {domain: [1, 5], ticks: [1, 2, 3, 4, 5],
+      tickFormat: d => cimd_narrow ? String(d) : d === 1 ? "1 least" : d === 5 ? "5 most" : String(d),
+      label: cimd_narrow ? "Fifth (1 least, 5 most)" : "Fifth of neighbourhoods on each dimension",
+      labelAnchor: "center", labelArrow: "none"},
+  y: {zero: true, grid: true, labelArrow: "none",
+      label: cimd_measure === "heavy_pct" ? "% of buildings with heavy damage" : "Displaced at 90 days, per 1,000"},
+  // Project colours: deep orange (pop) for the steepest gradient, then teal (main),
+  // ink, and muted grey; every line is also labelled directly
+  color: {domain: cimd_dims, range: ["#C2410C", "#00737D", "#111111", "#5A544A"]},
+  marks: [
+    Plot.line(cimd_rows, {x: "q", y: cimd_measure, stroke: "dimension", strokeWidth: 3}),
+    Plot.dot(cimd_rows, {x: "q", y: cimd_measure, fill: "dimension", stroke: "#FFFFFF", r: 5}),
+    Plot.text(cimd_rows.filter(d => d.q === 5), {x: "q", y: cimd_measure, fill: "dimension", dx: 10, textAnchor: "start",
+      text: d => cimd_narrow ? cimd_short.get(d.dimension) : d.dimension, fontWeight: 600}),
+    Plot.tip(cimd_rows, Plot.pointer({
+      x: "q", y: cimd_measure, stroke: "dimension",
+      title: d => `${d.dimension}, fifth ${d.q}\n` +
+        (cimd_measure === "heavy_pct" ? `${d.heavy_pct.toFixed(1)}% of buildings with heavy damage`
+                                      : `${Math.round(d.displ_rate)} displaced per 1,000`) +
+        `\n${d.residents.toLocaleString("en-CA")} residents`
+    }))
+  ]
+})
+```
+
+**Residential instability has by far the steepest gradient.** In the most unstable fifth of neighbourhoods, `r round(q("Residential instability", 5)$displ_rate)` in every 1,000 people are displaced at 90 days, compared with `r round(q("Residential instability", 1)$displ_rate)` in the least unstable fifth: a rate ratio of `r cimd_rr("Residential instability")`. This dimension overlaps with renting and living alone, and it partly reflects building type, because NRCan's model gives apartment buildings high displacement. **Situational vulnerability** also has a clear gradient, with a rate ratio of `r cimd_rr("Situational vulnerability")`. Economic dependency changes little across the fifths, and the most ethno-culturally diverse neighbourhoods have somewhat less displacement than the least.
+
+::: {.callout-note collapse="true" appearance="simple"}
+## Rates by fifth and concentration indices
+
+Displaced at 90 days per 1,000 night-time occupants, and % of buildings with heavy damage, by fifth. The rate ratio compares the most with the least deprived fifth (95% CI from resampling neighbourhoods).
+
+```{r}
+#| label: cimd-table
+cimd_g |>
+  group_by(dimension) |>
+  summarise(`Fifth 1` = round(displ_rate[q == 1]), `Fifth 2` = round(displ_rate[q == 2]),
+            `Fifth 3` = round(displ_rate[q == 3]), `Fifth 4` = round(displ_rate[q == 4]),
+            `Fifth 5` = round(displ_rate[q == 5]),
+            `Displacement, 5 vs 1` = paste0(f2(first(rr_displ_q5q1)), " (", ci(first(rr_displ_lo), first(rr_displ_hi)), ")"),
+            `Heavy damage, 5 vs 1` = paste0(f2(first(rr_heavy_q5q1)), " (", ci(first(rr_heavy_lo), first(rr_heavy_hi)), ")")) |>
+  arrange(desc(`Fifth 5` / `Fifth 1`)) |>
+  rename(Dimension = dimension) |>
+  knitr::kable(align = c("l", rep("r", 7)))
+```
+
+Concentration indices with residents ranked from the highest to the lowest score on each dimension (negative: the burden falls more on neighbourhoods with higher scores).
+
+```{r}
+#| label: cimd-conc-table
+cimd_c |>
+  mutate(cell = paste0(f2(index), " (", ci(lo, hi), ")"),
+         measure = recode(measure, displ = "Displaced at 90 days", heavy = "Heavy building damage")) |>
+  select(Dimension = dimension, measure, cell) |>
+  tidyr::pivot_wider(names_from = measure, values_from = cell) |>
+  knitr::kable(align = "lrr")
+```
+
+Statistics Canada, Canadian Index of Multiple Deprivation, 2021 (BC version). Open Government Licence – Canada.
+:::
 
 ## Day and night
 
