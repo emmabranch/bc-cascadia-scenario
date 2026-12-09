@@ -23,6 +23,8 @@ cimd_c <- read_csv("data/results_cimd_concentration.csv", show_col_types = FALSE
 liq    <- read_csv("data/results_liquefaction.csv", show_col_types = FALSE)
 liq_csd <- read_csv("data/liquefaction_by_csd.csv", show_col_types = FALSE)
 liq_da <- read_csv("data/da_liquefaction.csv", show_col_types = FALSE)
+sch    <- read_csv("data/results_schools.csv", show_col_types = FALSE)
+sch_csd <- read_csv("data/schools_by_csd.csv", show_col_types = FALSE)
 scen   <- read_csv("data/scenario_da2021.csv", show_col_types = FALSE)
 
 # Formatting helpers
@@ -346,6 +348,62 @@ dn |>
             `Rate ratio (95% CI)` = paste0(f1(rr), " (", ci(rr_lo, rr_hi, f1), ")")) |>
   knitr::kable(align = "lrrr")
 ```
+:::
+
+## Schools
+
+Most daytime deaths in the model happen in non-residential buildings, and schools are where most children spend the school day. This section counts K–12 schools, and the students enrolled in them in 2025/26, located in the fifth of neighbourhoods with the most heavy building damage. NRCan models typical buildings for each area, not individual buildings, so this describes the neighbourhoods that schools are in, not the school buildings themselves. Many BC schools have been upgraded or replaced under the province's [Seismic Mitigation Program](https://www2.gov.bc.ca/gov/content/education-training/k-12/administration/capital/seismic-mitigation), which the scenario's building inventory does not show school by school.
+
+```{r}
+#| label: sch-numbers
+sch_all <- filter(sch, area == "Study area", category == "All schools")
+sch_cat <- function(x) filter(sch, area == "Study area", category == x)
+sch_reg <- function(x) filter(sch, area == x)
+# Share of children aged 0 to 14, and of all residents, living in the same neighbourhoods
+da_all <- read_csv("data/da_results.csv", show_col_types = FALSE)
+kids_share <- with(da_all, 100 * sum((pop_total * pct_0_14 / 100)[top_heavy], na.rm = TRUE) /
+                             sum(pop_total * pct_0_14 / 100, na.rm = TRUE))
+res_share  <- with(da_all, 100 * sum(pop_total[top_heavy], na.rm = TRUE) / sum(pop_total, na.rm = TRUE))
+```
+
+:::: {.stat-row}
+::: {.stat-box}
+[`r f0(sch_all$schools_top_heavy)`]{.num}
+
+[of `r f0(sch_all$schools)` schools are in the most affected fifth of neighbourhoods]{.lab}
+:::
+::: {.stat-box}
+[`r f0(sch_all$students_top_heavy)`]{.num}
+
+[students enrolled in those schools, `r f1(sch_all$pct_students_top_heavy)`% of all students in the study area]{.lab}
+:::
+::: {.stat-box}
+[`r f1(kids_share)`%]{.num}
+
+[of children aged 0 to 14 live in those neighbourhoods, compared with `r f0(res_share)`% of all residents]{.lab}
+:::
+::::
+
+The share of students who attend school in these neighbourhoods is close to the share of children who live there, and below the share of all residents, so schools are not over-represented in the most affected areas. The difference is regional: `r f0(sch_reg("Vancouver Island and Coast")$pct_students_top_heavy)`% of students on Vancouver Island and the coast attend school in the most affected neighbourhoods, compared with `r f0(sch_reg("Lower Mainland-Southwest")$pct_students_top_heavy)`% in the Lower Mainland. The share is `r f0(sch_cat("Independent School")$pct_students_top_heavy)`% for independent schools and `r f0(sch_cat("Public School")$pct_students_top_heavy)`% for public schools.
+
+::: {.callout-note collapse="true" appearance="simple"}
+## By municipality
+
+Municipalities with at least 500 students in schools in the most affected fifth of neighbourhoods. Standard schools only; online, continuing education, and alternate programs are left out. Schools with fewer than 10 students have masked counts and are not included in student totals.
+
+```{r}
+#| label: sch-table
+sch_csd |>
+  filter(students_top_heavy >= 500) |>
+  transmute(Municipality = csdname,
+            Schools = f0(schools),
+            `In most affected fifth` = f0(schools_top_heavy),
+            `Students there` = f0(students_top_heavy),
+            `% of students` = f1(pct_students_top_heavy)) |>
+  knitr::kable(align = "lrrrr")
+```
+
+Ministry of Education and Child Care, BC Schools K–12 locations and Student Headcount by Grade, 2025/26. Open Government Licence – British Columbia.
 :::
 
 ## What retrofitting would change

@@ -211,16 +211,16 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p>For each group, the chart compares the share of the group living in the most affected fifth of neighbourhoods with the share of its comparison group. A rate ratio above 1 means the group is more likely to live there.</p>
 <p>For example, 37.3% of renter households live in the fifth of neighbourhoods with the most displacement, compared with 16.7% of owner households: a rate ratio of 2.23 (95% confidence interval 2.13 to 2.36).</p>
 <div id="rr-controls" class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code hidden" id="cb1" data-startfrom="58" data-source-offset="-0"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 57;"><span id="cb1-58"><a href="#cb1-58" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> {eb<span class="op">,</span> ebPlot} <span class="im">from</span> <span class="st">"./js/eb_charts.js"</span></span>
-<span id="cb1-59"><a href="#cb1-59" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-60"><a href="#cb1-60" aria-hidden="true" tabindex="-1"></a>viewof rr_measure <span class="op">=</span> Inputs<span class="op">.</span><span class="fu">radio</span>(</span>
-<span id="cb1-61"><a href="#cb1-61" aria-hidden="true" tabindex="-1"></a>  <span class="kw">new</span> <span class="bu">Map</span>([[<span class="st">"Heavy building damage"</span><span class="op">,</span> <span class="st">"heavy"</span>]<span class="op">,</span> [<span class="st">"Displaced at 90 days"</span><span class="op">,</span> <span class="st">"displ"</span>]])<span class="op">,</span></span>
-<span id="cb1-62"><a href="#cb1-62" aria-hidden="true" tabindex="-1"></a>  {<span class="dt">value</span><span class="op">:</span> <span class="st">"displ"</span><span class="op">,</span> <span class="dt">label</span><span class="op">:</span> <span class="st">"Measure"</span>})</span>
-<span id="cb1-63"><a href="#cb1-63" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-64"><a href="#cb1-64" aria-hidden="true" tabindex="-1"></a>viewof rr_scope <span class="op">=</span> Inputs<span class="op">.</span><span class="fu">radio</span>(</span>
-<span id="cb1-65"><a href="#cb1-65" aria-hidden="true" tabindex="-1"></a>  [<span class="st">"Study area"</span><span class="op">,</span> <span class="st">"Vancouver Island and Coast"</span><span class="op">,</span> <span class="st">"Lower Mainland-Southwest"</span>]<span class="op">,</span></span>
-<span id="cb1-66"><a href="#cb1-66" aria-hidden="true" tabindex="-1"></a>  {<span class="dt">value</span><span class="op">:</span> <span class="st">"Study area"</span><span class="op">,</span> <span class="dt">label</span><span class="op">:</span> <span class="st">"Area"</span><span class="op">,</span></span>
-<span id="cb1-67"><a href="#cb1-67" aria-hidden="true" tabindex="-1"></a>   <span class="dt">format</span><span class="op">:</span> d <span class="kw">=&gt;</span> d <span class="op">===</span> <span class="st">"Study area"</span> <span class="op">?</span> <span class="st">"All of southwest BC"</span> <span class="op">:</span> d<span class="op">.</span><span class="fu">replace</span>(<span class="st">"-"</span><span class="op">,</span> <span class="st">"–"</span>)})</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code hidden" id="cb1" data-startfrom="60" data-source-offset="-0"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 59;"><span id="cb1-60"><a href="#cb1-60" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> {eb<span class="op">,</span> ebPlot} <span class="im">from</span> <span class="st">"./js/eb_charts.js"</span></span>
+<span id="cb1-61"><a href="#cb1-61" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-62"><a href="#cb1-62" aria-hidden="true" tabindex="-1"></a>viewof rr_measure <span class="op">=</span> Inputs<span class="op">.</span><span class="fu">radio</span>(</span>
+<span id="cb1-63"><a href="#cb1-63" aria-hidden="true" tabindex="-1"></a>  <span class="kw">new</span> <span class="bu">Map</span>([[<span class="st">"Heavy building damage"</span><span class="op">,</span> <span class="st">"heavy"</span>]<span class="op">,</span> [<span class="st">"Displaced at 90 days"</span><span class="op">,</span> <span class="st">"displ"</span>]])<span class="op">,</span></span>
+<span id="cb1-64"><a href="#cb1-64" aria-hidden="true" tabindex="-1"></a>  {<span class="dt">value</span><span class="op">:</span> <span class="st">"displ"</span><span class="op">,</span> <span class="dt">label</span><span class="op">:</span> <span class="st">"Measure"</span>})</span>
+<span id="cb1-65"><a href="#cb1-65" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-66"><a href="#cb1-66" aria-hidden="true" tabindex="-1"></a>viewof rr_scope <span class="op">=</span> Inputs<span class="op">.</span><span class="fu">radio</span>(</span>
+<span id="cb1-67"><a href="#cb1-67" aria-hidden="true" tabindex="-1"></a>  [<span class="st">"Study area"</span><span class="op">,</span> <span class="st">"Vancouver Island and Coast"</span><span class="op">,</span> <span class="st">"Lower Mainland-Southwest"</span>]<span class="op">,</span></span>
+<span id="cb1-68"><a href="#cb1-68" aria-hidden="true" tabindex="-1"></a>  {<span class="dt">value</span><span class="op">:</span> <span class="st">"Study area"</span><span class="op">,</span> <span class="dt">label</span><span class="op">:</span> <span class="st">"Area"</span><span class="op">,</span></span>
+<span id="cb1-69"><a href="#cb1-69" aria-hidden="true" tabindex="-1"></a>   <span class="dt">format</span><span class="op">:</span> d <span class="kw">=&gt;</span> d <span class="op">===</span> <span class="st">"Study area"</span> <span class="op">?</span> <span class="st">"All of southwest BC"</span> <span class="op">:</span> d<span class="op">.</span><span class="fu">replace</span>(<span class="st">"-"</span><span class="op">,</span> <span class="st">"–"</span>)})</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display">
 <div id="rr-controls-1">
 <div id="ojs-cell-1-1" data-nodetype="declaration">
@@ -244,11 +244,11 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 <div id="rr-data" class="cell hidden">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code hidden" id="cb2" data-startfrom="73" data-source-offset="-0"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 72;"><span id="cb2-73"><a href="#cb2-73" aria-hidden="true" tabindex="-1"></a>rr_rows <span class="op">=</span> <span class="fu">transpose</span>(rr_data)</span>
-<span id="cb2-74"><a href="#cb2-74" aria-hidden="true" tabindex="-1"></a>  <span class="op">.</span><span class="fu">filter</span>(d <span class="kw">=&gt;</span> d<span class="op">.</span><span class="at">measure</span> <span class="op">===</span> rr_measure <span class="op">&amp;&amp;</span> d<span class="op">.</span><span class="at">scope</span> <span class="op">===</span> rr_scope)</span>
-<span id="cb2-75"><a href="#cb2-75" aria-hidden="true" tabindex="-1"></a>  <span class="op">.</span><span class="fu">sort</span>((a<span class="op">,</span> b) <span class="kw">=&gt;</span> b<span class="op">.</span><span class="at">rr</span> <span class="op">-</span> a<span class="op">.</span><span class="at">rr</span>)</span>
-<span id="cb2-76"><a href="#cb2-76" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-77"><a href="#cb2-77" aria-hidden="true" tabindex="-1"></a>rr_measure_words <span class="op">=</span> rr_measure <span class="op">===</span> <span class="st">"heavy"</span> <span class="op">?</span> <span class="st">"the most heavy building damage"</span> <span class="op">:</span> <span class="st">"the most displacement"</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code hidden" id="cb2" data-startfrom="75" data-source-offset="-0"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 74;"><span id="cb2-75"><a href="#cb2-75" aria-hidden="true" tabindex="-1"></a>rr_rows <span class="op">=</span> <span class="fu">transpose</span>(rr_data)</span>
+<span id="cb2-76"><a href="#cb2-76" aria-hidden="true" tabindex="-1"></a>  <span class="op">.</span><span class="fu">filter</span>(d <span class="kw">=&gt;</span> d<span class="op">.</span><span class="at">measure</span> <span class="op">===</span> rr_measure <span class="op">&amp;&amp;</span> d<span class="op">.</span><span class="at">scope</span> <span class="op">===</span> rr_scope)</span>
+<span id="cb2-77"><a href="#cb2-77" aria-hidden="true" tabindex="-1"></a>  <span class="op">.</span><span class="fu">sort</span>((a<span class="op">,</span> b) <span class="kw">=&gt;</span> b<span class="op">.</span><span class="at">rr</span> <span class="op">-</span> a<span class="op">.</span><span class="at">rr</span>)</span>
+<span id="cb2-78"><a href="#cb2-78" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-79"><a href="#cb2-79" aria-hidden="true" tabindex="-1"></a>rr_measure_words <span class="op">=</span> rr_measure <span class="op">===</span> <span class="st">"heavy"</span> <span class="op">?</span> <span class="st">"the most heavy building damage"</span> <span class="op">:</span> <span class="st">"the most displacement"</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display hidden">
 <div id="rr-data-1">
 <div id="ojs-cell-2-1" data-nodetype="declaration">
@@ -265,33 +265,33 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 <div id="rr-chart" class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code hidden" id="cb3" data-startfrom="83" data-source-offset="-62"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 82;"><span id="cb3-83"><a href="#cb3-83" aria-hidden="true" tabindex="-1"></a>rr_narrow <span class="op">=</span> width <span class="op">&lt;</span> <span class="dv">560</span></span>
-<span id="cb3-84"><a href="#cb3-84" aria-hidden="true" tabindex="-1"></a>rr_short <span class="op">=</span> <span class="kw">new</span> <span class="bu">Map</span>([[<span class="st">"renter"</span><span class="op">,</span> <span class="st">"Renters"</span>]<span class="op">,</span> [<span class="st">"alone"</span><span class="op">,</span> <span class="st">"Living alone"</span>]<span class="op">,</span> [<span class="st">"lowinc"</span><span class="op">,</span> <span class="st">"Low income"</span>]<span class="op">,</span></span>
-<span id="cb3-85"><a href="#cb3-85" aria-hidden="true" tabindex="-1"></a>                    [<span class="st">"age65"</span><span class="op">,</span> <span class="st">"Age 65+"</span>]<span class="op">,</span> [<span class="st">"age014"</span><span class="op">,</span> <span class="st">"Age 0 to 14"</span>]<span class="op">,</span> [<span class="st">"nolang"</span><span class="op">,</span> <span class="st">"No Eng. or Fr."</span>]])</span>
-<span id="cb3-86"><a href="#cb3-86" aria-hidden="true" tabindex="-1"></a>rr_lab <span class="op">=</span> d <span class="kw">=&gt;</span> rr_narrow <span class="op">?</span> rr_short<span class="op">.</span><span class="fu">get</span>(d<span class="op">.</span><span class="at">group</span>) <span class="op">:</span> d<span class="op">.</span><span class="at">group_label</span></span>
-<span id="cb3-87"><a href="#cb3-87" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-88"><a href="#cb3-88" aria-hidden="true" tabindex="-1"></a><span class="fu">ebPlot</span>(Plot<span class="op">,</span> {</span>
-<span id="cb3-89"><a href="#cb3-89" aria-hidden="true" tabindex="-1"></a>  <span class="dt">width</span><span class="op">:</span> <span class="bu">Math</span><span class="op">.</span><span class="fu">min</span>(width<span class="op">,</span> <span class="dv">760</span>)<span class="op">,</span> <span class="dt">height</span><span class="op">:</span> <span class="dv">360</span><span class="op">,</span></span>
-<span id="cb3-90"><a href="#cb3-90" aria-hidden="true" tabindex="-1"></a>  <span class="dt">marginLeft</span><span class="op">:</span> rr_narrow <span class="op">?</span> <span class="dv">104</span> <span class="op">:</span> <span class="dv">170</span><span class="op">,</span> <span class="dt">marginRight</span><span class="op">:</span> <span class="dv">24</span><span class="op">,</span> <span class="dt">marginTop</span><span class="op">:</span> <span class="dv">34</span><span class="op">,</span></span>
-<span id="cb3-91"><a href="#cb3-91" aria-hidden="true" tabindex="-1"></a>  <span class="dt">x</span><span class="op">:</span> {<span class="dt">type</span><span class="op">:</span> <span class="st">"log"</span><span class="op">,</span> <span class="dt">domain</span><span class="op">:</span> [<span class="fl">0.4</span><span class="op">,</span> <span class="fl">3.2</span>]<span class="op">,</span> <span class="dt">ticks</span><span class="op">:</span> rr_narrow <span class="op">?</span> [<span class="fl">0.5</span><span class="op">,</span> <span class="dv">1</span><span class="op">,</span> <span class="dv">2</span><span class="op">,</span> <span class="dv">3</span>] <span class="op">:</span> [<span class="fl">0.5</span><span class="op">,</span> <span class="fl">0.75</span><span class="op">,</span> <span class="dv">1</span><span class="op">,</span> <span class="fl">1.5</span><span class="op">,</span> <span class="dv">2</span><span class="op">,</span> <span class="dv">3</span>]<span class="op">,</span></span>
-<span id="cb3-92"><a href="#cb3-92" aria-hidden="true" tabindex="-1"></a>      <span class="dt">tickFormat</span><span class="op">:</span> d <span class="kw">=&gt;</span> d<span class="op">.</span><span class="fu">toFixed</span>(<span class="dv">2</span>)<span class="op">,</span> <span class="dt">label</span><span class="op">:</span> rr_narrow <span class="op">?</span> <span class="st">"Rate ratio (log scale), 95% CI"</span> <span class="op">:</span> <span class="st">"Rate ratio (log scale), with 95% confidence interval"</span><span class="op">,</span></span>
-<span id="cb3-93"><a href="#cb3-93" aria-hidden="true" tabindex="-1"></a>      <span class="dt">labelAnchor</span><span class="op">:</span> <span class="st">"center"</span><span class="op">,</span> <span class="dt">labelArrow</span><span class="op">:</span> <span class="st">"none"</span><span class="op">,</span> <span class="dt">grid</span><span class="op">:</span> <span class="kw">true</span>}<span class="op">,</span></span>
-<span id="cb3-94"><a href="#cb3-94" aria-hidden="true" tabindex="-1"></a>  <span class="dt">y</span><span class="op">:</span> {<span class="dt">domain</span><span class="op">:</span> rr_rows<span class="op">.</span><span class="fu">map</span>(rr_lab)<span class="op">,</span> <span class="dt">label</span><span class="op">:</span> <span class="kw">null</span><span class="op">,</span> <span class="dt">grid</span><span class="op">:</span> <span class="kw">false</span>}<span class="op">,</span></span>
-<span id="cb3-95"><a href="#cb3-95" aria-hidden="true" tabindex="-1"></a>  <span class="dt">marks</span><span class="op">:</span> [</span>
-<span id="cb3-96"><a href="#cb3-96" aria-hidden="true" tabindex="-1"></a>    Plot<span class="op">.</span><span class="fu">ruleX</span>([<span class="dv">1</span>]<span class="op">,</span> {<span class="dt">stroke</span><span class="op">:</span> eb<span class="op">.</span><span class="at">ink</span><span class="op">,</span> <span class="dt">strokeWidth</span><span class="op">:</span> <span class="fl">1.2</span>})<span class="op">,</span></span>
-<span id="cb3-97"><a href="#cb3-97" aria-hidden="true" tabindex="-1"></a>    Plot<span class="op">.</span><span class="fu">text</span>([rr_narrow <span class="op">?</span> <span class="st">"less likely"</span> <span class="op">:</span> <span class="st">"less likely to live there"</span>]<span class="op">,</span> {<span class="dt">x</span><span class="op">:</span> <span class="fl">0.97</span><span class="op">,</span> <span class="dt">frameAnchor</span><span class="op">:</span> <span class="st">"top"</span><span class="op">,</span> <span class="dt">dy</span><span class="op">:</span> <span class="op">-</span><span class="dv">24</span><span class="op">,</span> <span class="dt">textAnchor</span><span class="op">:</span> <span class="st">"end"</span><span class="op">,</span> <span class="dt">fill</span><span class="op">:</span> eb<span class="op">.</span><span class="at">muted</span>})<span class="op">,</span></span>
-<span id="cb3-98"><a href="#cb3-98" aria-hidden="true" tabindex="-1"></a>    Plot<span class="op">.</span><span class="fu">text</span>([rr_narrow <span class="op">?</span> <span class="st">"more likely"</span> <span class="op">:</span> <span class="st">"more likely to live there"</span>]<span class="op">,</span> {<span class="dt">x</span><span class="op">:</span> <span class="fl">1.03</span><span class="op">,</span> <span class="dt">frameAnchor</span><span class="op">:</span> <span class="st">"top"</span><span class="op">,</span> <span class="dt">dy</span><span class="op">:</span> <span class="op">-</span><span class="dv">24</span><span class="op">,</span> <span class="dt">textAnchor</span><span class="op">:</span> <span class="st">"start"</span><span class="op">,</span> <span class="dt">fill</span><span class="op">:</span> eb<span class="op">.</span><span class="at">muted</span>})<span class="op">,</span></span>
-<span id="cb3-99"><a href="#cb3-99" aria-hidden="true" tabindex="-1"></a>    Plot<span class="op">.</span><span class="fu">ruleY</span>(rr_rows<span class="op">,</span> {<span class="dt">y</span><span class="op">:</span> rr_lab<span class="op">,</span> <span class="dt">x1</span><span class="op">:</span> <span class="st">"rr_lo"</span><span class="op">,</span> <span class="dt">x2</span><span class="op">:</span> <span class="st">"rr_hi"</span><span class="op">,</span> <span class="dt">stroke</span><span class="op">:</span> <span class="st">"#00737D"</span><span class="op">,</span> <span class="dt">strokeWidth</span><span class="op">:</span> <span class="dv">6</span><span class="op">,</span> <span class="dt">strokeLinecap</span><span class="op">:</span> <span class="st">"round"</span>})<span class="op">,</span></span>
-<span id="cb3-100"><a href="#cb3-100" aria-hidden="true" tabindex="-1"></a>    Plot<span class="op">.</span><span class="fu">dot</span>(rr_rows<span class="op">,</span> {<span class="dt">y</span><span class="op">:</span> rr_lab<span class="op">,</span> <span class="dt">x</span><span class="op">:</span> <span class="st">"rr"</span><span class="op">,</span> <span class="dt">r</span><span class="op">:</span> <span class="dv">8</span><span class="op">,</span> <span class="dt">fill</span><span class="op">:</span> <span class="st">"#FF7A1A"</span><span class="op">,</span> <span class="dt">stroke</span><span class="op">:</span> eb<span class="op">.</span><span class="at">ink</span><span class="op">,</span> <span class="dt">strokeWidth</span><span class="op">:</span> <span class="fl">1.5</span>})<span class="op">,</span></span>
-<span id="cb3-101"><a href="#cb3-101" aria-hidden="true" tabindex="-1"></a>    Plot<span class="op">.</span><span class="fu">text</span>(rr_rows<span class="op">,</span> {<span class="dt">y</span><span class="op">:</span> rr_lab<span class="op">,</span> <span class="dt">x</span><span class="op">:</span> <span class="st">"rr"</span><span class="op">,</span> <span class="dt">text</span><span class="op">:</span> d <span class="kw">=&gt;</span> d<span class="op">.</span><span class="at">rr</span><span class="op">.</span><span class="fu">toFixed</span>(<span class="dv">2</span>)<span class="op">,</span> <span class="dt">dy</span><span class="op">:</span> <span class="op">-</span><span class="dv">17</span><span class="op">,</span> <span class="dt">fontFamily</span><span class="op">:</span> eb<span class="op">.</span><span class="at">mono</span><span class="op">,</span> <span class="dt">fill</span><span class="op">:</span> eb<span class="op">.</span><span class="at">ink</span>})<span class="op">,</span></span>
-<span id="cb3-102"><a href="#cb3-102" aria-hidden="true" tabindex="-1"></a>    Plot<span class="op">.</span><span class="fu">tip</span>(rr_rows<span class="op">,</span> Plot<span class="op">.</span><span class="fu">pointerY</span>({</span>
-<span id="cb3-103"><a href="#cb3-103" aria-hidden="true" tabindex="-1"></a>      <span class="dt">y</span><span class="op">:</span> rr_lab<span class="op">,</span> <span class="dt">x</span><span class="op">:</span> <span class="st">"rr"</span><span class="op">,</span></span>
-<span id="cb3-104"><a href="#cb3-104" aria-hidden="true" tabindex="-1"></a>      <span class="dt">title</span><span class="op">:</span> d <span class="kw">=&gt;</span> <span class="vs">`</span><span class="sc">${</span>d<span class="op">.</span><span class="at">group_label</span><span class="sc">}</span><span class="vs">: </span><span class="sc">${</span>d<span class="op">.</span><span class="at">pct_group_in_top</span><span class="op">.</span><span class="fu">toFixed</span>(<span class="dv">1</span>)<span class="sc">}</span><span class="vs">% live in the areas with </span><span class="sc">${</span>rr_measure_words<span class="sc">}\n</span><span class="vs">`</span> <span class="op">+</span></span>
-<span id="cb3-105"><a href="#cb3-105" aria-hidden="true" tabindex="-1"></a>                  <span class="vs">`</span><span class="sc">${</span>d<span class="op">.</span><span class="at">comparison</span><span class="sc">}</span><span class="vs">: </span><span class="sc">${</span>d<span class="op">.</span><span class="at">pct_comp_in_top</span><span class="op">.</span><span class="fu">toFixed</span>(<span class="dv">1</span>)<span class="sc">}</span><span class="vs">%</span><span class="sc">\n</span><span class="vs">`</span> <span class="op">+</span></span>
-<span id="cb3-106"><a href="#cb3-106" aria-hidden="true" tabindex="-1"></a>                  <span class="vs">`Rate ratio </span><span class="sc">${</span>d<span class="op">.</span><span class="at">rr</span><span class="op">.</span><span class="fu">toFixed</span>(<span class="dv">2</span>)<span class="sc">}</span><span class="vs"> (95% CI </span><span class="sc">${</span>d<span class="op">.</span><span class="at">rr_lo</span><span class="op">.</span><span class="fu">toFixed</span>(<span class="dv">2</span>)<span class="sc">}</span><span class="vs"> to </span><span class="sc">${</span>d<span class="op">.</span><span class="at">rr_hi</span><span class="op">.</span><span class="fu">toFixed</span>(<span class="dv">2</span>)<span class="sc">}</span><span class="vs">)`</span></span>
-<span id="cb3-107"><a href="#cb3-107" aria-hidden="true" tabindex="-1"></a>    }))</span>
-<span id="cb3-108"><a href="#cb3-108" aria-hidden="true" tabindex="-1"></a>  ]</span>
-<span id="cb3-109"><a href="#cb3-109" aria-hidden="true" tabindex="-1"></a>})</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code hidden" id="cb3" data-startfrom="85" data-source-offset="-62"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 84;"><span id="cb3-85"><a href="#cb3-85" aria-hidden="true" tabindex="-1"></a>rr_narrow <span class="op">=</span> width <span class="op">&lt;</span> <span class="dv">560</span></span>
+<span id="cb3-86"><a href="#cb3-86" aria-hidden="true" tabindex="-1"></a>rr_short <span class="op">=</span> <span class="kw">new</span> <span class="bu">Map</span>([[<span class="st">"renter"</span><span class="op">,</span> <span class="st">"Renters"</span>]<span class="op">,</span> [<span class="st">"alone"</span><span class="op">,</span> <span class="st">"Living alone"</span>]<span class="op">,</span> [<span class="st">"lowinc"</span><span class="op">,</span> <span class="st">"Low income"</span>]<span class="op">,</span></span>
+<span id="cb3-87"><a href="#cb3-87" aria-hidden="true" tabindex="-1"></a>                    [<span class="st">"age65"</span><span class="op">,</span> <span class="st">"Age 65+"</span>]<span class="op">,</span> [<span class="st">"age014"</span><span class="op">,</span> <span class="st">"Age 0 to 14"</span>]<span class="op">,</span> [<span class="st">"nolang"</span><span class="op">,</span> <span class="st">"No Eng. or Fr."</span>]])</span>
+<span id="cb3-88"><a href="#cb3-88" aria-hidden="true" tabindex="-1"></a>rr_lab <span class="op">=</span> d <span class="kw">=&gt;</span> rr_narrow <span class="op">?</span> rr_short<span class="op">.</span><span class="fu">get</span>(d<span class="op">.</span><span class="at">group</span>) <span class="op">:</span> d<span class="op">.</span><span class="at">group_label</span></span>
+<span id="cb3-89"><a href="#cb3-89" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-90"><a href="#cb3-90" aria-hidden="true" tabindex="-1"></a><span class="fu">ebPlot</span>(Plot<span class="op">,</span> {</span>
+<span id="cb3-91"><a href="#cb3-91" aria-hidden="true" tabindex="-1"></a>  <span class="dt">width</span><span class="op">:</span> <span class="bu">Math</span><span class="op">.</span><span class="fu">min</span>(width<span class="op">,</span> <span class="dv">760</span>)<span class="op">,</span> <span class="dt">height</span><span class="op">:</span> <span class="dv">360</span><span class="op">,</span></span>
+<span id="cb3-92"><a href="#cb3-92" aria-hidden="true" tabindex="-1"></a>  <span class="dt">marginLeft</span><span class="op">:</span> rr_narrow <span class="op">?</span> <span class="dv">104</span> <span class="op">:</span> <span class="dv">170</span><span class="op">,</span> <span class="dt">marginRight</span><span class="op">:</span> <span class="dv">24</span><span class="op">,</span> <span class="dt">marginTop</span><span class="op">:</span> <span class="dv">34</span><span class="op">,</span></span>
+<span id="cb3-93"><a href="#cb3-93" aria-hidden="true" tabindex="-1"></a>  <span class="dt">x</span><span class="op">:</span> {<span class="dt">type</span><span class="op">:</span> <span class="st">"log"</span><span class="op">,</span> <span class="dt">domain</span><span class="op">:</span> [<span class="fl">0.4</span><span class="op">,</span> <span class="fl">3.2</span>]<span class="op">,</span> <span class="dt">ticks</span><span class="op">:</span> rr_narrow <span class="op">?</span> [<span class="fl">0.5</span><span class="op">,</span> <span class="dv">1</span><span class="op">,</span> <span class="dv">2</span><span class="op">,</span> <span class="dv">3</span>] <span class="op">:</span> [<span class="fl">0.5</span><span class="op">,</span> <span class="fl">0.75</span><span class="op">,</span> <span class="dv">1</span><span class="op">,</span> <span class="fl">1.5</span><span class="op">,</span> <span class="dv">2</span><span class="op">,</span> <span class="dv">3</span>]<span class="op">,</span></span>
+<span id="cb3-94"><a href="#cb3-94" aria-hidden="true" tabindex="-1"></a>      <span class="dt">tickFormat</span><span class="op">:</span> d <span class="kw">=&gt;</span> d<span class="op">.</span><span class="fu">toFixed</span>(<span class="dv">2</span>)<span class="op">,</span> <span class="dt">label</span><span class="op">:</span> rr_narrow <span class="op">?</span> <span class="st">"Rate ratio (log scale), 95% CI"</span> <span class="op">:</span> <span class="st">"Rate ratio (log scale), with 95% confidence interval"</span><span class="op">,</span></span>
+<span id="cb3-95"><a href="#cb3-95" aria-hidden="true" tabindex="-1"></a>      <span class="dt">labelAnchor</span><span class="op">:</span> <span class="st">"center"</span><span class="op">,</span> <span class="dt">labelArrow</span><span class="op">:</span> <span class="st">"none"</span><span class="op">,</span> <span class="dt">grid</span><span class="op">:</span> <span class="kw">true</span>}<span class="op">,</span></span>
+<span id="cb3-96"><a href="#cb3-96" aria-hidden="true" tabindex="-1"></a>  <span class="dt">y</span><span class="op">:</span> {<span class="dt">domain</span><span class="op">:</span> rr_rows<span class="op">.</span><span class="fu">map</span>(rr_lab)<span class="op">,</span> <span class="dt">label</span><span class="op">:</span> <span class="kw">null</span><span class="op">,</span> <span class="dt">grid</span><span class="op">:</span> <span class="kw">false</span>}<span class="op">,</span></span>
+<span id="cb3-97"><a href="#cb3-97" aria-hidden="true" tabindex="-1"></a>  <span class="dt">marks</span><span class="op">:</span> [</span>
+<span id="cb3-98"><a href="#cb3-98" aria-hidden="true" tabindex="-1"></a>    Plot<span class="op">.</span><span class="fu">ruleX</span>([<span class="dv">1</span>]<span class="op">,</span> {<span class="dt">stroke</span><span class="op">:</span> eb<span class="op">.</span><span class="at">ink</span><span class="op">,</span> <span class="dt">strokeWidth</span><span class="op">:</span> <span class="fl">1.2</span>})<span class="op">,</span></span>
+<span id="cb3-99"><a href="#cb3-99" aria-hidden="true" tabindex="-1"></a>    Plot<span class="op">.</span><span class="fu">text</span>([rr_narrow <span class="op">?</span> <span class="st">"less likely"</span> <span class="op">:</span> <span class="st">"less likely to live there"</span>]<span class="op">,</span> {<span class="dt">x</span><span class="op">:</span> <span class="fl">0.97</span><span class="op">,</span> <span class="dt">frameAnchor</span><span class="op">:</span> <span class="st">"top"</span><span class="op">,</span> <span class="dt">dy</span><span class="op">:</span> <span class="op">-</span><span class="dv">24</span><span class="op">,</span> <span class="dt">textAnchor</span><span class="op">:</span> <span class="st">"end"</span><span class="op">,</span> <span class="dt">fill</span><span class="op">:</span> eb<span class="op">.</span><span class="at">muted</span>})<span class="op">,</span></span>
+<span id="cb3-100"><a href="#cb3-100" aria-hidden="true" tabindex="-1"></a>    Plot<span class="op">.</span><span class="fu">text</span>([rr_narrow <span class="op">?</span> <span class="st">"more likely"</span> <span class="op">:</span> <span class="st">"more likely to live there"</span>]<span class="op">,</span> {<span class="dt">x</span><span class="op">:</span> <span class="fl">1.03</span><span class="op">,</span> <span class="dt">frameAnchor</span><span class="op">:</span> <span class="st">"top"</span><span class="op">,</span> <span class="dt">dy</span><span class="op">:</span> <span class="op">-</span><span class="dv">24</span><span class="op">,</span> <span class="dt">textAnchor</span><span class="op">:</span> <span class="st">"start"</span><span class="op">,</span> <span class="dt">fill</span><span class="op">:</span> eb<span class="op">.</span><span class="at">muted</span>})<span class="op">,</span></span>
+<span id="cb3-101"><a href="#cb3-101" aria-hidden="true" tabindex="-1"></a>    Plot<span class="op">.</span><span class="fu">ruleY</span>(rr_rows<span class="op">,</span> {<span class="dt">y</span><span class="op">:</span> rr_lab<span class="op">,</span> <span class="dt">x1</span><span class="op">:</span> <span class="st">"rr_lo"</span><span class="op">,</span> <span class="dt">x2</span><span class="op">:</span> <span class="st">"rr_hi"</span><span class="op">,</span> <span class="dt">stroke</span><span class="op">:</span> <span class="st">"#00737D"</span><span class="op">,</span> <span class="dt">strokeWidth</span><span class="op">:</span> <span class="dv">6</span><span class="op">,</span> <span class="dt">strokeLinecap</span><span class="op">:</span> <span class="st">"round"</span>})<span class="op">,</span></span>
+<span id="cb3-102"><a href="#cb3-102" aria-hidden="true" tabindex="-1"></a>    Plot<span class="op">.</span><span class="fu">dot</span>(rr_rows<span class="op">,</span> {<span class="dt">y</span><span class="op">:</span> rr_lab<span class="op">,</span> <span class="dt">x</span><span class="op">:</span> <span class="st">"rr"</span><span class="op">,</span> <span class="dt">r</span><span class="op">:</span> <span class="dv">8</span><span class="op">,</span> <span class="dt">fill</span><span class="op">:</span> <span class="st">"#FF7A1A"</span><span class="op">,</span> <span class="dt">stroke</span><span class="op">:</span> eb<span class="op">.</span><span class="at">ink</span><span class="op">,</span> <span class="dt">strokeWidth</span><span class="op">:</span> <span class="fl">1.5</span>})<span class="op">,</span></span>
+<span id="cb3-103"><a href="#cb3-103" aria-hidden="true" tabindex="-1"></a>    Plot<span class="op">.</span><span class="fu">text</span>(rr_rows<span class="op">,</span> {<span class="dt">y</span><span class="op">:</span> rr_lab<span class="op">,</span> <span class="dt">x</span><span class="op">:</span> <span class="st">"rr"</span><span class="op">,</span> <span class="dt">text</span><span class="op">:</span> d <span class="kw">=&gt;</span> d<span class="op">.</span><span class="at">rr</span><span class="op">.</span><span class="fu">toFixed</span>(<span class="dv">2</span>)<span class="op">,</span> <span class="dt">dy</span><span class="op">:</span> <span class="op">-</span><span class="dv">17</span><span class="op">,</span> <span class="dt">fontFamily</span><span class="op">:</span> eb<span class="op">.</span><span class="at">mono</span><span class="op">,</span> <span class="dt">fill</span><span class="op">:</span> eb<span class="op">.</span><span class="at">ink</span>})<span class="op">,</span></span>
+<span id="cb3-104"><a href="#cb3-104" aria-hidden="true" tabindex="-1"></a>    Plot<span class="op">.</span><span class="fu">tip</span>(rr_rows<span class="op">,</span> Plot<span class="op">.</span><span class="fu">pointerY</span>({</span>
+<span id="cb3-105"><a href="#cb3-105" aria-hidden="true" tabindex="-1"></a>      <span class="dt">y</span><span class="op">:</span> rr_lab<span class="op">,</span> <span class="dt">x</span><span class="op">:</span> <span class="st">"rr"</span><span class="op">,</span></span>
+<span id="cb3-106"><a href="#cb3-106" aria-hidden="true" tabindex="-1"></a>      <span class="dt">title</span><span class="op">:</span> d <span class="kw">=&gt;</span> <span class="vs">`</span><span class="sc">${</span>d<span class="op">.</span><span class="at">group_label</span><span class="sc">}</span><span class="vs">: </span><span class="sc">${</span>d<span class="op">.</span><span class="at">pct_group_in_top</span><span class="op">.</span><span class="fu">toFixed</span>(<span class="dv">1</span>)<span class="sc">}</span><span class="vs">% live in the areas with </span><span class="sc">${</span>rr_measure_words<span class="sc">}\n</span><span class="vs">`</span> <span class="op">+</span></span>
+<span id="cb3-107"><a href="#cb3-107" aria-hidden="true" tabindex="-1"></a>                  <span class="vs">`</span><span class="sc">${</span>d<span class="op">.</span><span class="at">comparison</span><span class="sc">}</span><span class="vs">: </span><span class="sc">${</span>d<span class="op">.</span><span class="at">pct_comp_in_top</span><span class="op">.</span><span class="fu">toFixed</span>(<span class="dv">1</span>)<span class="sc">}</span><span class="vs">%</span><span class="sc">\n</span><span class="vs">`</span> <span class="op">+</span></span>
+<span id="cb3-108"><a href="#cb3-108" aria-hidden="true" tabindex="-1"></a>                  <span class="vs">`Rate ratio </span><span class="sc">${</span>d<span class="op">.</span><span class="at">rr</span><span class="op">.</span><span class="fu">toFixed</span>(<span class="dv">2</span>)<span class="sc">}</span><span class="vs"> (95% CI </span><span class="sc">${</span>d<span class="op">.</span><span class="at">rr_lo</span><span class="op">.</span><span class="fu">toFixed</span>(<span class="dv">2</span>)<span class="sc">}</span><span class="vs"> to </span><span class="sc">${</span>d<span class="op">.</span><span class="at">rr_hi</span><span class="op">.</span><span class="fu">toFixed</span>(<span class="dv">2</span>)<span class="sc">}</span><span class="vs">)`</span></span>
+<span id="cb3-109"><a href="#cb3-109" aria-hidden="true" tabindex="-1"></a>    }))</span>
+<span id="cb3-110"><a href="#cb3-110" aria-hidden="true" tabindex="-1"></a>  ]</span>
+<span id="cb3-111"><a href="#cb3-111" aria-hidden="true" tabindex="-1"></a>})</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display">
 <div id="rr-chart-1">
 <div id="ojs-cell-3-1" data-nodetype="declaration">
@@ -493,9 +493,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p>Displacement is concentrated in a small part of the population. The 10% of residents in the most affected neighbourhoods account for 42% of everyone displaced at 90 days.</p>
 <p>The curves rank residents from the most to the least disadvantaged neighbourhood. A curve above the dashed line means those neighbourhoods carry more than an equal share of the burden.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code hidden" id="cb4" data-startfrom="172" data-source-offset="0"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 171;"><span id="cb4-172"><a href="#cb4-172" aria-hidden="true" tabindex="-1"></a>viewof conc_measure <span class="op">=</span> Inputs<span class="op">.</span><span class="fu">radio</span>(</span>
-<span id="cb4-173"><a href="#cb4-173" aria-hidden="true" tabindex="-1"></a>  <span class="kw">new</span> <span class="bu">Map</span>([[<span class="st">"Heavy building damage"</span><span class="op">,</span> <span class="st">"heavy"</span>]<span class="op">,</span> [<span class="st">"Displaced at 90 days"</span><span class="op">,</span> <span class="st">"displ"</span>]])<span class="op">,</span></span>
-<span id="cb4-174"><a href="#cb4-174" aria-hidden="true" tabindex="-1"></a>  {<span class="dt">value</span><span class="op">:</span> <span class="st">"displ"</span><span class="op">,</span> <span class="dt">label</span><span class="op">:</span> <span class="st">"Measure"</span>})</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code hidden" id="cb4" data-startfrom="174" data-source-offset="0"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 173;"><span id="cb4-174"><a href="#cb4-174" aria-hidden="true" tabindex="-1"></a>viewof conc_measure <span class="op">=</span> Inputs<span class="op">.</span><span class="fu">radio</span>(</span>
+<span id="cb4-175"><a href="#cb4-175" aria-hidden="true" tabindex="-1"></a>  <span class="kw">new</span> <span class="bu">Map</span>([[<span class="st">"Heavy building damage"</span><span class="op">,</span> <span class="st">"heavy"</span>]<span class="op">,</span> [<span class="st">"Displaced at 90 days"</span><span class="op">,</span> <span class="st">"displ"</span>]])<span class="op">,</span></span>
+<span id="cb4-176"><a href="#cb4-176" aria-hidden="true" tabindex="-1"></a>  {<span class="dt">value</span><span class="op">:</span> <span class="st">"displ"</span><span class="op">,</span> <span class="dt">label</span><span class="op">:</span> <span class="st">"Measure"</span>})</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div id="conc-controls" class="cell-output cell-output-display">
 <div id="ojs-cell-4" data-nodetype="declaration">
 
@@ -503,9 +503,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 <div id="conc-data" class="cell hidden">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code hidden" id="cb5" data-startfrom="181" data-source-offset="-0"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 180;"><span id="cb5-181"><a href="#cb5-181" aria-hidden="true" tabindex="-1"></a>conc_rows <span class="op">=</span> <span class="fu">transpose</span>(curve_data)<span class="op">.</span><span class="fu">filter</span>(d <span class="kw">=&gt;</span> d<span class="op">.</span><span class="at">measure</span> <span class="op">===</span> conc_measure)</span>
-<span id="cb5-182"><a href="#cb5-182" aria-hidden="true" tabindex="-1"></a>conc_names <span class="op">=</span> <span class="kw">new</span> <span class="bu">Map</span>([[<span class="st">"renter"</span><span class="op">,</span> <span class="st">"Ranked by % renter households"</span>]<span class="op">,</span> [<span class="st">"lowinc"</span><span class="op">,</span> <span class="st">"Ranked by % low income"</span>]])</span>
-<span id="cb5-183"><a href="#cb5-183" aria-hidden="true" tabindex="-1"></a>conc_burden <span class="op">=</span> conc_measure <span class="op">===</span> <span class="st">"heavy"</span> <span class="op">?</span> <span class="st">"heavily damaged buildings"</span> <span class="op">:</span> <span class="st">"displacement"</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code hidden" id="cb5" data-startfrom="183" data-source-offset="-0"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 182;"><span id="cb5-183"><a href="#cb5-183" aria-hidden="true" tabindex="-1"></a>conc_rows <span class="op">=</span> <span class="fu">transpose</span>(curve_data)<span class="op">.</span><span class="fu">filter</span>(d <span class="kw">=&gt;</span> d<span class="op">.</span><span class="at">measure</span> <span class="op">===</span> conc_measure)</span>
+<span id="cb5-184"><a href="#cb5-184" aria-hidden="true" tabindex="-1"></a>conc_names <span class="op">=</span> <span class="kw">new</span> <span class="bu">Map</span>([[<span class="st">"renter"</span><span class="op">,</span> <span class="st">"Ranked by % renter households"</span>]<span class="op">,</span> [<span class="st">"lowinc"</span><span class="op">,</span> <span class="st">"Ranked by % low income"</span>]])</span>
+<span id="cb5-185"><a href="#cb5-185" aria-hidden="true" tabindex="-1"></a>conc_burden <span class="op">=</span> conc_measure <span class="op">===</span> <span class="st">"heavy"</span> <span class="op">?</span> <span class="st">"heavily damaged buildings"</span> <span class="op">:</span> <span class="st">"displacement"</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display hidden">
 <div id="conc-data-1">
 <div id="ojs-cell-5-1" data-nodetype="declaration">
@@ -529,26 +529,26 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code hidden" id="cb6" data-startfrom="187" data-source-offset="0"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 186;"><span id="cb6-187"><a href="#cb6-187" aria-hidden="true" tabindex="-1"></a><span class="fu">ebPlot</span>(Plot<span class="op">,</span> {</span>
-<span id="cb6-188"><a href="#cb6-188" aria-hidden="true" tabindex="-1"></a>  <span class="dt">width</span><span class="op">:</span> <span class="bu">Math</span><span class="op">.</span><span class="fu">min</span>(width<span class="op">,</span> <span class="dv">760</span>)<span class="op">,</span> <span class="dt">height</span><span class="op">:</span> <span class="dv">420</span><span class="op">,</span> <span class="dt">marginLeft</span><span class="op">:</span> <span class="dv">56</span><span class="op">,</span> <span class="dt">marginBottom</span><span class="op">:</span> <span class="dv">44</span><span class="op">,</span></span>
-<span id="cb6-189"><a href="#cb6-189" aria-hidden="true" tabindex="-1"></a>  <span class="dt">x</span><span class="op">:</span> {<span class="dt">domain</span><span class="op">:</span> [<span class="dv">0</span><span class="op">,</span> <span class="dv">1</span>]<span class="op">,</span> <span class="dt">tickFormat</span><span class="op">:</span> d <span class="kw">=&gt;</span> <span class="vs">`</span><span class="sc">${</span><span class="bu">Math</span><span class="op">.</span><span class="fu">round</span>(d <span class="op">*</span> <span class="dv">100</span>)<span class="sc">}</span><span class="vs">%`</span><span class="op">,</span></span>
-<span id="cb6-190"><a href="#cb6-190" aria-hidden="true" tabindex="-1"></a>      <span class="dt">label</span><span class="op">:</span> width <span class="op">&lt;</span> <span class="dv">560</span> <span class="op">?</span> <span class="st">"Residents, most disadvantaged first"</span> <span class="op">:</span> <span class="st">"Residents, from the most to the least disadvantaged neighbourhood"</span><span class="op">,</span></span>
-<span id="cb6-191"><a href="#cb6-191" aria-hidden="true" tabindex="-1"></a>      <span class="dt">labelAnchor</span><span class="op">:</span> <span class="st">"center"</span><span class="op">,</span> <span class="dt">labelArrow</span><span class="op">:</span> <span class="st">"none"</span><span class="op">,</span> <span class="dt">grid</span><span class="op">:</span> <span class="kw">true</span>}<span class="op">,</span></span>
-<span id="cb6-192"><a href="#cb6-192" aria-hidden="true" tabindex="-1"></a>  <span class="dt">y</span><span class="op">:</span> {<span class="dt">domain</span><span class="op">:</span> [<span class="dv">0</span><span class="op">,</span> <span class="dv">1</span>]<span class="op">,</span> <span class="dt">tickFormat</span><span class="op">:</span> d <span class="kw">=&gt;</span> <span class="vs">`</span><span class="sc">${</span><span class="bu">Math</span><span class="op">.</span><span class="fu">round</span>(d <span class="op">*</span> <span class="dv">100</span>)<span class="sc">}</span><span class="vs">%`</span><span class="op">,</span></span>
-<span id="cb6-193"><a href="#cb6-193" aria-hidden="true" tabindex="-1"></a>      <span class="dt">label</span><span class="op">:</span> conc_measure <span class="op">===</span> <span class="st">"heavy"</span> <span class="op">?</span> <span class="st">"Share of heavy building damage"</span> <span class="op">:</span> <span class="st">"Share of all displacement"</span><span class="op">,</span> <span class="dt">labelArrow</span><span class="op">:</span> <span class="st">"none"</span>}<span class="op">,</span></span>
-<span id="cb6-194"><a href="#cb6-194" aria-hidden="true" tabindex="-1"></a>  <span class="dt">color</span><span class="op">:</span> {<span class="dt">domain</span><span class="op">:</span> [<span class="st">"renter"</span><span class="op">,</span> <span class="st">"lowinc"</span>]<span class="op">,</span> <span class="dt">range</span><span class="op">:</span> [<span class="st">"#C2410C"</span><span class="op">,</span> <span class="st">"#00737D"</span>]<span class="op">,</span></span>
-<span id="cb6-195"><a href="#cb6-195" aria-hidden="true" tabindex="-1"></a>          <span class="dt">legend</span><span class="op">:</span> <span class="kw">true</span><span class="op">,</span> <span class="dt">tickFormat</span><span class="op">:</span> d <span class="kw">=&gt;</span> conc_names<span class="op">.</span><span class="fu">get</span>(d)}<span class="op">,</span></span>
-<span id="cb6-196"><a href="#cb6-196" aria-hidden="true" tabindex="-1"></a>  <span class="dt">marks</span><span class="op">:</span> [</span>
-<span id="cb6-197"><a href="#cb6-197" aria-hidden="true" tabindex="-1"></a>    Plot<span class="op">.</span><span class="fu">line</span>([[<span class="dv">0</span><span class="op">,</span> <span class="dv">0</span>]<span class="op">,</span> [<span class="dv">1</span><span class="op">,</span> <span class="dv">1</span>]]<span class="op">,</span> {<span class="dt">stroke</span><span class="op">:</span> eb<span class="op">.</span><span class="at">muted</span><span class="op">,</span> <span class="dt">strokeDasharray</span><span class="op">:</span> <span class="st">"5,4"</span>})<span class="op">,</span></span>
-<span id="cb6-198"><a href="#cb6-198" aria-hidden="true" tabindex="-1"></a>    Plot<span class="op">.</span><span class="fu">text</span>([[<span class="fl">0.62</span><span class="op">,</span> <span class="fl">0.55</span>]]<span class="op">,</span> {<span class="dt">text</span><span class="op">:</span> [<span class="st">"equal share"</span>]<span class="op">,</span> <span class="dt">rotate</span><span class="op">:</span> <span class="op">-</span><span class="dv">38</span><span class="op">,</span> <span class="dt">fill</span><span class="op">:</span> eb<span class="op">.</span><span class="at">muted</span>})<span class="op">,</span></span>
-<span id="cb6-199"><a href="#cb6-199" aria-hidden="true" tabindex="-1"></a>    Plot<span class="op">.</span><span class="fu">line</span>(conc_rows<span class="op">,</span> {<span class="dt">x</span><span class="op">:</span> <span class="st">"pop_share"</span><span class="op">,</span> <span class="dt">y</span><span class="op">:</span> <span class="st">"burden_share"</span><span class="op">,</span> <span class="dt">stroke</span><span class="op">:</span> <span class="st">"ranking"</span><span class="op">,</span> <span class="dt">strokeWidth</span><span class="op">:</span> <span class="dv">3</span>})<span class="op">,</span></span>
-<span id="cb6-200"><a href="#cb6-200" aria-hidden="true" tabindex="-1"></a>    Plot<span class="op">.</span><span class="fu">tip</span>(conc_rows<span class="op">,</span> Plot<span class="op">.</span><span class="fu">pointerX</span>({</span>
-<span id="cb6-201"><a href="#cb6-201" aria-hidden="true" tabindex="-1"></a>      <span class="dt">x</span><span class="op">:</span> <span class="st">"pop_share"</span><span class="op">,</span> <span class="dt">y</span><span class="op">:</span> <span class="st">"burden_share"</span><span class="op">,</span> <span class="dt">stroke</span><span class="op">:</span> <span class="st">"ranking"</span><span class="op">,</span></span>
-<span id="cb6-202"><a href="#cb6-202" aria-hidden="true" tabindex="-1"></a>      <span class="dt">title</span><span class="op">:</span> d <span class="kw">=&gt;</span> <span class="vs">`</span><span class="sc">${</span>conc_names<span class="op">.</span><span class="fu">get</span>(d<span class="op">.</span><span class="at">ranking</span>)<span class="sc">}</span><span class="vs">:</span><span class="sc">\n</span><span class="vs">the </span><span class="sc">${</span><span class="bu">Math</span><span class="op">.</span><span class="fu">round</span>(d<span class="op">.</span><span class="at">pop_share</span> <span class="op">*</span> <span class="dv">100</span>)<span class="sc">}</span><span class="vs">% of residents in these neighbourhoods</span><span class="sc">\n</span><span class="vs">`</span> <span class="op">+</span></span>
-<span id="cb6-203"><a href="#cb6-203" aria-hidden="true" tabindex="-1"></a>                  <span class="vs">`carry </span><span class="sc">${</span><span class="bu">Math</span><span class="op">.</span><span class="fu">round</span>(d<span class="op">.</span><span class="at">burden_share</span> <span class="op">*</span> <span class="dv">100</span>)<span class="sc">}</span><span class="vs">% of </span><span class="sc">${</span>conc_burden<span class="sc">}</span><span class="vs">`</span></span>
-<span id="cb6-204"><a href="#cb6-204" aria-hidden="true" tabindex="-1"></a>    }))</span>
-<span id="cb6-205"><a href="#cb6-205" aria-hidden="true" tabindex="-1"></a>  ]</span>
-<span id="cb6-206"><a href="#cb6-206" aria-hidden="true" tabindex="-1"></a>})</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code hidden" id="cb6" data-startfrom="189" data-source-offset="0"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 188;"><span id="cb6-189"><a href="#cb6-189" aria-hidden="true" tabindex="-1"></a><span class="fu">ebPlot</span>(Plot<span class="op">,</span> {</span>
+<span id="cb6-190"><a href="#cb6-190" aria-hidden="true" tabindex="-1"></a>  <span class="dt">width</span><span class="op">:</span> <span class="bu">Math</span><span class="op">.</span><span class="fu">min</span>(width<span class="op">,</span> <span class="dv">760</span>)<span class="op">,</span> <span class="dt">height</span><span class="op">:</span> <span class="dv">420</span><span class="op">,</span> <span class="dt">marginLeft</span><span class="op">:</span> <span class="dv">56</span><span class="op">,</span> <span class="dt">marginBottom</span><span class="op">:</span> <span class="dv">44</span><span class="op">,</span></span>
+<span id="cb6-191"><a href="#cb6-191" aria-hidden="true" tabindex="-1"></a>  <span class="dt">x</span><span class="op">:</span> {<span class="dt">domain</span><span class="op">:</span> [<span class="dv">0</span><span class="op">,</span> <span class="dv">1</span>]<span class="op">,</span> <span class="dt">tickFormat</span><span class="op">:</span> d <span class="kw">=&gt;</span> <span class="vs">`</span><span class="sc">${</span><span class="bu">Math</span><span class="op">.</span><span class="fu">round</span>(d <span class="op">*</span> <span class="dv">100</span>)<span class="sc">}</span><span class="vs">%`</span><span class="op">,</span></span>
+<span id="cb6-192"><a href="#cb6-192" aria-hidden="true" tabindex="-1"></a>      <span class="dt">label</span><span class="op">:</span> width <span class="op">&lt;</span> <span class="dv">560</span> <span class="op">?</span> <span class="st">"Residents, most disadvantaged first"</span> <span class="op">:</span> <span class="st">"Residents, from the most to the least disadvantaged neighbourhood"</span><span class="op">,</span></span>
+<span id="cb6-193"><a href="#cb6-193" aria-hidden="true" tabindex="-1"></a>      <span class="dt">labelAnchor</span><span class="op">:</span> <span class="st">"center"</span><span class="op">,</span> <span class="dt">labelArrow</span><span class="op">:</span> <span class="st">"none"</span><span class="op">,</span> <span class="dt">grid</span><span class="op">:</span> <span class="kw">true</span>}<span class="op">,</span></span>
+<span id="cb6-194"><a href="#cb6-194" aria-hidden="true" tabindex="-1"></a>  <span class="dt">y</span><span class="op">:</span> {<span class="dt">domain</span><span class="op">:</span> [<span class="dv">0</span><span class="op">,</span> <span class="dv">1</span>]<span class="op">,</span> <span class="dt">tickFormat</span><span class="op">:</span> d <span class="kw">=&gt;</span> <span class="vs">`</span><span class="sc">${</span><span class="bu">Math</span><span class="op">.</span><span class="fu">round</span>(d <span class="op">*</span> <span class="dv">100</span>)<span class="sc">}</span><span class="vs">%`</span><span class="op">,</span></span>
+<span id="cb6-195"><a href="#cb6-195" aria-hidden="true" tabindex="-1"></a>      <span class="dt">label</span><span class="op">:</span> conc_measure <span class="op">===</span> <span class="st">"heavy"</span> <span class="op">?</span> <span class="st">"Share of heavy building damage"</span> <span class="op">:</span> <span class="st">"Share of all displacement"</span><span class="op">,</span> <span class="dt">labelArrow</span><span class="op">:</span> <span class="st">"none"</span>}<span class="op">,</span></span>
+<span id="cb6-196"><a href="#cb6-196" aria-hidden="true" tabindex="-1"></a>  <span class="dt">color</span><span class="op">:</span> {<span class="dt">domain</span><span class="op">:</span> [<span class="st">"renter"</span><span class="op">,</span> <span class="st">"lowinc"</span>]<span class="op">,</span> <span class="dt">range</span><span class="op">:</span> [<span class="st">"#C2410C"</span><span class="op">,</span> <span class="st">"#00737D"</span>]<span class="op">,</span></span>
+<span id="cb6-197"><a href="#cb6-197" aria-hidden="true" tabindex="-1"></a>          <span class="dt">legend</span><span class="op">:</span> <span class="kw">true</span><span class="op">,</span> <span class="dt">tickFormat</span><span class="op">:</span> d <span class="kw">=&gt;</span> conc_names<span class="op">.</span><span class="fu">get</span>(d)}<span class="op">,</span></span>
+<span id="cb6-198"><a href="#cb6-198" aria-hidden="true" tabindex="-1"></a>  <span class="dt">marks</span><span class="op">:</span> [</span>
+<span id="cb6-199"><a href="#cb6-199" aria-hidden="true" tabindex="-1"></a>    Plot<span class="op">.</span><span class="fu">line</span>([[<span class="dv">0</span><span class="op">,</span> <span class="dv">0</span>]<span class="op">,</span> [<span class="dv">1</span><span class="op">,</span> <span class="dv">1</span>]]<span class="op">,</span> {<span class="dt">stroke</span><span class="op">:</span> eb<span class="op">.</span><span class="at">muted</span><span class="op">,</span> <span class="dt">strokeDasharray</span><span class="op">:</span> <span class="st">"5,4"</span>})<span class="op">,</span></span>
+<span id="cb6-200"><a href="#cb6-200" aria-hidden="true" tabindex="-1"></a>    Plot<span class="op">.</span><span class="fu">text</span>([[<span class="fl">0.62</span><span class="op">,</span> <span class="fl">0.55</span>]]<span class="op">,</span> {<span class="dt">text</span><span class="op">:</span> [<span class="st">"equal share"</span>]<span class="op">,</span> <span class="dt">rotate</span><span class="op">:</span> <span class="op">-</span><span class="dv">38</span><span class="op">,</span> <span class="dt">fill</span><span class="op">:</span> eb<span class="op">.</span><span class="at">muted</span>})<span class="op">,</span></span>
+<span id="cb6-201"><a href="#cb6-201" aria-hidden="true" tabindex="-1"></a>    Plot<span class="op">.</span><span class="fu">line</span>(conc_rows<span class="op">,</span> {<span class="dt">x</span><span class="op">:</span> <span class="st">"pop_share"</span><span class="op">,</span> <span class="dt">y</span><span class="op">:</span> <span class="st">"burden_share"</span><span class="op">,</span> <span class="dt">stroke</span><span class="op">:</span> <span class="st">"ranking"</span><span class="op">,</span> <span class="dt">strokeWidth</span><span class="op">:</span> <span class="dv">3</span>})<span class="op">,</span></span>
+<span id="cb6-202"><a href="#cb6-202" aria-hidden="true" tabindex="-1"></a>    Plot<span class="op">.</span><span class="fu">tip</span>(conc_rows<span class="op">,</span> Plot<span class="op">.</span><span class="fu">pointerX</span>({</span>
+<span id="cb6-203"><a href="#cb6-203" aria-hidden="true" tabindex="-1"></a>      <span class="dt">x</span><span class="op">:</span> <span class="st">"pop_share"</span><span class="op">,</span> <span class="dt">y</span><span class="op">:</span> <span class="st">"burden_share"</span><span class="op">,</span> <span class="dt">stroke</span><span class="op">:</span> <span class="st">"ranking"</span><span class="op">,</span></span>
+<span id="cb6-204"><a href="#cb6-204" aria-hidden="true" tabindex="-1"></a>      <span class="dt">title</span><span class="op">:</span> d <span class="kw">=&gt;</span> <span class="vs">`</span><span class="sc">${</span>conc_names<span class="op">.</span><span class="fu">get</span>(d<span class="op">.</span><span class="at">ranking</span>)<span class="sc">}</span><span class="vs">:</span><span class="sc">\n</span><span class="vs">the </span><span class="sc">${</span><span class="bu">Math</span><span class="op">.</span><span class="fu">round</span>(d<span class="op">.</span><span class="at">pop_share</span> <span class="op">*</span> <span class="dv">100</span>)<span class="sc">}</span><span class="vs">% of residents in these neighbourhoods</span><span class="sc">\n</span><span class="vs">`</span> <span class="op">+</span></span>
+<span id="cb6-205"><a href="#cb6-205" aria-hidden="true" tabindex="-1"></a>                  <span class="vs">`carry </span><span class="sc">${</span><span class="bu">Math</span><span class="op">.</span><span class="fu">round</span>(d<span class="op">.</span><span class="at">burden_share</span> <span class="op">*</span> <span class="dv">100</span>)<span class="sc">}</span><span class="vs">% of </span><span class="sc">${</span>conc_burden<span class="sc">}</span><span class="vs">`</span></span>
+<span id="cb6-206"><a href="#cb6-206" aria-hidden="true" tabindex="-1"></a>    }))</span>
+<span id="cb6-207"><a href="#cb6-207" aria-hidden="true" tabindex="-1"></a>  ]</span>
+<span id="cb6-208"><a href="#cb6-208" aria-hidden="true" tabindex="-1"></a>})</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div id="conc-chart" class="cell-output cell-output-display">
 <div id="ojs-cell-6" data-nodetype="expression">
 
@@ -567,9 +567,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <li><strong>Situational vulnerability:</strong> for example, lower education, homes needing major repairs, and lone-parent families.</li>
 </ul>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code hidden" id="cb7" data-startfrom="232" data-source-offset="0"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 231;"><span id="cb7-232"><a href="#cb7-232" aria-hidden="true" tabindex="-1"></a>viewof cimd_measure <span class="op">=</span> Inputs<span class="op">.</span><span class="fu">radio</span>(</span>
-<span id="cb7-233"><a href="#cb7-233" aria-hidden="true" tabindex="-1"></a>  <span class="kw">new</span> <span class="bu">Map</span>([[<span class="st">"Heavy building damage"</span><span class="op">,</span> <span class="st">"heavy_pct"</span>]<span class="op">,</span> [<span class="st">"Displaced at 90 days"</span><span class="op">,</span> <span class="st">"displ_rate"</span>]])<span class="op">,</span></span>
-<span id="cb7-234"><a href="#cb7-234" aria-hidden="true" tabindex="-1"></a>  {<span class="dt">value</span><span class="op">:</span> <span class="st">"displ_rate"</span><span class="op">,</span> <span class="dt">label</span><span class="op">:</span> <span class="st">"Measure"</span>})</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code hidden" id="cb7" data-startfrom="234" data-source-offset="0"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 233;"><span id="cb7-234"><a href="#cb7-234" aria-hidden="true" tabindex="-1"></a>viewof cimd_measure <span class="op">=</span> Inputs<span class="op">.</span><span class="fu">radio</span>(</span>
+<span id="cb7-235"><a href="#cb7-235" aria-hidden="true" tabindex="-1"></a>  <span class="kw">new</span> <span class="bu">Map</span>([[<span class="st">"Heavy building damage"</span><span class="op">,</span> <span class="st">"heavy_pct"</span>]<span class="op">,</span> [<span class="st">"Displaced at 90 days"</span><span class="op">,</span> <span class="st">"displ_rate"</span>]])<span class="op">,</span></span>
+<span id="cb7-236"><a href="#cb7-236" aria-hidden="true" tabindex="-1"></a>  {<span class="dt">value</span><span class="op">:</span> <span class="st">"displ_rate"</span><span class="op">,</span> <span class="dt">label</span><span class="op">:</span> <span class="st">"Measure"</span>})</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div id="cimd-controls" class="cell-output cell-output-display">
 <div id="ojs-cell-7" data-nodetype="declaration">
 
@@ -577,37 +577,37 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 <div id="cimd-chart" class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code hidden" id="cb8" data-startfrom="240" data-source-offset="-0"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 239;"><span id="cb8-240"><a href="#cb8-240" aria-hidden="true" tabindex="-1"></a>cimd_rows <span class="op">=</span> <span class="fu">transpose</span>(cimd_data)</span>
-<span id="cb8-241"><a href="#cb8-241" aria-hidden="true" tabindex="-1"></a>cimd_dims <span class="op">=</span> [<span class="st">"Residential instability"</span><span class="op">,</span> <span class="st">"Situational vulnerability"</span><span class="op">,</span> <span class="st">"Economic dependency"</span><span class="op">,</span> <span class="st">"Ethno-cultural composition"</span>]</span>
-<span id="cb8-242"><a href="#cb8-242" aria-hidden="true" tabindex="-1"></a>cimd_narrow <span class="op">=</span> width <span class="op">&lt;</span> <span class="dv">560</span></span>
-<span id="cb8-243"><a href="#cb8-243" aria-hidden="true" tabindex="-1"></a>cimd_short <span class="op">=</span> <span class="kw">new</span> <span class="bu">Map</span>([[<span class="st">"Residential instability"</span><span class="op">,</span> <span class="st">"Instability"</span>]<span class="op">,</span> [<span class="st">"Situational vulnerability"</span><span class="op">,</span> <span class="st">"Situational"</span>]<span class="op">,</span></span>
-<span id="cb8-244"><a href="#cb8-244" aria-hidden="true" tabindex="-1"></a>                      [<span class="st">"Economic dependency"</span><span class="op">,</span> <span class="st">"Economic"</span>]<span class="op">,</span> [<span class="st">"Ethno-cultural composition"</span><span class="op">,</span> <span class="st">"Ethno-cult."</span>]])</span>
-<span id="cb8-245"><a href="#cb8-245" aria-hidden="true" tabindex="-1"></a><span class="fu">ebPlot</span>(Plot<span class="op">,</span> {</span>
-<span id="cb8-246"><a href="#cb8-246" aria-hidden="true" tabindex="-1"></a>  <span class="dt">width</span><span class="op">:</span> <span class="bu">Math</span><span class="op">.</span><span class="fu">min</span>(width<span class="op">,</span> <span class="dv">760</span>)<span class="op">,</span> <span class="dt">height</span><span class="op">:</span> <span class="dv">400</span><span class="op">,</span></span>
-<span id="cb8-247"><a href="#cb8-247" aria-hidden="true" tabindex="-1"></a>  <span class="dt">marginLeft</span><span class="op">:</span> <span class="dv">56</span><span class="op">,</span> <span class="dt">marginRight</span><span class="op">:</span> cimd_narrow <span class="op">?</span> <span class="dv">96</span> <span class="op">:</span> <span class="dv">190</span><span class="op">,</span> <span class="dt">marginBottom</span><span class="op">:</span> <span class="dv">44</span><span class="op">,</span></span>
-<span id="cb8-248"><a href="#cb8-248" aria-hidden="true" tabindex="-1"></a>  <span class="dt">x</span><span class="op">:</span> {<span class="dt">domain</span><span class="op">:</span> [<span class="dv">1</span><span class="op">,</span> <span class="dv">5</span>]<span class="op">,</span> <span class="dt">ticks</span><span class="op">:</span> [<span class="dv">1</span><span class="op">,</span> <span class="dv">2</span><span class="op">,</span> <span class="dv">3</span><span class="op">,</span> <span class="dv">4</span><span class="op">,</span> <span class="dv">5</span>]<span class="op">,</span></span>
-<span id="cb8-249"><a href="#cb8-249" aria-hidden="true" tabindex="-1"></a>      <span class="dt">tickFormat</span><span class="op">:</span> d <span class="kw">=&gt;</span> cimd_narrow <span class="op">?</span> <span class="bu">String</span>(d) <span class="op">:</span> d <span class="op">===</span> <span class="dv">1</span> <span class="op">?</span> <span class="st">"1 least"</span> <span class="op">:</span> d <span class="op">===</span> <span class="dv">5</span> <span class="op">?</span> <span class="st">"5 most"</span> <span class="op">:</span> <span class="bu">String</span>(d)<span class="op">,</span></span>
-<span id="cb8-250"><a href="#cb8-250" aria-hidden="true" tabindex="-1"></a>      <span class="dt">label</span><span class="op">:</span> cimd_narrow <span class="op">?</span> <span class="st">"Fifth (1 least, 5 most)"</span> <span class="op">:</span> <span class="st">"Fifth of neighbourhoods on each dimension"</span><span class="op">,</span></span>
-<span id="cb8-251"><a href="#cb8-251" aria-hidden="true" tabindex="-1"></a>      <span class="dt">labelAnchor</span><span class="op">:</span> <span class="st">"center"</span><span class="op">,</span> <span class="dt">labelArrow</span><span class="op">:</span> <span class="st">"none"</span>}<span class="op">,</span></span>
-<span id="cb8-252"><a href="#cb8-252" aria-hidden="true" tabindex="-1"></a>  <span class="dt">y</span><span class="op">:</span> {<span class="dt">zero</span><span class="op">:</span> <span class="kw">true</span><span class="op">,</span> <span class="dt">grid</span><span class="op">:</span> <span class="kw">true</span><span class="op">,</span> <span class="dt">labelArrow</span><span class="op">:</span> <span class="st">"none"</span><span class="op">,</span></span>
-<span id="cb8-253"><a href="#cb8-253" aria-hidden="true" tabindex="-1"></a>      <span class="dt">label</span><span class="op">:</span> cimd_measure <span class="op">===</span> <span class="st">"heavy_pct"</span> <span class="op">?</span> <span class="st">"% of buildings with heavy damage"</span> <span class="op">:</span> <span class="st">"Displaced at 90 days, per 1,000"</span>}<span class="op">,</span></span>
-<span id="cb8-254"><a href="#cb8-254" aria-hidden="true" tabindex="-1"></a>  <span class="co">// Project colours: deep orange (pop) for the steepest gradient, then teal (main),</span></span>
-<span id="cb8-255"><a href="#cb8-255" aria-hidden="true" tabindex="-1"></a>  <span class="co">// ink, and muted grey; every line is also labelled directly</span></span>
-<span id="cb8-256"><a href="#cb8-256" aria-hidden="true" tabindex="-1"></a>  <span class="dt">color</span><span class="op">:</span> {<span class="dt">domain</span><span class="op">:</span> cimd_dims<span class="op">,</span> <span class="dt">range</span><span class="op">:</span> [<span class="st">"#C2410C"</span><span class="op">,</span> <span class="st">"#00737D"</span><span class="op">,</span> <span class="st">"#111111"</span><span class="op">,</span> <span class="st">"#5A544A"</span>]}<span class="op">,</span></span>
-<span id="cb8-257"><a href="#cb8-257" aria-hidden="true" tabindex="-1"></a>  <span class="dt">marks</span><span class="op">:</span> [</span>
-<span id="cb8-258"><a href="#cb8-258" aria-hidden="true" tabindex="-1"></a>    Plot<span class="op">.</span><span class="fu">line</span>(cimd_rows<span class="op">,</span> {<span class="dt">x</span><span class="op">:</span> <span class="st">"q"</span><span class="op">,</span> <span class="dt">y</span><span class="op">:</span> cimd_measure<span class="op">,</span> <span class="dt">stroke</span><span class="op">:</span> <span class="st">"dimension"</span><span class="op">,</span> <span class="dt">strokeWidth</span><span class="op">:</span> <span class="dv">3</span>})<span class="op">,</span></span>
-<span id="cb8-259"><a href="#cb8-259" aria-hidden="true" tabindex="-1"></a>    Plot<span class="op">.</span><span class="fu">dot</span>(cimd_rows<span class="op">,</span> {<span class="dt">x</span><span class="op">:</span> <span class="st">"q"</span><span class="op">,</span> <span class="dt">y</span><span class="op">:</span> cimd_measure<span class="op">,</span> <span class="dt">fill</span><span class="op">:</span> <span class="st">"dimension"</span><span class="op">,</span> <span class="dt">stroke</span><span class="op">:</span> <span class="st">"#FFFFFF"</span><span class="op">,</span> <span class="dt">r</span><span class="op">:</span> <span class="dv">5</span>})<span class="op">,</span></span>
-<span id="cb8-260"><a href="#cb8-260" aria-hidden="true" tabindex="-1"></a>    Plot<span class="op">.</span><span class="fu">text</span>(cimd_rows<span class="op">.</span><span class="fu">filter</span>(d <span class="kw">=&gt;</span> d<span class="op">.</span><span class="at">q</span> <span class="op">===</span> <span class="dv">5</span>)<span class="op">,</span> {<span class="dt">x</span><span class="op">:</span> <span class="st">"q"</span><span class="op">,</span> <span class="dt">y</span><span class="op">:</span> cimd_measure<span class="op">,</span> <span class="dt">fill</span><span class="op">:</span> <span class="st">"dimension"</span><span class="op">,</span> <span class="dt">dx</span><span class="op">:</span> <span class="dv">10</span><span class="op">,</span> <span class="dt">textAnchor</span><span class="op">:</span> <span class="st">"start"</span><span class="op">,</span></span>
-<span id="cb8-261"><a href="#cb8-261" aria-hidden="true" tabindex="-1"></a>      <span class="dt">text</span><span class="op">:</span> d <span class="kw">=&gt;</span> cimd_narrow <span class="op">?</span> cimd_short<span class="op">.</span><span class="fu">get</span>(d<span class="op">.</span><span class="at">dimension</span>) <span class="op">:</span> d<span class="op">.</span><span class="at">dimension</span><span class="op">,</span> <span class="dt">fontWeight</span><span class="op">:</span> <span class="dv">600</span>})<span class="op">,</span></span>
-<span id="cb8-262"><a href="#cb8-262" aria-hidden="true" tabindex="-1"></a>    Plot<span class="op">.</span><span class="fu">tip</span>(cimd_rows<span class="op">,</span> Plot<span class="op">.</span><span class="fu">pointer</span>({</span>
-<span id="cb8-263"><a href="#cb8-263" aria-hidden="true" tabindex="-1"></a>      <span class="dt">x</span><span class="op">:</span> <span class="st">"q"</span><span class="op">,</span> <span class="dt">y</span><span class="op">:</span> cimd_measure<span class="op">,</span> <span class="dt">stroke</span><span class="op">:</span> <span class="st">"dimension"</span><span class="op">,</span></span>
-<span id="cb8-264"><a href="#cb8-264" aria-hidden="true" tabindex="-1"></a>      <span class="dt">title</span><span class="op">:</span> d <span class="kw">=&gt;</span> <span class="vs">`</span><span class="sc">${</span>d<span class="op">.</span><span class="at">dimension</span><span class="sc">}</span><span class="vs">, fifth </span><span class="sc">${</span>d<span class="op">.</span><span class="at">q</span><span class="sc">}\n</span><span class="vs">`</span> <span class="op">+</span></span>
-<span id="cb8-265"><a href="#cb8-265" aria-hidden="true" tabindex="-1"></a>        (cimd_measure <span class="op">===</span> <span class="st">"heavy_pct"</span> <span class="op">?</span> <span class="vs">`</span><span class="sc">${</span>d<span class="op">.</span><span class="at">heavy_pct</span><span class="op">.</span><span class="fu">toFixed</span>(<span class="dv">1</span>)<span class="sc">}</span><span class="vs">% of buildings with heavy damage`</span></span>
-<span id="cb8-266"><a href="#cb8-266" aria-hidden="true" tabindex="-1"></a>                                      <span class="op">:</span> <span class="vs">`</span><span class="sc">${</span><span class="bu">Math</span><span class="op">.</span><span class="fu">round</span>(d<span class="op">.</span><span class="at">displ_rate</span>)<span class="sc">}</span><span class="vs"> displaced per 1,000`</span>) <span class="op">+</span></span>
-<span id="cb8-267"><a href="#cb8-267" aria-hidden="true" tabindex="-1"></a>        <span class="vs">`</span><span class="sc">\n${</span>d<span class="op">.</span><span class="at">residents</span><span class="op">.</span><span class="fu">toLocaleString</span>(<span class="st">"en-CA"</span>)<span class="sc">}</span><span class="vs"> residents`</span></span>
-<span id="cb8-268"><a href="#cb8-268" aria-hidden="true" tabindex="-1"></a>    }))</span>
-<span id="cb8-269"><a href="#cb8-269" aria-hidden="true" tabindex="-1"></a>  ]</span>
-<span id="cb8-270"><a href="#cb8-270" aria-hidden="true" tabindex="-1"></a>})</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code hidden" id="cb8" data-startfrom="242" data-source-offset="-0"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 241;"><span id="cb8-242"><a href="#cb8-242" aria-hidden="true" tabindex="-1"></a>cimd_rows <span class="op">=</span> <span class="fu">transpose</span>(cimd_data)</span>
+<span id="cb8-243"><a href="#cb8-243" aria-hidden="true" tabindex="-1"></a>cimd_dims <span class="op">=</span> [<span class="st">"Residential instability"</span><span class="op">,</span> <span class="st">"Situational vulnerability"</span><span class="op">,</span> <span class="st">"Economic dependency"</span><span class="op">,</span> <span class="st">"Ethno-cultural composition"</span>]</span>
+<span id="cb8-244"><a href="#cb8-244" aria-hidden="true" tabindex="-1"></a>cimd_narrow <span class="op">=</span> width <span class="op">&lt;</span> <span class="dv">560</span></span>
+<span id="cb8-245"><a href="#cb8-245" aria-hidden="true" tabindex="-1"></a>cimd_short <span class="op">=</span> <span class="kw">new</span> <span class="bu">Map</span>([[<span class="st">"Residential instability"</span><span class="op">,</span> <span class="st">"Instability"</span>]<span class="op">,</span> [<span class="st">"Situational vulnerability"</span><span class="op">,</span> <span class="st">"Situational"</span>]<span class="op">,</span></span>
+<span id="cb8-246"><a href="#cb8-246" aria-hidden="true" tabindex="-1"></a>                      [<span class="st">"Economic dependency"</span><span class="op">,</span> <span class="st">"Economic"</span>]<span class="op">,</span> [<span class="st">"Ethno-cultural composition"</span><span class="op">,</span> <span class="st">"Ethno-cult."</span>]])</span>
+<span id="cb8-247"><a href="#cb8-247" aria-hidden="true" tabindex="-1"></a><span class="fu">ebPlot</span>(Plot<span class="op">,</span> {</span>
+<span id="cb8-248"><a href="#cb8-248" aria-hidden="true" tabindex="-1"></a>  <span class="dt">width</span><span class="op">:</span> <span class="bu">Math</span><span class="op">.</span><span class="fu">min</span>(width<span class="op">,</span> <span class="dv">760</span>)<span class="op">,</span> <span class="dt">height</span><span class="op">:</span> <span class="dv">400</span><span class="op">,</span></span>
+<span id="cb8-249"><a href="#cb8-249" aria-hidden="true" tabindex="-1"></a>  <span class="dt">marginLeft</span><span class="op">:</span> <span class="dv">56</span><span class="op">,</span> <span class="dt">marginRight</span><span class="op">:</span> cimd_narrow <span class="op">?</span> <span class="dv">96</span> <span class="op">:</span> <span class="dv">190</span><span class="op">,</span> <span class="dt">marginBottom</span><span class="op">:</span> <span class="dv">44</span><span class="op">,</span></span>
+<span id="cb8-250"><a href="#cb8-250" aria-hidden="true" tabindex="-1"></a>  <span class="dt">x</span><span class="op">:</span> {<span class="dt">domain</span><span class="op">:</span> [<span class="dv">1</span><span class="op">,</span> <span class="dv">5</span>]<span class="op">,</span> <span class="dt">ticks</span><span class="op">:</span> [<span class="dv">1</span><span class="op">,</span> <span class="dv">2</span><span class="op">,</span> <span class="dv">3</span><span class="op">,</span> <span class="dv">4</span><span class="op">,</span> <span class="dv">5</span>]<span class="op">,</span></span>
+<span id="cb8-251"><a href="#cb8-251" aria-hidden="true" tabindex="-1"></a>      <span class="dt">tickFormat</span><span class="op">:</span> d <span class="kw">=&gt;</span> cimd_narrow <span class="op">?</span> <span class="bu">String</span>(d) <span class="op">:</span> d <span class="op">===</span> <span class="dv">1</span> <span class="op">?</span> <span class="st">"1 least"</span> <span class="op">:</span> d <span class="op">===</span> <span class="dv">5</span> <span class="op">?</span> <span class="st">"5 most"</span> <span class="op">:</span> <span class="bu">String</span>(d)<span class="op">,</span></span>
+<span id="cb8-252"><a href="#cb8-252" aria-hidden="true" tabindex="-1"></a>      <span class="dt">label</span><span class="op">:</span> cimd_narrow <span class="op">?</span> <span class="st">"Fifth (1 least, 5 most)"</span> <span class="op">:</span> <span class="st">"Fifth of neighbourhoods on each dimension"</span><span class="op">,</span></span>
+<span id="cb8-253"><a href="#cb8-253" aria-hidden="true" tabindex="-1"></a>      <span class="dt">labelAnchor</span><span class="op">:</span> <span class="st">"center"</span><span class="op">,</span> <span class="dt">labelArrow</span><span class="op">:</span> <span class="st">"none"</span>}<span class="op">,</span></span>
+<span id="cb8-254"><a href="#cb8-254" aria-hidden="true" tabindex="-1"></a>  <span class="dt">y</span><span class="op">:</span> {<span class="dt">zero</span><span class="op">:</span> <span class="kw">true</span><span class="op">,</span> <span class="dt">grid</span><span class="op">:</span> <span class="kw">true</span><span class="op">,</span> <span class="dt">labelArrow</span><span class="op">:</span> <span class="st">"none"</span><span class="op">,</span></span>
+<span id="cb8-255"><a href="#cb8-255" aria-hidden="true" tabindex="-1"></a>      <span class="dt">label</span><span class="op">:</span> cimd_measure <span class="op">===</span> <span class="st">"heavy_pct"</span> <span class="op">?</span> <span class="st">"% of buildings with heavy damage"</span> <span class="op">:</span> <span class="st">"Displaced at 90 days, per 1,000"</span>}<span class="op">,</span></span>
+<span id="cb8-256"><a href="#cb8-256" aria-hidden="true" tabindex="-1"></a>  <span class="co">// Project colours: deep orange (pop) for the steepest gradient, then teal (main),</span></span>
+<span id="cb8-257"><a href="#cb8-257" aria-hidden="true" tabindex="-1"></a>  <span class="co">// ink, and muted grey; every line is also labelled directly</span></span>
+<span id="cb8-258"><a href="#cb8-258" aria-hidden="true" tabindex="-1"></a>  <span class="dt">color</span><span class="op">:</span> {<span class="dt">domain</span><span class="op">:</span> cimd_dims<span class="op">,</span> <span class="dt">range</span><span class="op">:</span> [<span class="st">"#C2410C"</span><span class="op">,</span> <span class="st">"#00737D"</span><span class="op">,</span> <span class="st">"#111111"</span><span class="op">,</span> <span class="st">"#5A544A"</span>]}<span class="op">,</span></span>
+<span id="cb8-259"><a href="#cb8-259" aria-hidden="true" tabindex="-1"></a>  <span class="dt">marks</span><span class="op">:</span> [</span>
+<span id="cb8-260"><a href="#cb8-260" aria-hidden="true" tabindex="-1"></a>    Plot<span class="op">.</span><span class="fu">line</span>(cimd_rows<span class="op">,</span> {<span class="dt">x</span><span class="op">:</span> <span class="st">"q"</span><span class="op">,</span> <span class="dt">y</span><span class="op">:</span> cimd_measure<span class="op">,</span> <span class="dt">stroke</span><span class="op">:</span> <span class="st">"dimension"</span><span class="op">,</span> <span class="dt">strokeWidth</span><span class="op">:</span> <span class="dv">3</span>})<span class="op">,</span></span>
+<span id="cb8-261"><a href="#cb8-261" aria-hidden="true" tabindex="-1"></a>    Plot<span class="op">.</span><span class="fu">dot</span>(cimd_rows<span class="op">,</span> {<span class="dt">x</span><span class="op">:</span> <span class="st">"q"</span><span class="op">,</span> <span class="dt">y</span><span class="op">:</span> cimd_measure<span class="op">,</span> <span class="dt">fill</span><span class="op">:</span> <span class="st">"dimension"</span><span class="op">,</span> <span class="dt">stroke</span><span class="op">:</span> <span class="st">"#FFFFFF"</span><span class="op">,</span> <span class="dt">r</span><span class="op">:</span> <span class="dv">5</span>})<span class="op">,</span></span>
+<span id="cb8-262"><a href="#cb8-262" aria-hidden="true" tabindex="-1"></a>    Plot<span class="op">.</span><span class="fu">text</span>(cimd_rows<span class="op">.</span><span class="fu">filter</span>(d <span class="kw">=&gt;</span> d<span class="op">.</span><span class="at">q</span> <span class="op">===</span> <span class="dv">5</span>)<span class="op">,</span> {<span class="dt">x</span><span class="op">:</span> <span class="st">"q"</span><span class="op">,</span> <span class="dt">y</span><span class="op">:</span> cimd_measure<span class="op">,</span> <span class="dt">fill</span><span class="op">:</span> <span class="st">"dimension"</span><span class="op">,</span> <span class="dt">dx</span><span class="op">:</span> <span class="dv">10</span><span class="op">,</span> <span class="dt">textAnchor</span><span class="op">:</span> <span class="st">"start"</span><span class="op">,</span></span>
+<span id="cb8-263"><a href="#cb8-263" aria-hidden="true" tabindex="-1"></a>      <span class="dt">text</span><span class="op">:</span> d <span class="kw">=&gt;</span> cimd_narrow <span class="op">?</span> cimd_short<span class="op">.</span><span class="fu">get</span>(d<span class="op">.</span><span class="at">dimension</span>) <span class="op">:</span> d<span class="op">.</span><span class="at">dimension</span><span class="op">,</span> <span class="dt">fontWeight</span><span class="op">:</span> <span class="dv">600</span>})<span class="op">,</span></span>
+<span id="cb8-264"><a href="#cb8-264" aria-hidden="true" tabindex="-1"></a>    Plot<span class="op">.</span><span class="fu">tip</span>(cimd_rows<span class="op">,</span> Plot<span class="op">.</span><span class="fu">pointer</span>({</span>
+<span id="cb8-265"><a href="#cb8-265" aria-hidden="true" tabindex="-1"></a>      <span class="dt">x</span><span class="op">:</span> <span class="st">"q"</span><span class="op">,</span> <span class="dt">y</span><span class="op">:</span> cimd_measure<span class="op">,</span> <span class="dt">stroke</span><span class="op">:</span> <span class="st">"dimension"</span><span class="op">,</span></span>
+<span id="cb8-266"><a href="#cb8-266" aria-hidden="true" tabindex="-1"></a>      <span class="dt">title</span><span class="op">:</span> d <span class="kw">=&gt;</span> <span class="vs">`</span><span class="sc">${</span>d<span class="op">.</span><span class="at">dimension</span><span class="sc">}</span><span class="vs">, fifth </span><span class="sc">${</span>d<span class="op">.</span><span class="at">q</span><span class="sc">}\n</span><span class="vs">`</span> <span class="op">+</span></span>
+<span id="cb8-267"><a href="#cb8-267" aria-hidden="true" tabindex="-1"></a>        (cimd_measure <span class="op">===</span> <span class="st">"heavy_pct"</span> <span class="op">?</span> <span class="vs">`</span><span class="sc">${</span>d<span class="op">.</span><span class="at">heavy_pct</span><span class="op">.</span><span class="fu">toFixed</span>(<span class="dv">1</span>)<span class="sc">}</span><span class="vs">% of buildings with heavy damage`</span></span>
+<span id="cb8-268"><a href="#cb8-268" aria-hidden="true" tabindex="-1"></a>                                      <span class="op">:</span> <span class="vs">`</span><span class="sc">${</span><span class="bu">Math</span><span class="op">.</span><span class="fu">round</span>(d<span class="op">.</span><span class="at">displ_rate</span>)<span class="sc">}</span><span class="vs"> displaced per 1,000`</span>) <span class="op">+</span></span>
+<span id="cb8-269"><a href="#cb8-269" aria-hidden="true" tabindex="-1"></a>        <span class="vs">`</span><span class="sc">\n${</span>d<span class="op">.</span><span class="at">residents</span><span class="op">.</span><span class="fu">toLocaleString</span>(<span class="st">"en-CA"</span>)<span class="sc">}</span><span class="vs"> residents`</span></span>
+<span id="cb8-270"><a href="#cb8-270" aria-hidden="true" tabindex="-1"></a>    }))</span>
+<span id="cb8-271"><a href="#cb8-271" aria-hidden="true" tabindex="-1"></a>  ]</span>
+<span id="cb8-272"><a href="#cb8-272" aria-hidden="true" tabindex="-1"></a>})</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display">
 <div id="cimd-chart-1">
 <div id="ojs-cell-8-1" data-nodetype="declaration">
@@ -1017,6 +1017,283 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 </section>
+<section id="schools" class="level2">
+<h2 class="anchored" data-anchor-id="schools">Schools</h2>
+<p>Most daytime deaths in the model happen in non-residential buildings, and schools are where most children spend the school day. This section counts K–12 schools, and the students enrolled in them in 2025/26, located in the fifth of neighbourhoods with the most heavy building damage. NRCan models typical buildings for each area, not individual buildings, so this describes the neighbourhoods that schools are in, not the school buildings themselves. Many BC schools have been upgraded or replaced under the province’s <a href="https://www2.gov.bc.ca/gov/content/education-training/k-12/administration/capital/seismic-mitigation">Seismic Mitigation Program</a>, which the scenario’s building inventory does not show school by school.</p>
+<div class="stat-row">
+<div class="stat-box">
+<p><span class="num">205</span></p>
+<p><span class="lab">of 1,169 schools are in the most affected fifth of neighbourhoods</span></p>
+</div>
+<div class="stat-box">
+<p><span class="num">83,009</span></p>
+<p><span class="lab">students enrolled in those schools, 16.2% of all students in the study area</span></p>
+</div>
+<div class="stat-box">
+<p><span class="num">15.5%</span></p>
+<p><span class="lab">of children aged 0 to 14 live in those neighbourhoods, compared with 20% of all residents</span></p>
+</div>
+</div>
+<p>The share of students who attend school in these neighbourhoods is close to the share of children who live there, and below the share of all residents, so schools are not over-represented in the most affected areas. The difference is regional: 35% of students on Vancouver Island and the coast attend school in the most affected neighbourhoods, compared with 12% in the Lower Mainland. The share is 21% for independent schools and 15% for public schools.</p>
+<div class="callout callout-style-simple callout-note callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-4-contents" aria-controls="callout-4" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>By municipality
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-4" class="callout-4-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Municipalities with at least 500 students in schools in the most affected fifth of neighbourhoods. Standard schools only; online, continuing education, and alternate programs are left out. Schools with fewer than 10 students have masked counts and are not included in student totals.</p>
+<div class="cell">
+<div class="cell-output-display">
+<table class="caption-top table table-sm table-striped small">
+<colgroup>
+<col style="width: 23%">
+<col style="width: 10%">
+<col style="width: 29%">
+<col style="width: 19%">
+<col style="width: 17%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Municipality</th>
+<th style="text-align: right;">Schools</th>
+<th style="text-align: right;">In most affected fifth</th>
+<th style="text-align: right;">Students there</th>
+<th style="text-align: right;">% of students</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Vancouver</td>
+<td style="text-align: right;">156</td>
+<td style="text-align: right;">30</td>
+<td style="text-align: right;">10,124</td>
+<td style="text-align: right;">15.8</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Surrey</td>
+<td style="text-align: right;">151</td>
+<td style="text-align: right;">13</td>
+<td style="text-align: right;">9,424</td>
+<td style="text-align: right;">10.5</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Burnaby</td>
+<td style="text-align: right;">60</td>
+<td style="text-align: right;">9</td>
+<td style="text-align: right;">6,907</td>
+<td style="text-align: right;">22.9</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Abbotsford</td>
+<td style="text-align: right;">50</td>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">5,534</td>
+<td style="text-align: right;">23.1</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Richmond</td>
+<td style="text-align: right;">63</td>
+<td style="text-align: right;">13</td>
+<td style="text-align: right;">5,078</td>
+<td style="text-align: right;">19.6</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Saanich</td>
+<td style="text-align: right;">40</td>
+<td style="text-align: right;">9</td>
+<td style="text-align: right;">3,937</td>
+<td style="text-align: right;">23.0</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Langford</td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">3,528</td>
+<td style="text-align: right;">71.9</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Nanaimo</td>
+<td style="text-align: right;">32</td>
+<td style="text-align: right;">11</td>
+<td style="text-align: right;">2,997</td>
+<td style="text-align: right;">22.9</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Port Alberni</td>
+<td style="text-align: right;">9</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">2,435</td>
+<td style="text-align: right;">76.7</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Victoria</td>
+<td style="text-align: right;">20</td>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">2,226</td>
+<td style="text-align: right;">36.3</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Colwood</td>
+<td style="text-align: right;">9</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">2,097</td>
+<td style="text-align: right;">42.1</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Esquimalt</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">2,031</td>
+<td style="text-align: right;">86.5</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Campbell River</td>
+<td style="text-align: right;">15</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">1,943</td>
+<td style="text-align: right;">37.3</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Courtenay</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">1,673</td>
+<td style="text-align: right;">37.3</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">North Cowichan</td>
+<td style="text-align: right;">13</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">1,618</td>
+<td style="text-align: right;">36.0</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">New Westminster</td>
+<td style="text-align: right;">18</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">1,500</td>
+<td style="text-align: right;">17.1</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Sooke</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">1,463</td>
+<td style="text-align: right;">60.5</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Squamish</td>
+<td style="text-align: right;">13</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">1,432</td>
+<td style="text-align: right;">37.8</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Port Coquitlam</td>
+<td style="text-align: right;">23</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">1,421</td>
+<td style="text-align: right;">12.5</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Delta</td>
+<td style="text-align: right;">37</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">1,384</td>
+<td style="text-align: right;">7.6</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Cowichan Valley A</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">1,342</td>
+<td style="text-align: right;">71.3</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Langley</td>
+<td style="text-align: right;">52</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">1,282</td>
+<td style="text-align: right;">4.4</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Central Saanich</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">839</td>
+<td style="text-align: right;">38.2</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Qualicum Beach</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">803</td>
+<td style="text-align: right;">55.0</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">North Vancouver</td>
+<td style="text-align: right;">44</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">731</td>
+<td style="text-align: right;">3.6</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">White Rock</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">718</td>
+<td style="text-align: right;">58.6</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Sechelt</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">716</td>
+<td style="text-align: right;">50.6</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Cumberland</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">683</td>
+<td style="text-align: right;">100.0</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">View Royal</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">672</td>
+<td style="text-align: right;">69.6</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Coquitlam</td>
+<td style="text-align: right;">46</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">625</td>
+<td style="text-align: right;">3.3</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Ucluelet</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">500</td>
+<td style="text-align: right;">100.0</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p>Ministry of Education and Child Care, BC Schools K–12 locations and Student Headcount by Grade, 2025/26. Open Government Licence – British Columbia.</p>
+</div>
+</div>
+</div>
+</section>
 <section id="what-retrofitting-would-change" class="level2">
 <h2 class="anchored" data-anchor-id="what-retrofitting-would-change">What retrofitting would change</h2>
 <p>NRCan also runs the scenario with every building below moderate seismic code raised to moderate code (buildings with a post-disaster role, such as hospitals, to high code; unreinforced masonry only to low code). This is a model comparison, not a costed plan.</p>
@@ -1036,7 +1313,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 <p>The last two numbers borrow the idea of a “number needed to treat” from clinical epidemiology. Retrofits keep the most people housed per building in the denser cities: 6.6 residents per building in Victoria and 5.2 in Vancouver. In Port Alberni, which has the highest share of heavily damaged buildings in the study area, retrofits do less for displacement but still avoid one daytime death for every 63 buildings upgraded.</p>
 <div class="callout callout-style-simple callout-note callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-4-contents" aria-controls="callout-4" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-5-contents" aria-controls="callout-5" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -1045,7 +1322,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-4" class="callout-4-contents callout-collapse collapse">
+<div id="callout-5" class="callout-5-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <p>Municipalities where retrofits avoid at least 1,000 displaced residents, plus Port Alberni.</p>
 <div class="cell">
@@ -1315,7 +1592,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 <p>Few people live in both, so the confidence intervals are wide. People living alone are 1.74 times as likely as people in other households to live in a neighbourhood that is both floodplain and most shaken (95% CI 1.46 to 2.06), and people in low income 1.40 times as likely (1.14 to 1.72). People who know neither English nor French are less likely (0.32, 0.15 to 0.50). Many of these neighbourhoods are in Port Coquitlam, Squamish, Langley, Campbell River, and the Cowichan Valley.</p>
 <div class="callout callout-style-simple callout-note callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-5-contents" aria-controls="callout-5" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-6-contents" aria-controls="callout-6" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -1324,7 +1601,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-5" class="callout-5-contents callout-collapse collapse">
+<div id="callout-6" class="callout-6-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <p>Rate ratios (95% CI) for living in a neighbourhood that is in a floodplain, and one that is both in a floodplain and in the most shaken fifth. The sensitivity analysis counts a neighbourhood as in a floodplain if at least 10% of its area is.</p>
 <div class="cell">
@@ -1535,7 +1812,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </figure>
 </div>
 <div class="callout callout-style-simple callout-note callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-6-contents" aria-controls="callout-6" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-7-contents" aria-controls="callout-7" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -1544,7 +1821,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-6" class="callout-6-contents callout-collapse collapse">
+<div id="callout-7" class="callout-7-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <p>Rate ratios (95% CI) for living in a high-hazard neighbourhood, within the mapped area. Each column defines “high hazard” a different way:</p>
 <ul>
@@ -1697,7 +1974,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <h2 class="anchored" data-anchor-id="how-robust-are-the-results">How robust are the results?</h2>
 <p>Each sensitivity analysis changes one choice and repeats the study-area rate ratios. The direction of every result holds in every analysis. In one, limited to neighbourhoods where NRCan’s population estimate and the 2021 census agree within 25%, the results for older adults and for language lose statistical significance.</p>
 <div class="callout callout-style-simple callout-note callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-7-contents" aria-controls="callout-7" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-8-contents" aria-controls="callout-8" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -1706,7 +1983,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-7" class="callout-7-contents callout-collapse collapse">
+<div id="callout-8" class="callout-8-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <p>Rate ratios (95% CI) for the study area.</p>
 <div class="cell">

@@ -27,6 +27,8 @@ project:
     - data/results_adjusted_rr.csv
     - data/results_cimd_gradient.csv
     - data/results_cimd_concentration.csv
+    - data/results_schools.csv
+    - data/schools_by_csd.csv
 
 website:
   title: "The Big One, Block by Block"

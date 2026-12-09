@@ -37,6 +37,10 @@ nnt_study <- filter(nnt, area == "Study area")
 liq_csd <- read_csv("data/liquefaction_by_csd.csv", show_col_types = FALSE)
 liq_res <- sum(liq_csd$res13_veryhigh + liq_csd$res13_severe)
 liq_ric <- filter(liq_csd, csdname == "Richmond")
+
+# Schools in the most affected fifth of neighbourhoods (heavy building damage)
+sch_all <- read_csv("data/results_schools.csv", show_col_types = FALSE) |>
+  filter(area == "Study area", category == "All schools")
 ```
 
 Everything on this page comes from the same analysis as the rest of the site. Please describe the numbers as coming from **a scenario, not a prediction**: they show modelled shaking damage to buildings for one credible magnitude 9.0 Cascadia earthquake, from Natural Resources Canada (NRCan), in southwest BC (Vancouver Island and Coast, and Lower Mainland–Southwest).
@@ -50,6 +54,7 @@ Everything on this page comes from the same analysis as the rest of the site. Pl
 - **In NRCan's retrofit scenario, displacement falls from `r f0(sum(scen$res_displ_90d))` to `r f0(sum(scen$r1_res_displ_90d))` residents, and daytime deaths from `r f0(sum(scen$deaths_day))` to `r f0(sum(scen$r1_deaths_day))`.** That is about `r f1(nnt_study$housed_per_building)` residents kept housed for each building upgraded.
 
 - **About `r f0(round(liq_res, -3))` residents of western Metro Vancouver live in areas of very high or severe liquefaction hazard, including `r round(liq_ric$pct_veryhigh_severe)`% of Richmond residents** (Metro Vancouver Seismic Microzonation Mapping Project, for shaking with a 2% chance of being exceeded in 50 years; not part of NRCan's scenario).
+- **`r f0(sch_all$schools_top_heavy)` of `r f0(sch_all$schools)` K–12 schools, with about `r f0(round(sch_all$students_top_heavy, -3))` students, are in the fifth of neighbourhoods with the most heavy building damage.** That is `r f0(sch_all$pct_students_top_heavy)`% of students, similar to the share of children who live there. This describes the neighbourhoods, not the school buildings, many of which have been seismically upgraded.
 
 These are areas, not people: a rate ratio of `r f1(renter$rr)` means renters are more likely to live in the most affected neighbourhoods, not that every renter's building would be damaged.
 
@@ -104,6 +109,7 @@ CSV files from the R analysis. Column names are explained in the scripts on [Git
 - [Sensitivity analyses](data/results_sensitivity.csv){download="cascadia_sensitivity.csv"}
 - [Adjusted rate ratios (neighbourhood-level models)](data/results_adjusted_rr.csv){download="cascadia_adjusted_rate_ratios.csv"}
 - [Damage by deprivation fifth](data/results_cimd_gradient.csv){download="cascadia_deprivation_fifths.csv"} and [concentration indices by deprivation](data/results_cimd_concentration.csv){download="cascadia_deprivation_concentration.csv"}
+- [Schools and students in the most affected neighbourhoods](data/results_schools.csv){download="cascadia_schools.csv"} and [by municipality](data/schools_by_csd.csv){download="cascadia_schools_by_municipality.csv"}
 - [Day and night death rates, by municipality](data/results_day_night.csv){download="cascadia_day_night.csv"}
 - [Concentration indices and Gini coefficients](data/results_concentration.csv){download="cascadia_concentration.csv"}
 - [Retrofit comparison, by municipality](data/results_retrofit_nnt.csv){download="cascadia_retrofit.csv"}
@@ -118,6 +124,7 @@ CSV files from the R analysis. Column names are explained in the scripts on [Git
 - **Earthquake scenario:** Natural Resources Canada, National Earthquake Scenario Catalogue, Cascadia Interface Best Fault M9.0, release v1.2.2. Contains information licensed under the [Open Government Licence – Canada](https://open.canada.ca/en/open-government-licence-canada). Please also cite [Hobbs, Journeay, and Rotheram (2021)](https://doi.org/10.4095/328364).
 - **River floodplains:** Province of British Columbia, Mapped Floodplains in BC (Historical). Contains information licensed under the [Open Government Licence – British Columbia](https://www2.gov.bc.ca/gov/content/data/policy-standards/open-data/open-government-licence-bc).
 - **Liquefaction:** Metro Vancouver Seismic Microzonation Mapping Project ([MVSMMP](https://metrovanmicromap.ca/)), Western University, Map 13, Seismic-Induced Liquefaction Hazard Potential, 2% probability of exceedance in 50 years ([doi:10.5683/SP3/X23A5D](https://doi.org/10.5683/SP3/X23A5D)); Map 12, the same at 10% in 50 years ([doi:10.5683/SP3/2OSVI0](https://doi.org/10.5683/SP3/2OSVI0)); and Map 03, Liquefaction Susceptibility ([doi:10.5683/SP3/68QQXS](https://doi.org/10.5683/SP3/68QQXS)), on Borealis. Used with the permission of the map authors. The liquefaction results above are released under CC BY 4.0; the original map layers are not included. Please cite the maps by their DOIs and link to the [project page](https://metrovanmicromap.ca/).
+- **Schools:** Ministry of Education and Child Care, BC Schools K–12 locations and Student Headcount by Grade, 2025/26. Contains information licensed under the [Open Government Licence – British Columbia](https://www2.gov.bc.ca/gov/content/data/policy-standards/open-data/open-government-licence-bc).
 - **Deprivation index:** Statistics Canada, Canadian Index of Multiple Deprivation, 2021. Contains information licensed under the [Open Government Licence – Canada](https://open.canada.ca/en/open-government-licence-canada).
 - **Census data:** Statistics Canada, 2021 Census of Population. Used under the [Statistics Canada Open Licence](https://www.statcan.gc.ca/en/reference/licence).
 - **Code:** MIT licence, on [GitHub](https://github.com/emmabranch/bc-cascadia-scenario).
