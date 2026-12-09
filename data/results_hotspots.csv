@@ -1,0 +1,16 @@
+pct_residents,analysis,class,das,residents,global_morans_i
+8.68196452323283,"Displacement, p < 0.05 (main)",High-High,517,339484,0.43497977324192466
+0.5340618855046811,"Displacement, p < 0.05 (main)",High-Low,31,20883,0.43497977324192466
+1.4074396306500323,"Displacement, p < 0.05 (main)",Low-High,73,55034,0.43497977324192466
+12.927683627089108,"Displacement, p < 0.05 (main)",Low-Low,691,505501,0.43497977324192466
+76.44885033352335,"Displacement, p < 0.05 (main)",Not significant,4257,2989319,0.43497977324192466
+3.9930479632736873,"Displacement, false discovery rate 5% (sensitivity)",High-High,242,156137,0.43497977324192466
+0.10907311888509627,"Displacement, false discovery rate 5% (sensitivity)",High-Low,7,4265,0.43497977324192466
+0.27361624828877956,"Displacement, false discovery rate 5% (sensitivity)",Low-High,16,10699,0.43497977324192466
+4.479005150859759,"Displacement, false discovery rate 5% (sensitivity)",Low-Low,227,175139,0.43497977324192466
+91.14525751869267,"Displacement, false discovery rate 5% (sensitivity)",Not significant,5077,3563981,0.43497977324192466
+9.967945234554705,"Heavy building damage, p < 0.05 (sensitivity)",High-High,508,389796,0.4705472861020349
+0.19043624911935703,"Heavy building damage, p < 0.05 (sensitivity)",High-Low,13,7447,0.4705472861020349
+0.8328613129539867,"Heavy building damage, p < 0.05 (sensitivity)",Low-High,45,32569,0.4705472861020349
+17.54401936327754,"Heavy building damage, p < 0.05 (sensitivity)",Low-Low,949,686058,0.4705472861020349
+71.46473784009441,"Heavy building damage, p < 0.05 (sensitivity)",Not significant,4061,2794625,0.4705472861020349

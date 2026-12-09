@@ -51,6 +51,13 @@ vic <- p$Victoria; pa <- p$`Port Alberni`; van <- p$Vancouver; ric <- p$Richmond
 renter <- filter(rr, scope == "Study area", measure == "displ", group == "renter")
 alone  <- filter(rr, scope == "Study area", measure == "displ", group == "alone")
 lowinc <- filter(rr, scope == "Study area", measure == "displ", group == "lowinc")
+# Indigenous identity and homes in low-rise apartments (R/17), and Victoria hot spots (R/18)
+ih <- read_csv("data/results_indigenous_housing.csv", show_col_types = FALSE) |>
+  filter(scope == "Study area", measure == "displ")
+indig   <- filter(ih, group == "indig")
+apt_low <- filter(ih, group == "dw_apt_low")
+hot_vic <- read_csv("data/hotspots_by_csd.csv", show_col_types = FALSE) |>
+  filter(csdname %in% c("Victoria", "Esquimalt"))
 # Liquefaction (R/11): Richmond residents in very high or severe hazard areas
 liq_ric <- read_csv("data/liquefaction_by_csd.csv", show_col_types = FALSE) |>
   filter(csdname == "Richmond")
@@ -119,6 +126,8 @@ The damage is not spread evenly. The darkest neighbourhoods on the map have the 
 
 Three in four Victoria residents live in the most affected fifth of neighbourhoods in the study area. About half of the city's night-time occupants are in buildings designed before modern seismic codes, and `r round(vic$renter)`% of households rent. @cr-victoria
 
+Those neighbourhoods are not scattered. A test for clusters (Local Moran's I) finds that most of central Victoria and Esquimalt is one continuous hot spot, where neighbourhoods with high displacement are surrounded by others the same: `r round(hot_vic$pct_hot[hot_vic$csdname == "Victoria"])`% of Victoria's residents and `r round(hot_vic$pct_hot[hot_vic$csdname == "Esquimalt"])`% of Esquimalt's live in it. @cr-victoria-hot
+
 **Port Alberni**, at the head of the Alberni Inlet, has the heaviest building damage of the four: `r f1(pa$heavy)`% of buildings are extensively or completely damaged, compared with `r f1(all$heavy)`% across southwest BC. @cr-alberni
 
 Retrofits change less here than anywhere else in the story. In NRCan's retrofit scenario, displacement in Port Alberni falls only from `r f0(pa$displ)` to `r f0(pa$displ_r)` residents. @cr-alberni
@@ -131,7 +140,7 @@ The ground itself is the problem. Strong shaking can turn loose, wet sand into s
 
 Those maps are for strong shaking from any earthquake source, not this exact scenario, so they sit alongside NRCan's numbers rather than adding to them. Land sinking and flooding are still not included. The [Findings](findings.qmd#shaking-and-liquefaction) page has more. @cr-richmond-liq
 
-Across southwest BC, renter households are `r f1(renter$rr)` times as likely as owner households to live in the most displaced fifth of neighbourhoods. People living alone are `r f1(alone$rr)` times as likely, and people in low income `r f1(lowinc$rr)` times. @cr-who
+Across southwest BC, renter households are `r f1(renter$rr)` times as likely as owner households to live in the most displaced fifth of neighbourhoods. People living alone are `r f1(alone$rr)` times as likely, and people in low income `r f1(lowinc$rr)` times. People with an Indigenous identity are `r f1(indig$rr)` times as likely as other residents. Homes in low-rise apartment buildings are `r f1(apt_low$rr)` times as likely as other homes to be there. @cr-who
 
 These are areas, not people. A renter in a damaged neighbourhood may live in a sound building, and an owner may not. The [Findings](findings.qmd) page has the full results, and the [Map](map.qmd) lets you look up any neighbourhood. @cr-who
 
@@ -145,6 +154,10 @@ This is one scenario, not a prediction. To get ready for the real thing, see [Pr
 
 :::{#cr-victoria}
 ![](images/story/s2_victoria.png){fig-alt="Map of Victoria and its neighbours, with the City of Victoria outlined in orange. Almost every neighbourhood inside the outline is in the darkest class, 248 or more displaced per 1,000 people."}
+:::
+
+:::{#cr-victoria-hot}
+![](images/story/s2b_victoria_hotspots.png){fig-alt="Map of central Victoria and Esquimalt. Almost all of central Victoria, Esquimalt, and the Vic West area are orange, a single continuous hot spot of high displacement, with a few pale cyan neighbourhoods inside it and grey, not significant, neighbourhoods around it."}
 :::
 
 :::{#cr-alberni}
@@ -164,7 +177,7 @@ This is one scenario, not a prediction. To get ready for the real thing, see [Pr
 :::
 
 :::{#cr-who}
-![](images/story/s6_who.png){fig-alt="Dot chart of rate ratios for living in the most displaced fifth of neighbourhoods: renters 2.2, living alone 1.8, low income 1.4, age 65 and over 1.1, age 0 to 14 0.8, and no English or French 0.8."}
+![](images/story/s6_who.png){fig-alt="Dot chart of rate ratios for living in the most displaced fifth of neighbourhoods: homes in low-rise apartments 3.1, renters 2.2, living alone 1.8, low income 1.4, Indigenous identity 1.2, age 65 and over 1.1, age 0 to 14 0.8, and no English or French 0.8."}
 :::
 
 :::{#cr-retrofit}

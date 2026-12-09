@@ -49,9 +49,9 @@ ul.task-list li input[type="checkbox"] {
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-06df27c8158acedd5d263560cd4ba62e.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-4b6ed1894101e016f02dbd255b288138.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="site_libs/bootstrap/bootstrap-dark-5f30e5f23e5a1d10af46979f99b24415.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="light">
-<link href="site_libs/bootstrap/bootstrap-4b6ed1894101e016f02dbd255b288138.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-628997242afb2660f502116a8f28f605.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-cfd07fe98ee8e06ed6a10831d2b7b434.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-628997242afb2660f502116a8f28f605.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -176,6 +176,8 @@ ul.task-list li input[type="checkbox"] {
 <li><p><strong>An earthquake during the working day would kill about 4.5 times as many people per occupant as one at night</strong> (98.2 vs 21.7 deaths per 100,000 occupants), mostly because by day most people are in non-residential buildings such as offices, shops, and schools, where 96% of daytime deaths occur.</p></li>
 <li><p><strong>In NRCan’s retrofit scenario, displacement falls from 576,509 to 179,328 residents, and daytime deaths from 3,403 to 1,761.</strong> That is about 1.6 residents kept housed for each building upgraded.</p></li>
 <li><p><strong>About 251,000 residents of western Metro Vancouver live in areas of very high or severe liquefaction hazard, including 97% of Richmond residents</strong> (Metro Vancouver Seismic Microzonation Mapping Project, for shaking with a 2% chance of being exceeded in 50 years; not part of NRCan’s scenario).</p></li>
+<li><p><strong>People with an Indigenous identity are 1.25 times as likely as other residents to live in the neighbourhoods with the most displacement</strong> (95% confidence interval 1.15 to 1.36).</p></li>
+<li><p><strong>About 339,000 residents live in displacement “hot spots”, clusters of neighbourhoods with high displacement,</strong> the largest covering most of central Victoria and Esquimalt.</p></li>
 <li><p><strong>205 of 1,169 K–12 schools, with about 83,000 students, are in the fifth of neighbourhoods with the most heavy building damage.</strong> That is 16% of students, similar to the share of children who live there. This describes the neighbourhoods, not the school buildings, many of which have been seismically upgraded.</p></li>
 </ul>
 <p>These are areas, not people: a rate ratio of 2.2 means renters are more likely to live in the most affected neighbourhoods, not that every renter’s building would be damaged.</p>
@@ -223,6 +225,10 @@ The range of values consistent with the data. When a 95% confidence interval for
 <dd>
 When strong shaking makes loose, water-saturated sand behave like a liquid, so the ground settles, cracks, or spreads. It is most likely on river deltas such as the Fraser delta.
 </dd>
+<dt>Hot spot</dt>
+<dd>
+A group of neighbouring areas that all have high values, more than chance would produce. Here it is found with a statistic called Local Moran’s I.
+</dd>
 <dt>Concentration index</dt>
 <dd>
 A single number for how unevenly a burden falls between more and less disadvantaged neighbourhoods. 0 is even; negative values mean the burden falls more on disadvantaged neighbourhoods.
@@ -247,6 +253,8 @@ A single number for how unevenly a burden falls between more and less disadvanta
 <li><a href="data/results_adjusted_rr.csv" download="cascadia_adjusted_rate_ratios.csv">Adjusted rate ratios (neighbourhood-level models)</a></li>
 <li><a href="data/results_cimd_gradient.csv" download="cascadia_deprivation_fifths.csv">Damage by deprivation fifth</a> and <a href="data/results_cimd_concentration.csv" download="cascadia_deprivation_concentration.csv">concentration indices by deprivation</a></li>
 <li><a href="data/results_schools.csv" download="cascadia_schools.csv">Schools and students in the most affected neighbourhoods</a> and <a href="data/schools_by_csd.csv" download="cascadia_schools_by_municipality.csv">by municipality</a></li>
+<li><a href="data/results_indigenous_housing.csv" download="cascadia_indigenous_housing_rate_ratios.csv">Indigenous identity, reserve, and housing type rate ratios</a> and <a href="data/reserves_summary.csv" download="cascadia_reserves_summary.csv">reserve coverage</a></li>
+<li><a href="data/results_hotspots.csv" download="cascadia_hotspots.csv">Hot spots: residents by class</a>, <a href="data/hotspots_by_csd.csv" download="cascadia_hotspots_by_municipality.csv">by municipality</a>, and <a href="data/da_hotspots.csv" download="cascadia_hotspots_neighbourhoods.csv">for every neighbourhood</a></li>
 <li><a href="data/results_day_night.csv" download="cascadia_day_night.csv">Day and night death rates, by municipality</a></li>
 <li><a href="data/results_concentration.csv" download="cascadia_concentration.csv">Concentration indices and Gini coefficients</a></li>
 <li><a href="data/results_retrofit_nnt.csv" download="cascadia_retrofit.csv">Retrofit comparison, by municipality</a></li>

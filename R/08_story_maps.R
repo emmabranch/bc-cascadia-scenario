@@ -129,11 +129,17 @@ save_map(story_map(c(-123.25, -122.95), c(49.09, 49.21), place = "Richmond",
 # -----------------------------------------------------------------------------
 # 4. Scene 6: who lives in the most displaced neighbourhoods
 # -----------------------------------------------------------------------------
+# Main groups (R/03), plus Indigenous identity and homes in low-rise
+# apartments from R/17 (run R/16 and R/17 before redrawing this chart).
+# The apartment row compares dwellings with all other dwellings, not people.
 rr <- read_csv("data/results_rate_ratios.csv", show_col_types = FALSE) |>
   filter(scope == "Study area", measure == "displ") |>
+  bind_rows(read_csv("data/results_indigenous_housing.csv", show_col_types = FALSE) |>
+              filter(scope == "Study area", measure == "displ", group %in% c("indig", "dw_apt_low"))) |>
   mutate(short = recode(group, renter = "Renters", alone = "Living alone",
                         lowinc = "Low income", age65 = "Age 65+", age014 = "Age 0 to 14",
-                        nolang = "No English\nor French", .default = group_label),
+                        nolang = "No English\nor French", indig = "Indigenous\nidentity",
+                        dw_apt_low = "Homes in low-rise\napartments", .default = group_label),
          short = reorder(short, rr))
 
 p_rr <- ggplot(rr, aes(x = rr, y = short)) +
@@ -142,12 +148,12 @@ p_rr <- ggplot(rr, aes(x = rr, y = short)) +
   geom_point(shape = 21, size = 5, fill = pop, colour = ink, stroke = 1) +
   geom_text(aes(label = formatC(rr, format = "f", digits = 1)), nudge_y = 0.36,
             family = .eb$mono, size = 3.8, colour = ink) +
-  scale_x_log10(breaks = c(0.75, 1, 1.5, 2), labels = c("0.75", "1", "1.5", "2"), limits = c(0.6, 2.6)) +
+  scale_x_log10(breaks = c(0.75, 1, 1.5, 2, 3), labels = c("0.75", "1", "1.5", "2", "3"), limits = c(0.6, 3.6)) +
   labs(title = "How likely to live in the most\ndisplaced fifth of neighbourhoods",
        x = "Rate ratio vs comparison group (log scale)", y = NULL) +
   theme_eb(base_size = 14, grid = "x") +
   theme(plot.title = element_text(family = .eb$sans_heavy, size = 17))
 
-save_map(p_rr, "s6_who.png", h = 6.4)
+save_map(p_rr, "s6_who.png", h = 7.4)
 
 list.files(out_dir)

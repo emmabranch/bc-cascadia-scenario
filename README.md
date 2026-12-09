@@ -51,6 +51,9 @@ R/12_liquefaction_map.R     static liquefaction maps (Findings and story)
 R/13_adjusted_rr.R          adjusted rate ratios (neighbourhood-level regression)
 R/14_cimd.R                 damage by Canadian Index of Multiple Deprivation
 R/15_schools.R              K-12 schools and students in the most affected neighbourhoods
+R/16_census_extra.R         extra census counts: Indigenous identity, dwelling type, reserves
+R/17_indigenous_housing.R   rate ratios for Indigenous identity, reserves, and dwelling type
+R/18_hotspots.R             hot spots (Local Moran's I) and their map
 data/                       processed outputs (committed)
 data-raw/                   downloaded inputs (not committed)
 ```

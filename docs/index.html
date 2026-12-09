@@ -49,9 +49,9 @@ ul.task-list li input[type="checkbox"] {
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-06df27c8158acedd5d263560cd4ba62e.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-4b6ed1894101e016f02dbd255b288138.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="site_libs/bootstrap/bootstrap-dark-5f30e5f23e5a1d10af46979f99b24415.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="light">
-<link href="site_libs/bootstrap/bootstrap-4b6ed1894101e016f02dbd255b288138.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-628997242afb2660f502116a8f28f605.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-cfd07fe98ee8e06ed6a10831d2b7b434.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-628997242afb2660f502116a8f28f605.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script src="site_libs/quarto-contrib/intersection-observer-polyfill-1.0.0/intersection-observer.js"></script>
 <script src="site_libs/quarto-contrib/scrollama-3.2.0/scrollama.min.js"></script>
 <script src="site_libs/quarto-contrib/closeread-0.1.0/closeread.js"></script>
@@ -154,11 +154,11 @@ ul.task-list li input[type="checkbox"] {
       <!-- user-provided yaml closeread style options -->
       <style>
         :root {
-          --cr-narrative-background-color-sidebar: #F3EEE3;
---cr-narrative-background-color-overlay: #ffffff;
---cr-section-background-color: #F3EEE3;
+          --cr-narrative-background-color-overlay: #ffffff;
 --cr-narrative-text-color-overlay: #111111;
+--cr-section-background-color: #F3EEE3;
 --cr-narrative-text-color-sidebar: #111111;
+--cr-narrative-background-color-sidebar: #F3EEE3;
         }
       </style>
     
@@ -228,6 +228,11 @@ ul.task-list li input[type="checkbox"] {
 <p>Three in four Victoria residents live in the most affected fifth of neighbourhoods in the study area. About half of the city’s night-time occupants are in buildings designed before modern seismic codes, and 59% of households rent.</p>
 </div>
 </div>
+<div class="trigger new-trigger" data-focus-on="cr-victoria-hot">
+<div class="narrative">
+<p>Those neighbourhoods are not scattered. A test for clusters (Local Moran’s I) finds that most of central Victoria and Esquimalt is one continuous hot spot, where neighbourhoods with high displacement are surrounded by others the same: 81% of Victoria’s residents and 93% of Esquimalt’s live in it.</p>
+</div>
+</div>
 <div class="trigger new-trigger" data-focus-on="cr-alberni">
 <div class="narrative">
 <p><strong>Port Alberni</strong>, at the head of the Alberni Inlet, has the heaviest building damage of the four: 9.9% of buildings are extensively or completely damaged, compared with 3.4% across southwest BC.</p>
@@ -260,7 +265,7 @@ ul.task-list li input[type="checkbox"] {
 </div>
 <div class="trigger new-trigger" data-focus-on="cr-who">
 <div class="narrative">
-<p>Across southwest BC, renter households are 2.2 times as likely as owner households to live in the most displaced fifth of neighbourhoods. People living alone are 1.8 times as likely, and people in low income 1.4 times.</p>
+<p>Across southwest BC, renter households are 2.2 times as likely as owner households to live in the most displaced fifth of neighbourhoods. People living alone are 1.8 times as likely, and people in low income 1.4 times. People with an Indigenous identity are 1.2 times as likely as other residents. Homes in low-rise apartment buildings are 3.1 times as likely as other homes to be there.</p>
 </div>
 </div>
 <div class="trigger new-trigger" data-focus-on="cr-who">
@@ -287,6 +292,9 @@ ul.task-list li input[type="checkbox"] {
 <div id="cr-victoria" class="sticky">
 <p><img src="images/story/s2_victoria.png" class="img-fluid" alt="Map of Victoria and its neighbours, with the City of Victoria outlined in orange. Almost every neighbourhood inside the outline is in the darkest class, 248 or more displaced per 1,000 people."></p>
 </div>
+<div id="cr-victoria-hot" class="sticky">
+<p><img src="images/story/s2b_victoria_hotspots.png" class="img-fluid" alt="Map of central Victoria and Esquimalt. Almost all of central Victoria, Esquimalt, and the Vic West area are orange, a single continuous hot spot of high displacement, with a few pale cyan neighbourhoods inside it and grey, not significant, neighbourhoods around it."></p>
+</div>
 <div id="cr-alberni" class="sticky">
 <p><img src="images/story/s3_port_alberni.png" class="img-fluid" alt="Map of Port Alberni outlined in orange. The central neighbourhoods are in the darkest class, with lighter classes at the edges."></p>
 </div>
@@ -300,7 +308,7 @@ ul.task-list li input[type="checkbox"] {
 <p><img src="images/story/s5b_richmond_liquefaction.png" class="img-fluid" alt="The same view of Richmond, now shaded by the share of each neighbourhood's area in very high or severe liquefaction hazard. Almost all of Richmond, and the low-lying parts of Delta to the south, are in the darkest class, 75% or more. A few areas north of the river are lighter."></p>
 </div>
 <div id="cr-who" class="sticky">
-<p><img src="images/story/s6_who.png" class="img-fluid" alt="Dot chart of rate ratios for living in the most displaced fifth of neighbourhoods: renters 2.2, living alone 1.8, low income 1.4, age 65 and over 1.1, age 0 to 14 0.8, and no English or French 0.8."></p>
+<p><img src="images/story/s6_who.png" class="img-fluid" alt="Dot chart of rate ratios for living in the most displaced fifth of neighbourhoods: homes in low-rise apartments 3.1, renters 2.2, living alone 1.8, low income 1.4, Indigenous identity 1.2, age 65 and over 1.1, age 0 to 14 0.8, and no English or French 0.8."></p>
 </div>
 <div id="cr-retrofit" class="sticky">
 <p><img src="images/story/s7_retrofit.png" class="img-fluid" alt="Map of southwest BC with retrofits, using the same shading as the first map. Most areas are lighter than as built."></p>

@@ -29,6 +29,11 @@ project:
     - data/results_cimd_concentration.csv
     - data/results_schools.csv
     - data/schools_by_csd.csv
+    - data/results_indigenous_housing.csv
+    - data/reserves_summary.csv
+    - data/results_hotspots.csv
+    - data/hotspots_by_csd.csv
+    - data/da_hotspots.csv
 
 website:
   title: "The Big One, Block by Block"

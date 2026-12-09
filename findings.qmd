@@ -27,6 +27,10 @@ liq    <- read_csv("data/results_liquefaction.csv", show_col_types = FALSE)
 liq_csd <- read_csv("data/liquefaction_by_csd.csv", show_col_types = FALSE)
 liq_da <- read_csv("data/da_liquefaction.csv", show_col_types = FALSE)
 sch    <- read_csv("data/results_schools.csv", show_col_types = FALSE)
+ih     <- read_csv("data/results_indigenous_housing.csv", show_col_types = FALSE)
+resv   <- read_csv("data/reserves_summary.csv", show_col_types = FALSE)
+hs     <- read_csv("data/results_hotspots.csv", show_col_types = FALSE)
+hs_csd <- read_csv("data/hotspots_by_csd.csv", show_col_types = FALSE)
 sch_csd <- read_csv("data/schools_by_csd.csv", show_col_types = FALSE)
 scen   <- read_csv("data/scenario_da2021.csv", show_col_types = FALSE)
 
@@ -47,7 +51,20 @@ top10_share  <- 1 - approx(gini_displ$pop_share, gini_displ$burden_share, xout =
 
 # Data for the interactive charts
 ojs_define(rr_data = rr, curve_data = filter(curves, ranking != "gini"), conc_data = conc,
-           cimd_data = cimd_g)
+           cimd_data = cimd_g,
+           dw_data = filter(ih, scope == "Study area", startsWith(group, "dw_")))
+```
+
+```{r}
+#| label: key-numbers
+# Numbers for the one-line key findings at the top of each section
+k_ind  <- filter(ih, group == "indig", measure == "displ", scope == "Study area")
+k_apt  <- filter(ih, group == "dw_apt_low", measure == "displ", scope == "Study area")
+k_hot  <- filter(hs, analysis == "Displacement, p < 0.05 (main)", class == "High-High")
+k_ri   <- filter(cimd_g, dimension == "Residential instability", q == 1)
+k_dn   <- filter(dn, area == "Study area")
+k_fp   <- sum(fp_csd$res_both)
+k_liq  <- sum(liq_csd$res13_veryhigh + liq_csd$res13_severe)
 ```
 
 Who lives in the neighbourhoods where the modelled damage would be greatest, and how unevenly the burden falls. All results describe areas, not individuals, and come from one scenario, not a forecast. The [Methods](methods.qmd) page explains how they were calculated.
@@ -64,28 +81,49 @@ sch_all   <- filter(read_csv("data/results_schools.csv", show_col_types = FALSE)
                     area == "Study area", category == "All schools")
 fp_both   <- sum(fp_csd$res_both)
 liq_res   <- sum(liq_csd$res13_veryhigh + liq_csd$res13_severe)
+ind_glance <- filter(ih, group == "indig", measure == "displ", scope == "Study area")
+apt_glance <- filter(ih, group == "dw_apt_low", measure == "displ", scope == "Study area")
+hot_glance <- filter(hs, analysis == "Displacement, p < 0.05 (main)", class == "High-High")
 
 tiles <- tibble::tribble(
-  ~href,                                    ~icon,             ~title,            ~num,                                              ~lab,
-  "who-lives-in-the-most-affected-areas",   "people-fill",     "Who",             paste0(f2(renter_displ$rr), "×"),                  "renter households vs owners, in the neighbourhoods with the most displacement",
-  "adjusted-for-each-other",                "sliders",         "Adjusted",        paste0(f2(adj_alone$rr), "×"),                     "displacement for each 10-point rise in people living alone, adjusted for the other groups",
-  "how-unevenly-the-burden-falls",          "pie-chart-fill",  "Uneven burden",   paste0(round(100 * top10_share), "%"),             "of all displacement falls on the most affected 10% of residents",
-  "by-deprivation",                         "layers-fill",     "Deprivation",     paste0(f1(cimd_ri$rr_displ_q5q1), "×"),            "displacement, most vs least residentially unstable fifth of neighbourhoods",
-  "day-and-night",                          "sun-fill",        "Day and night",   paste0(f1(dn_study$rr), "×"),                      "deaths per occupant in a daytime earthquake vs night-time",
-  "schools",                                "backpack2-fill",  "Schools",         f0(sch_all$students_top_heavy),                    "students at schools in the most affected fifth of neighbourhoods",
-  "what-retrofitting-would-change",         "hammer",          "Retrofits",       f1(nnt_study$housed_per_building),                 "residents kept in their homes for each building upgraded",
-  "shaking-and-river-floodplains",          "water",           "Floodplains",     f0(fp_both),                                       "residents in neighbourhoods that are both river floodplain and most shaken",
-  "shaking-and-liquefaction",               "droplet-half",    "Liquefaction",    f0(round(liq_res, -3)),                            "residents of western Metro Vancouver in very high or severe liquefaction hazard"
+  ~chapter, ~href,                                    ~icon,             ~title,            ~num,                                              ~lab,
+  "Who is affected", "who-lives-in-the-most-affected-areas",   "people-fill",     "Who",             paste0(f2(renter_displ$rr), "×"),                  "renter households vs owners, in the neighbourhoods with the most displacement",
+  "Who is affected", "indigenous-residents",                    "people",          "Indigenous residents", paste0(f2(ind_glance$rr), "×"),        "Indigenous vs non-Indigenous residents, in the neighbourhoods with the most displacement",
+  "Who is affected", "housing-type",                           "building",        "Housing type",    paste0(f1(apt_glance$rr), "×"),                    "homes in low-rise apartments vs other homes, in the neighbourhoods with the most displacement",
+  "Who is affected", "adjusted-for-each-other",                "sliders",         "Adjusted",        paste0(f2(adj_alone$rr), "×"),                     "displacement for each 10-point rise in people living alone, adjusted for the other groups",
+  "Where it concentrates", "how-unevenly-the-burden-falls",          "pie-chart-fill",  "Uneven burden",   paste0(round(100 * top10_share), "%"),             "of all displacement falls on the most affected 10% of residents",
+  "Where it concentrates", "hot-spots",                              "bullseye",        "Hot spots",       f0(round(hot_glance$residents, -3)),               "residents in clusters of high-displacement neighbourhoods",
+  "Where it concentrates", "by-deprivation",                         "layers-fill",     "Deprivation",     paste0(f1(cimd_ri$rr_displ_q5q1), "×"),            "displacement, most vs least residentially unstable fifth of neighbourhoods",
+  "Time of day and retrofits", "day-and-night",                          "sun-fill",        "Day and night",   paste0(f1(dn_study$rr), "×"),                      "deaths per occupant in a daytime earthquake vs night-time",
+  "Time of day and retrofits", "schools",                                "backpack2-fill",  "Schools",         f0(sch_all$students_top_heavy),                    "students at schools in the most affected fifth of neighbourhoods",
+  "Time of day and retrofits", "what-retrofitting-would-change",         "hammer",          "Retrofits",       f1(nnt_study$housed_per_building),                 "residents kept in their homes for each building upgraded",
+  "Other hazards", "shaking-and-river-floodplains",          "water",           "Floodplains",     f0(fp_both),                                       "residents in neighbourhoods that are both river floodplain and most shaken",
+  "Other hazards", "shaking-and-liquefaction",               "droplet-half",    "Liquefaction",    f0(round(liq_res, -3)),                            "residents of western Metro Vancouver in very high or severe liquefaction hazard"
 )
 
-cat('<nav class="glance" aria-label="Findings at a glance">\n')
-for (i in seq_len(nrow(tiles))) with(tiles[i, ], cat(sprintf(
-  '<a class="glance-tile" href="#%s"><span class="glance-head"><i class="bi bi-%s" aria-hidden="true"></i>%s</span><span class="glance-num">%s</span><span class="glance-lab">%s</span></a>\n',
-  href, icon, title, num, lab)))
-cat('</nav>\n')
+# Written as a raw HTML block, so Pandoc does not wrap the tiles in paragraphs
+cat('```{=html}\n<nav class="glance" aria-label="Findings at a glance">\n')
+for (ch in unique(tiles$chapter)) {
+  tt <- tiles[tiles$chapter == ch, ]
+  cat(sprintf('<p class="glance-chapter">%s</p>\n<div class="glance-row glance-n%d">\n', ch, nrow(tt)))
+  for (i in seq_len(nrow(tt))) with(tt[i, ], cat(sprintf(
+    '<a class="glance-tile" href="#%s"><span class="glance-head"><i class="bi bi-%s" aria-hidden="true"></i>%s</span><span class="glance-num">%s</span><span class="glance-lab">%s</span></a>\n',
+    href, icon, title, num, lab)))
+  cat('</div>\n')
+}
+cat('</nav>\n```\n')
 ```
 
+# Who is affected {.chapter}
+
+Which groups are more likely to live in the neighbourhoods with the most damage, by characteristic, by housing, and with the characteristics taken together.
+
 ## Who lives in the most affected areas
+
+::: {.key-finding}
+Renter households, people living alone, and people in low income are more likely than others to live in the most affected neighbourhoods.
+:::
+
 
 For each group, the chart compares the share of the group living in the most affected fifth of neighbourhoods with the share of its comparison group. A rate ratio above 1 means the group is more likely to live there.
 
@@ -150,7 +188,138 @@ ebPlot(Plot, {
 Renter households, people living alone, and people in low income are more likely than their comparison groups to live in the most affected neighbourhoods, for both measures and in both regions. Older adults are slightly more likely to live there, and children and people who know neither English nor French are less likely. The results for older adults and for language are the least robust: they lose statistical significance in one sensitivity analysis (see [How robust are the results?](#how-robust-are-the-results)).
 
 
+## Indigenous residents
+
+::: {.key-finding}
+People with an Indigenous identity are `r f2(k_ind$rr)` times as likely as other residents to live in the neighbourhoods with the most displacement.
+:::
+
+
+The 2021 census asks about Indigenous identity (First Nations, Métis, and Inuit) in its long-form sample. This section compares people with an Indigenous identity with people without one, and residents of First Nations reserves with residents off reserve, using the same rate ratios as above.
+
+```{r}
+#| label: ih-numbers
+ihf <- function(g, m, sc = "Study area") filter(ih, group == g, measure == m, scope == sc)
+ind_d <- ihf("indig", "displ"); ind_h <- ihf("indig", "heavy")
+res_h <- ihf("reserve", "heavy"); res_d <- ihf("reserve", "displ")
+ind_isl_d <- ihf("indig", "displ", "Vancouver Island and Coast")
+ind_lm_d  <- ihf("indig", "displ", "Lower Mainland-Southwest")
+ind_isl_h <- ihf("indig", "heavy", "Vancouver Island and Coast")
+```
+
+:::: {.stat-row}
+::: {.stat-box}
+[`r f2(ind_d$rr)`×]{.num}
+
+[rate ratio, Indigenous vs non-Indigenous, for living in the neighbourhoods with the most displacement (95% CI `r ci(ind_d$rr_lo, ind_d$rr_hi)`)]{.lab}
+:::
+::: {.stat-box}
+[`r f2(ind_h$rr)`×]{.num}
+
+[the same for the most heavy building damage (95% CI `r ci(ind_h$rr_lo, ind_h$rr_hi)`)]{.lab}
+:::
+::: {.stat-box}
+[`r f0(resv$reserve_res_top_heavy)`]{.num}
+
+[of `r f0(resv$reserve_residents)` residents of First Nations reserves live in the most heavily damaged fifth of neighbourhoods]{.lab}
+:::
+::::
+
+People with an Indigenous identity are more likely than other residents to live in the most affected neighbourhoods, for both measures. By region, the difference holds in the Lower Mainland for displacement (`r f2(ind_lm_d$rr)`, `r ci(ind_lm_d$rr_lo, ind_lm_d$rr_hi)`) and on Vancouver Island and the coast for heavy building damage (`r f2(ind_isl_h$rr)`, `r ci(ind_isl_h$rr_lo, ind_isl_h$rr_hi)`), but not for displacement on the Island (`r f2(ind_isl_d$rr)`, `r ci(ind_isl_d$rr_lo, ind_isl_d$rr_hi)`). About `r round(100 * resv$indig_on_reserve / resv$indig_residents)`% of Indigenous residents in the study area live on reserve.
+
+For residents of reserves, the rate ratios are `r f2(res_h$rr)` for heavy building damage (`r ci(res_h$rr_lo, res_h$rr_hi)`) and `r f2(res_d$rr)` for displacement (`r ci(res_d$rr_lo, res_d$rr_hi)`): neither is statistically significant, and the intervals are wide because reserves are few and small.
+
+::: {.callout-note collapse="true" appearance="simple"}
+## About the reserve results
+
+`r resv$reserve_das_no_residents` of the `r resv$reserve_das_study_area` reserve neighbourhoods in the study area have no residents in the census data, either because no one lives there or because they were not fully counted, and NRCan's building model is least detailed for small, rural communities.
+:::
+
+::: {.callout-note collapse="true" appearance="simple"}
+## All Indigenous identity and reserve results
+
+Rate ratios (95% CI) for living in the most affected fifth of neighbourhoods. For each region, the fifths are defined within the region.
+
+```{r}
+#| label: ih-table
+ih |>
+  filter(group %in% c("indig", "reserve")) |>
+  mutate(cell = paste0(f2(rr), " (", ci(rr_lo, rr_hi), ")"),
+         measure = recode(measure, displ = "Displaced at 90 days", heavy = "Heavy building damage"),
+         scope = recode(scope, "Study area" = "All of southwest BC",
+                        "Lower Mainland-Southwest" = "Lower Mainland–Southwest")) |>
+  select(Group = group_label, Area = scope, measure, cell) |>
+  tidyr::pivot_wider(names_from = measure, values_from = cell) |>
+  knitr::kable(align = "llrr")
+```
+
+Indigenous identity is from the 2021 census long-form sample (25% of households) for people in private households.
+:::
+
+## Housing type
+
+::: {.key-finding}
+Homes in low-rise apartment buildings are `r f1(k_apt$rr)` times as likely as other homes to be in the neighbourhoods with the most displacement.
+:::
+
+
+The census also records what kind of home each household lives in. Here each type of dwelling is compared with all other occupied dwellings, so the counts are households, not people.
+
+```{r}
+#| label: dw-numbers
+apt_low_d <- ihf("dw_apt_low", "displ"); single_d <- ihf("dw_single", "displ")
+mov_h <- ihf("dw_movable", "heavy"); mov_d <- ihf("dw_movable", "displ")
+```
+
+Homes in low-rise apartment buildings (under five storeys) are `r f1(apt_low_d$rr)` times as likely as other homes to be in the neighbourhoods with the most displacement (95% CI `r ci(apt_low_d$rr_lo, apt_low_d$rr_hi)`), and single-detached houses about a third as likely (`r f2(single_d$rr)`). Movable dwellings, such as mobile homes, show the two measures pulling apart: they are `r f1(mov_h$rr)` times as likely to be in the neighbourhoods with the most heavy building damage, but about half as likely to be in those with the most displacement (`r f2(mov_d$rr)`).
+
+```{ojs}
+//| label: dw-chart
+//| fig-cap: "Rate ratios with 95% confidence intervals, compared with all other occupied dwellings. Log scale."
+dw_rows = transpose(dw_data)
+dw_narrow = width < 560
+dw_short = new Map([["dw_single", "Single-detached"], ["dw_apt_low", "Apt., under 5 storeys"],
+                    ["dw_apt_high", "Apt., 5+ storeys"], ["dw_movable", "Movable"]])
+dw_lab = d => dw_narrow ? dw_short.get(d.group) : d.group_label
+dw_meas = new Map([["displ", "Displaced at 90 days"], ["heavy", "Heavy building damage"]])
+ebPlot(Plot, {
+  width: Math.min(width, 760), height: 300,
+  marginLeft: dw_narrow ? 128 : 250, marginRight: 24, marginTop: 30,
+  x: {type: "log", domain: [0.2, 4.5], ticks: [0.25, 0.5, 1, 2, 4], tickFormat: d => String(d),
+      label: "Rate ratio (log scale)", labelAnchor: "center", labelArrow: "none", grid: true},
+  y: {domain: ["dw_single", "dw_apt_low", "dw_apt_high", "dw_movable"].map(g => dw_narrow ? dw_short.get(g) : dw_rows.find(d => d.group === g).group_label),
+      label: null},
+  color: {domain: ["Displaced at 90 days", "Heavy building damage"], range: ["#FF7A1A", "#00737D"], legend: true},
+  symbol: {domain: ["Displaced at 90 days", "Heavy building damage"], range: ["circle", "square"]},
+  marks: [
+    Plot.ruleX([1], {stroke: eb.ink, strokeWidth: 1.2}),
+    Plot.ruleY(dw_rows, {y: dw_lab, x1: "rr_lo", x2: "rr_hi", dy: d => d.measure === "displ" ? -7 : 7,
+                         stroke: d => dw_meas.get(d.measure), strokeWidth: 4, strokeLinecap: "round"}),
+    Plot.dot(dw_rows, {y: dw_lab, x: "rr", dy: d => d.measure === "displ" ? -7 : 7, r: 6,
+                       fill: d => dw_meas.get(d.measure), symbol: d => dw_meas.get(d.measure),
+                       stroke: eb.ink, strokeWidth: 1.2}),
+    Plot.tip(dw_rows, Plot.pointer({
+      y: dw_lab, x: "rr", dy: d => d.measure === "displ" ? -7 : 7,
+      title: d => `${d.group_label}, ${dw_meas.get(d.measure).toLowerCase()}:\n` +
+                  `${d.pct_group_in_top.toFixed(1)}% in the most affected fifth vs ${d.pct_comp_in_top.toFixed(1)}% of other dwellings\n` +
+                  `Rate ratio ${d.rr.toFixed(2)} (95% CI ${d.rr_lo.toFixed(2)} to ${d.rr_hi.toFixed(2)})`
+    }))
+  ]
+})
+```
+
+::: {.callout-note collapse="true" appearance="simple"}
+## About these results
+
+NRCan's model assigns typical building types to each area partly from census dwelling counts, so these results are partly built into the scenario. They show where different kinds of homes are, not how a particular building would perform.
+:::
+
 ## Adjusted for each other
+
+::: {.key-finding}
+Renting and living alone still go with more displacement when all six characteristics are modelled together.
+:::
+
 
 The groups above overlap: many people who live alone also rent, and many are older adults. To see which characteristics still go with more damage once the others are taken into account, the six census measures were put into one model at the neighbourhood level. Each rate ratio below compares neighbourhoods that differ by 10 percentage points in one characteristic (for example, 40% vs 30% renter households), with the other five held fixed. This is a different measure from the group rate ratios above, so the numbers should not be compared directly.
 
@@ -165,7 +334,7 @@ adj_txt <- function(x, m = "adjusted") {
 
 **Renting and living alone stand out.** For displacement at 90 days, the adjusted rate ratio is `r adj_txt("pct_alone")` per 10 percentage points more one-person households, and `r adj_txt("pct_renter")` per 10 points more renter households. Both stay above 1 when region or older housing is added, and when whole municipalities are resampled instead of neighbourhoods.
 
-**Two results reverse.** Low income goes from `r f2(ad("pct_lowinc", "crude")$rr)` on its own to `r adj_txt("pct_lowinc")` once the other measures are included, so its crude association seems to be carried mostly by renting and living alone. Children (age 0 to 14) go from `r f2(ad("pct_0_14", "crude")$rr)` to `r f2(ad("pct_0_14")$rr)`. Neighbourhoods with many children have few one-person households, so the model has trouble separating the two, and this result is more likely an artefact of that overlap than a real pattern.
+**Two results reverse.** Low income goes from `r f2(ad("pct_lowinc", "crude")$rr)` on its own to `r adj_txt("pct_lowinc")` once the other measures are included, so its crude association seems to be carried mostly by renting and living alone. Children (age 0 to 14) go from `r f2(ad("pct_0_14", "crude")$rr)` to `r f2(ad("pct_0_14")$rr)`. Neighbourhoods with many children have few one-person households, so the model has trouble separating the two, and this result is more likely an artifact of that overlap than a real pattern.
 
 Older housing explains part of the renter result: adding the share of homes built in 1980 or earlier lowers it to `r f2(ad("pct_renter", "housing")$rr)`. These are neighbourhood-level results and say nothing about why any household lives where it does.
 
@@ -200,9 +369,16 @@ adj_table("Heavy building damage")
 `r f0(adj$n_da[1])` neighbourhoods with complete census data. Quasi-Poisson models with the night-time occupants (displacement) or all modelled buildings (heavy damage) as the offset; see [Methods](methods.qmd#analysis).
 :::
 
+# Where it concentrates {.chapter}
+
+How much of the damage falls on a small share of neighbourhoods, where those neighbourhoods cluster, and how they line up with deprivation.
+
 ## How unevenly the burden falls
 
-Displacement is concentrated in a small part of the population. The 10% of residents in the most affected neighbourhoods account for `r round(100 * top10_share)`% of everyone displaced at 90 days.
+::: {.key-finding}
+The most affected 10% of residents live in neighbourhoods that account for `r round(100 * top10_share)`% of all displacement.
+:::
+
 
 The curves rank residents from the most to the least disadvantaged neighbourhood. A curve above the dashed line means those neighbourhoods carry more than an equal share of the burden.
 
@@ -248,7 +424,94 @@ ebPlot(Plot, {
 The concentration index summarizes each curve in one number, from −1 to 1. Negative values mean the burden is concentrated in more disadvantaged neighbourhoods; 0 means it is spread evenly. For displacement, the index is `r f2(conc_renter$index)` (95% CI `r ci(conc_renter$lo, conc_renter$hi)`) with neighbourhoods ranked by renter households, and `r f2(conc_lowinc$index)` (`r ci(conc_lowinc$lo, conc_lowinc$hi)`) ranked by low income.
 
 
+## Hot spots
+
+::: {.key-finding}
+About `r f0(round(k_hot$residents, -3))` residents live in clusters of high-displacement neighbourhoods, the largest in central Victoria and Esquimalt.
+:::
+
+
+The fifths used above do not say whether the most affected neighbourhoods sit together. Local Moran's I tests whether each neighbourhood and the neighbourhoods around it are all high (a hot spot) or all low (a cold spot) on displacement, more than chance would give.
+
+```{r}
+#| label: hs-numbers
+hsm <- filter(hs, analysis == "Displacement, p < 0.05 (main)")
+hs_hot <- filter(hsm, class == "High-High")
+hs_fdr <- filter(hs, analysis == "Displacement, false discovery rate 5% (sensitivity)", class == "High-High")
+hs_hv  <- filter(hs, analysis == "Heavy building damage, p < 0.05 (sensitivity)", class == "High-High")
+hs_c   <- function(x) filter(hs_csd, csdname == x)
+```
+
+:::: {.stat-row}
+::: {.stat-box}
+[`r f0(hs_hot$residents)`]{.num}
+
+[residents in displacement hot spots (`r f1(hs_hot$pct_residents)`% of the study area)]{.lab}
+:::
+::: {.stat-box}
+[`r f0(hs_c("Victoria")$pct_hot)`%]{.num}
+
+[of Victoria's residents live in a hot spot, and `r f0(hs_c("Esquimalt")$pct_hot)`% of Esquimalt's]{.lab}
+:::
+::: {.stat-box}
+[`r f2(hsm$global_morans_i[1])`]{.num}
+
+[global Moran's I: displacement is strongly clustered across the study area]{.lab}
+:::
+::::
+
+The largest hot spots are central Victoria and Esquimalt, and Vancouver's West End and downtown. Smaller hot spots are in New Westminster, Abbotsford, Nanaimo, Campbell River, and the Cowichan Valley. Cold spots are mostly in the Fraser Valley, the mountains north of it, and parts of Surrey and Langley. With a stricter test that allows for the many neighbourhoods tested at once (false discovery rate of 5%), the hot spots shrink to `r f0(hs_fdr$residents)` residents but stay in the same places. Heavy building damage gives a similar map.
+
+Orange areas are neighbourhoods with high displacement surrounded by others with high displacement. Choose an area:
+
+::: {.panel-tabset}
+### Greater Victoria
+![](images/hotspots_victoria.png){fig-alt="Map of Greater Victoria. One large orange hot spot covers central Victoria, Esquimalt, and parts of View Royal and Saanich, with a smaller one in Colwood. Pale cyan cold spots are in rural areas to the northwest and north."}
+
+### Metro Vancouver (west)
+![](images/hotspots_vancouver.png){fig-alt="Map of western Metro Vancouver. Orange hot spots cover Vancouver's West End and downtown, with smaller ones in New Westminster and South Vancouver. Pale cyan cold spots are scattered through Burnaby, Surrey, and the North Shore mountains."}
+
+### Southwest BC
+![](images/hotspots_southwest.png){fig-alt="Map of southwest BC. Large pale cyan cold spots cover the rural Fraser Valley, the mountains north of it, and parts of central Vancouver Island. Small orange hot spots are in Victoria, Nanaimo, Campbell River, Port Alberni, and Vancouver."}
+:::
+
+::: {.callout-note collapse="true" appearance="simple"}
+## Hot spots by municipality, and sensitivity analyses
+
+Municipalities with at least 2,000 residents in displacement hot spots.
+
+```{r}
+#| label: hs-csd-table
+hs_csd |>
+  filter(hot_residents >= 2000) |>
+  transmute(Municipality = csdname, `Hot-spot neighbourhoods` = f0(hot_das),
+            `Residents in hot spots` = f0(hot_residents), `% of residents` = f1(pct_hot)) |>
+  knitr::kable(align = "lrrr")
+```
+
+Residents in each class, for the main analysis and the two sensitivity analyses.
+
+```{r}
+#| label: hs-sens-table
+hs |>
+  mutate(class = recode(class, "High-High" = "Hot spot", "Low-Low" = "Cold spot",
+                        "High-Low" = "High, among low", "Low-High" = "Low, among high"),
+         analysis = recode(analysis, "Displacement, p < 0.05 (main)" = "Main",
+                           "Displacement, false discovery rate 5% (sensitivity)" = "Stricter test (FDR 5%)",
+                           "Heavy building damage, p < 0.05 (sensitivity)" = "Heavy building damage"),
+         cell = paste0(f0(residents), " (", f1(pct_residents), "%)")) |>
+  select(Class = class, analysis, cell) |>
+  tidyr::pivot_wider(names_from = analysis, values_from = cell) |>
+  knitr::kable(align = "lrrr")
+```
+:::
+
 ## By deprivation
+
+::: {.key-finding}
+Displacement is `r f1(k_ri$rr_displ_q5q1)` times as high in the most residentially unstable fifth of neighbourhoods as in the least.
+:::
+
 
 Statistics Canada's [Canadian Index of Multiple Deprivation](https://www150.statcan.gc.ca/n1/en/catalogue/45200001) (2021) scores every neighbourhood on four dimensions built from the census. The BC version splits neighbourhoods into fifths on each one, from 1 (least) to 5 (most).
 
@@ -344,7 +607,16 @@ cimd_c |>
 Statistics Canada, Canadian Index of Multiple Deprivation, 2021 (BC version). Open Government Licence – Canada.
 :::
 
+# Time of day and retrofits {.chapter}
+
+How the timing of the earthquake changes the toll, where children are during the school day, and what upgrading older buildings would change.
+
 ## Day and night
+
+::: {.key-finding}
+An earthquake during the working day would kill about `r f1(k_dn$rr)` times as many people per occupant as one at night.
+:::
+
 
 NRCan models the same earthquake at two times of day, placing people in buildings by time of day as in FEMA's Hazus method (daytime 9 a.m. to 5 p.m., night-time 7 p.m. to 7 a.m.). In the model, about four in five daytime occupants are in non-residential buildings such as offices, shops, and schools, and 96% of daytime deaths happen there. At night, almost everyone is at home.
 
@@ -414,7 +686,12 @@ dn |>
 
 ## Schools
 
-Most daytime deaths in the model happen in non-residential buildings, and schools are where most children spend the school day. This section counts K–12 schools, and the students enrolled in them in 2025/26, located in the fifth of neighbourhoods with the most heavy building damage. NRCan models typical buildings for each area, not individual buildings, so this describes the neighbourhoods that schools are in, not the school buildings themselves. Many BC schools have been upgraded or replaced under the province's [Seismic Mitigation Program](https://www2.gov.bc.ca/gov/content/education-training/k-12/administration/capital/seismic-mitigation), which the scenario's building inventory does not show school by school.
+::: {.key-finding}
+Schools are not over-represented in the most affected neighbourhoods.
+:::
+
+
+Most daytime deaths in the model happen in non-residential buildings, and schools are where most children spend the school day. This section counts K–12 schools, and the students enrolled in them in 2025/26, located in the fifth of neighbourhoods with the most heavy building damage.
 
 ```{r}
 #| label: sch-numbers
@@ -475,6 +752,12 @@ ebPlot(Plot, {
 The share of students who attend school in these neighbourhoods is close to the share of children who live there, and below the share of all residents, so schools are not over-represented in the most affected areas. The difference is regional: `r f0(sch_reg("Vancouver Island and Coast")$pct_students_top_heavy)`% of students on Vancouver Island and the coast attend school in the most affected neighbourhoods, compared with `r f0(sch_reg("Lower Mainland-Southwest")$pct_students_top_heavy)`% in the Lower Mainland. The share is `r f0(sch_cat("Independent School")$pct_students_top_heavy)`% for independent schools and `r f0(sch_cat("Public School")$pct_students_top_heavy)`% for public schools.
 
 ::: {.callout-note collapse="true" appearance="simple"}
+## About these results
+
+NRCan models typical buildings for each area, not individual buildings, so this describes the neighbourhoods that schools are in, not the school buildings themselves. Many BC schools have been upgraded or replaced under the province's [Seismic Mitigation Program](https://www2.gov.bc.ca/gov/content/education-training/k-12/administration/capital/seismic-mitigation), which the scenario's building inventory does not show school by school.
+:::
+
+::: {.callout-note collapse="true" appearance="simple"}
 ## By municipality
 
 Municipalities with at least 500 students in schools in the most affected fifth of neighbourhoods. Standard schools only; online, continuing education, and alternate programs are left out. Schools with fewer than 10 students have masked counts and are not included in student totals.
@@ -495,6 +778,11 @@ Ministry of Education and Child Care, BC Schools K–12 locations and Student He
 :::
 
 ## What retrofitting would change
+
+::: {.key-finding}
+Upgrading older buildings would cut displacement from `r f0(sum(scen$res_displ_90d))` to `r f0(sum(scen$r1_res_displ_90d))` residents.
+:::
+
 
 NRCan also runs the scenario with every building below moderate seismic code raised to moderate code (buildings with a post-disaster role, such as hospitals, to high code; unreinforced masonry only to low code). This is a model comparison, not a costed plan.
 
@@ -537,7 +825,16 @@ nnt |>
 ```
 :::
 
+# Other hazards {.chapter}
+
+NRCan's scenario covers shaking only. These two sections add other maps alongside it, as context rather than as part of the scenario.
+
 ## Shaking and river floodplains
+
+::: {.key-finding}
+About `r f0(round(k_fp, -3))` residents live where river floodplains and the strongest shaking overlap.
+:::
+
 
 NRCan's scenario covers shaking only. As a first look at water, this section adds BC's historical floodplain maps: 200-year river floodplains and alluvial fans mapped between 1976 and 1997. They do not cover coastal or tsunami flooding, or the diked Fraser delta, so Richmond and most of Delta are not included. A neighbourhood counts as "in a floodplain" if at least half its area is.
 
@@ -598,6 +895,11 @@ fp_csd |>
 :::
 
 ## Shaking and liquefaction
+
+::: {.key-finding}
+About `r f0(round(k_liq, -3))` residents of western Metro Vancouver live in areas of very high or severe liquefaction hazard, nearly all on the Fraser delta.
+:::
+
 
 Liquefaction happens when strong shaking makes loose, water-saturated sand behave like a liquid, so the ground settles, cracks, or spreads. NRCan's scenario does not include it. This section adds liquefaction hazard maps from the [Metro Vancouver Seismic Microzonation Mapping Project](https://metrovanmicromap.ca/) (MVSMMP), which cover western Metro Vancouver: `r f0(nrow(liq_da))` of the `r f0(nrow(read_csv("data/da_results.csv", show_col_types = FALSE)))` neighbourhoods. The main map shows liquefaction hazard for shaking with a 2% chance of being exceeded in 50 years, from all earthquake sources combined. It is not a Cascadia M9.0 run, so these results sit beside NRCan's scenario rather than inside it. A neighbourhood counts as high hazard if at least half its area is in the map's "very high" or "severe" bands.
 
@@ -670,7 +972,16 @@ liq_csd |>
 Liquefaction maps: MVSMMP [Map 13](https://doi.org/10.5683/SP3/X23A5D), [Map 12](https://doi.org/10.5683/SP3/2OSVI0), and [Map 03](https://doi.org/10.5683/SP3/68QQXS), Western University and the Institute for Catastrophic Loss Reduction, on Borealis. Used with the permission of the map authors.
 :::
 
+# Checks {.chapter}
+
+How much the results depend on the choices made in the analysis.
+
 ## How robust are the results?
+
+::: {.key-finding}
+Every result keeps its direction in every sensitivity analysis.
+:::
+
 
 Each sensitivity analysis changes one choice and repeats the study-area rate ratios. The direction of every result holds in every analysis. In one, limited to neighbourhoods where NRCan's population estimate and the 2021 census agree within 25%, the results for older adults and for language lose statistical significance.
 
