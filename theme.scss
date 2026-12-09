@@ -181,3 +181,60 @@ form.oi-3a86ea.oi-3a86ea {  // doubled class: Inputs injects its own styles late
   max-width: none;
   --label-width: 5.5rem;
 }
+
+
+/* ---------- Findings: "At a glance" tiles ----------
+   One flash-sheet tile per section: icon badge, big number, short label, and
+   the whole tile links down to its section. Three across on desktop, two on
+   tablets, one on phones. */
+.glance {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.1rem;
+  margin: 1.6rem 0 2.4rem;
+}
+@media (max-width: 991.98px) { .glance { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 575.98px) { .glance { grid-template-columns: 1fr; gap: 0.8rem; } }
+a.glance-tile {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  padding: 0.9rem 1rem 1rem;
+  background: #ffffff;
+  border: 2px solid #111111;
+  box-shadow: 5px 5px 0 #111111;
+  color: #111111;
+  text-decoration: none;
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+}
+a.glance-tile:hover, a.glance-tile:focus-visible {
+  transform: translate(-2px, -2px);
+  box-shadow: 7px 7px 0 #FF7A1A;
+  color: #111111;
+}
+.glance-head {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  font-family: "Space Mono", monospace;
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.glance-head .bi {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  flex: none;
+  border: 2px solid #111111;
+  border-radius: 50%;
+  background: #00E5FF;
+  color: #111111;
+  font-size: 1rem;
+}
+.glance-tile:nth-child(3n+2) .glance-head .bi { background: #FF7A1A; }
+.glance-tile:nth-child(3n) .glance-head .bi { background: #00737D; color: #ffffff; }
+.glance-num { font-size: 2rem; font-weight: 800; line-height: 1.05; color: #00737D; }
+.glance-lab { font-size: 0.88rem; line-height: 1.35; color: #3a352d; }

@@ -1,5 +1,8 @@
 ---
 title: "Findings"
+toc: true
+toc-title: "On this page"
+toc-depth: 2
 ---
 
 ```{r}
@@ -48,6 +51,39 @@ ojs_define(rr_data = rr, curve_data = filter(curves, ranking != "gini"), conc_da
 ```
 
 Who lives in the neighbourhoods where the modelled damage would be greatest, and how unevenly the burden falls. All results describe areas, not individuals, and come from one scenario, not a forecast. The [Methods](methods.qmd) page explains how they were calculated.
+
+```{r}
+#| label: at-a-glance
+#| output: asis
+# "At a glance": one tile per section, each with a headline number from the
+# same saved results used further down the page, and a link to that section.
+adj_alone <- filter(adj, outcome == "Displaced at 90 days", resample == "DA",
+                    model == "adjusted", exposure == "pct_alone")
+cimd_ri   <- filter(cimd_g, dimension == "Residential instability", q == 1)
+sch_all   <- filter(read_csv("data/results_schools.csv", show_col_types = FALSE),
+                    area == "Study area", category == "All schools")
+fp_both   <- sum(fp_csd$res_both)
+liq_res   <- sum(liq_csd$res13_veryhigh + liq_csd$res13_severe)
+
+tiles <- tibble::tribble(
+  ~href,                                    ~icon,             ~title,            ~num,                                              ~lab,
+  "who-lives-in-the-most-affected-areas",   "people-fill",     "Who",             paste0(f2(renter_displ$rr), "×"),                  "renter households vs owners, in the neighbourhoods with the most displacement",
+  "adjusted-for-each-other",                "sliders",         "Adjusted",        paste0(f2(adj_alone$rr), "×"),                     "displacement for each 10-point rise in people living alone, adjusted for the other groups",
+  "how-unevenly-the-burden-falls",          "pie-chart-fill",  "Uneven burden",   paste0(round(100 * top10_share), "%"),             "of all displacement falls on the most affected 10% of residents",
+  "by-deprivation",                         "layers-fill",     "Deprivation",     paste0(f1(cimd_ri$rr_displ_q5q1), "×"),            "displacement, most vs least residentially unstable fifth of neighbourhoods",
+  "day-and-night",                          "sun-fill",        "Day and night",   paste0(f1(dn_study$rr), "×"),                      "deaths per occupant in a daytime earthquake vs night-time",
+  "schools",                                "backpack2-fill",  "Schools",         f0(sch_all$students_top_heavy),                    "students at schools in the most affected fifth of neighbourhoods",
+  "what-retrofitting-would-change",         "hammer",          "Retrofits",       f1(nnt_study$housed_per_building),                 "residents kept in their homes for each building upgraded",
+  "shaking-and-river-floodplains",          "water",           "Floodplains",     f0(fp_both),                                       "residents in neighbourhoods that are both river floodplain and most shaken",
+  "shaking-and-liquefaction",               "droplet-half",    "Liquefaction",    f0(round(liq_res, -3)),                            "residents of western Metro Vancouver in very high or severe liquefaction hazard"
+)
+
+cat('<nav class="glance" aria-label="Findings at a glance">\n')
+for (i in seq_len(nrow(tiles))) with(tiles[i, ], cat(sprintf(
+  '<a class="glance-tile" href="#%s"><span class="glance-head"><i class="bi bi-%s" aria-hidden="true"></i>%s</span><span class="glance-num">%s</span><span class="glance-lab">%s</span></a>\n',
+  href, icon, title, num, lab)))
+cat('</nav>\n')
+```
 
 ## Who lives in the most affected areas
 
@@ -330,6 +366,32 @@ NRCan models the same earthquake at two times of day, placing people in building
 :::
 ::::
 
+```{r}
+#| label: dn-bars-data
+ojs_define(dn_bars = tibble(
+  time = c("Daytime (9 a.m. to 5 p.m.)", "Night-time (7 p.m. to 7 a.m.)"),
+  rate = c(dn_study$rate_day, dn_study$rate_night)))
+```
+
+```{ojs}
+//| label: dn-bars
+//| fig-cap: "Modelled deaths per 100,000 occupants, southwest BC."
+dn_rows = transpose(dn_bars)
+ebPlot(Plot, {
+  width: Math.min(width, 760), height: 150,
+  marginLeft: width < 560 ? 90 : 200, marginRight: 60,
+  x: {label: null, axis: null},
+  y: {label: null, domain: dn_rows.map(d => d.time),
+      tickFormat: d => width < 560 ? d.split(" (")[0] : d},
+  marks: [
+    Plot.barX(dn_rows, {y: "time", x: "rate", fill: d => d.time.startsWith("Day") ? "#FF7A1A" : "#00737D",
+                        stroke: eb.ink, strokeWidth: 1.5, insetTop: 6, insetBottom: 6}),
+    Plot.text(dn_rows, {y: "time", x: "rate", text: d => Math.round(d.rate).toLocaleString("en-CA"),
+                        dx: 8, textAnchor: "start", fontFamily: eb.mono, fill: eb.ink})
+  ]
+})
+```
+
 The gap is smallest in Victoria (rate ratio `r f1(dn$rr[dn$area == "Victoria"])`), where the night-time death rate is among the highest in the study area. In NRCan's model, about half of Victoria's night-time occupants are in buildings designed before seismic codes applied (pre-code), compared with under one in five across the study area.
 
 ::: {.callout-note collapse="true" appearance="simple"}
@@ -383,6 +445,32 @@ res_share  <- with(da_all, 100 * sum(pop_total[top_heavy], na.rm = TRUE) / sum(p
 [of children aged 0 to 14 live in those neighbourhoods, compared with `r f0(res_share)`% of all residents]{.lab}
 :::
 ::::
+
+```{r}
+#| label: sch-bars-data
+ojs_define(sch_bars = tibble(
+  who = c("Students at schools there", "Children aged 0 to 14 living there", "All residents living there"),
+  pct = c(sch_all$pct_students_top_heavy, kids_share, res_share)))
+```
+
+```{ojs}
+//| label: sch-bars
+//| fig-cap: "Share in the fifth of neighbourhoods with the most heavy building damage, southwest BC."
+sch_rows = transpose(sch_bars)
+ebPlot(Plot, {
+  width: Math.min(width, 760), height: 190,
+  marginLeft: width < 560 ? 120 : 240, marginRight: 56,
+  x: {label: null, axis: null, domain: [0, 25]},
+  y: {label: null, domain: sch_rows.map(d => d.who),
+      tickFormat: d => width < 560 ? d.replace("Children aged 0 to 14", "Children").replace(" living there", "").replace(" at schools there", "") : d},
+  marks: [
+    Plot.barX(sch_rows, {y: "who", x: "pct", fill: (d, i) => ["#FF7A1A", "#00737D", "#00E5FF"][i],
+                         stroke: eb.ink, strokeWidth: 1.5, insetTop: 6, insetBottom: 6}),
+    Plot.text(sch_rows, {y: "who", x: "pct", text: d => `${d.pct.toFixed(1)}%`,
+                         dx: 8, textAnchor: "start", fontFamily: eb.mono, fill: eb.ink})
+  ]
+})
+```
 
 The share of students who attend school in these neighbourhoods is close to the share of children who live there, and below the share of all residents, so schools are not over-represented in the most affected areas. The difference is regional: `r f0(sch_reg("Vancouver Island and Coast")$pct_students_top_heavy)`% of students on Vancouver Island and the coast attend school in the most affected neighbourhoods, compared with `r f0(sch_reg("Lower Mainland-Southwest")$pct_students_top_heavy)`% in the Lower Mainland. The share is `r f0(sch_cat("Independent School")$pct_students_top_heavy)`% for independent schools and `r f0(sch_cat("Public School")$pct_students_top_heavy)`% for public schools.
 
