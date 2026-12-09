@@ -54,6 +54,7 @@ R/15_schools.R              K-12 schools and students in the most affected neigh
 R/16_census_extra.R         extra census counts: Indigenous identity, dwelling type, reserves
 R/17_indigenous_housing.R   rate ratios for Indigenous identity, reserves, and dwelling type
 R/18_hotspots.R             hot spots (Local Moran's I) and their map
+R/19_costs_arrivals.R       rate ratios for housing costs and recent arrivals, and the income gradient
 data/                       processed outputs (committed)
 data-raw/                   downloaded inputs (not committed)
 ```

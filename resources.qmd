@@ -45,6 +45,7 @@ sch_all <- read_csv("data/results_schools.csv", show_col_types = FALSE) |>
 # Indigenous identity (displacement) and hot spots
 ind <- read_csv("data/results_indigenous_housing.csv", show_col_types = FALSE) |>
   filter(group == "indig", measure == "displ", scope == "Study area")
+incg <- read_csv("data/results_income_gradient.csv", show_col_types = FALSE)
 hot <- read_csv("data/results_hotspots.csv", show_col_types = FALSE) |>
   filter(analysis == "Displacement, p < 0.05 (main)", class == "High-High")
 ```
@@ -61,6 +62,7 @@ Everything on this page comes from the same analysis as the rest of the site. Pl
 
 - **About `r f0(round(liq_res, -3))` residents of western Metro Vancouver live in areas of very high or severe liquefaction hazard, including `r round(liq_ric$pct_veryhigh_severe)`% of Richmond residents** (Metro Vancouver Seismic Microzonation Mapping Project, for shaking with a 2% chance of being exceeded in 50 years; not part of NRCan's scenario).
 - **People with an Indigenous identity are `r f2(ind$rr)` times as likely as other residents to live in the neighbourhoods with the most displacement** (95% confidence interval `r f2(ind$rr_lo)` to `r f2(ind$rr_hi)`).
+- **Displacement is `r f1(incg$rr_displ_q1q5[1])` times as high in the lowest-income fifth of neighbourhoods as in the highest** (`r round(incg$displ_rate[incg$q == 1])` vs `r round(incg$displ_rate[incg$q == 5])` per 1,000 people, ranked by median household income).
 - **About `r f0(round(hot$residents, -3))` residents live in displacement "hot spots", clusters of neighbourhoods with high displacement,** the largest covering most of central Victoria and Esquimalt.
 - **`r f0(sch_all$schools_top_heavy)` of `r f0(sch_all$schools)` K–12 schools, with about `r f0(round(sch_all$students_top_heavy, -3))` students, are in the fifth of neighbourhoods with the most heavy building damage.** That is `r f0(sch_all$pct_students_top_heavy)`% of students, similar to the share of children who live there. This describes the neighbourhoods, not the school buildings, many of which have been seismically upgraded.
 
@@ -122,6 +124,7 @@ CSV files from the R analysis. Column names are explained in the scripts on [Git
 - [Damage by deprivation fifth](data/results_cimd_gradient.csv){download="cascadia_deprivation_fifths.csv"} and [concentration indices by deprivation](data/results_cimd_concentration.csv){download="cascadia_deprivation_concentration.csv"}
 - [Schools and students in the most affected neighbourhoods](data/results_schools.csv){download="cascadia_schools.csv"} and [by municipality](data/schools_by_csd.csv){download="cascadia_schools_by_municipality.csv"}
 - [Indigenous identity, reserve, and housing type rate ratios](data/results_indigenous_housing.csv){download="cascadia_indigenous_housing_rate_ratios.csv"} and [reserve coverage](data/reserves_summary.csv){download="cascadia_reserves_summary.csv"}
+- [Housing costs and recent arrivals rate ratios](data/results_costs_arrivals.csv){download="cascadia_costs_arrivals_rate_ratios.csv"} and [damage by income fifth](data/results_income_gradient.csv){download="cascadia_income_fifths.csv"}
 - [Hot spots: residents by class](data/results_hotspots.csv){download="cascadia_hotspots.csv"}, [by municipality](data/hotspots_by_csd.csv){download="cascadia_hotspots_by_municipality.csv"}, and [for every neighbourhood](data/da_hotspots.csv){download="cascadia_hotspots_neighbourhoods.csv"}
 - [Day and night death rates, by municipality](data/results_day_night.csv){download="cascadia_day_night.csv"}
 - [Concentration indices and Gini coefficients](data/results_concentration.csv){download="cascadia_concentration.csv"}

@@ -75,11 +75,11 @@ liq_ric <- read_csv("data/liquefaction_by_csd.csv", show_col_types = FALSE) |>
 
 [Personal project by Emma Branch · R · Quarto · open data]{.eyebrow}
 
-# [The Big One, Block by Block]{.hero-title-main} [A Cascadia M9.0 scenario, neighbourhood by neighbourhood.]{.accent}
+# [The Big One, Block by Block.]{.hero-title-main} [A Cascadia M9.0 scenario, neighbourhood by neighbourhood.]{.accent}
 
 A neighbourhood-level look at NRCan's Cascadia M9.0 earthquake scenario and who lives where the damage would be greatest. This is a scenario, not a prediction. It shows modelled shaking damage to buildings for one credible earthquake, and the people who live in the neighbourhoods most affected.
 
-[Code on GitHub](https://github.com/emmabranch/bc-cascadia-scenario){.btn .btn-accent}
+[Explore the map](map.qmd){.btn .btn-accent} [How it was built](methods.qmd){.btn .btn-ghost} [Code on GitHub](https://github.com/emmabranch/bc-cascadia-scenario){.btn .btn-ghost}
 
 ::::
 
@@ -140,7 +140,7 @@ The ground itself is the problem. Strong shaking can turn loose, wet sand into s
 
 Those maps are for strong shaking from any earthquake source, not this exact scenario, so they sit alongside NRCan's numbers rather than adding to them. Land sinking and flooding are still not included. The [Findings](findings.qmd#shaking-and-liquefaction) page has more. @cr-richmond-liq
 
-Across southwest BC, renter households are `r f1(renter$rr)` times as likely as owner households to live in the most displaced fifth of neighbourhoods. People living alone are `r f1(alone$rr)` times as likely, and people in low income `r f1(lowinc$rr)` times. People with an Indigenous identity are `r f1(indig$rr)` times as likely as other residents. Homes in low-rise apartment buildings are `r f1(apt_low$rr)` times as likely as other homes to be there. @cr-who
+Across southwest BC, renter households are `r f1(renter$rr)` times as likely as owner households to live in the most displaced fifth of neighbourhoods. People living alone are `r f1(alone$rr)` times as likely, and people with low incomes, `r f1(lowinc$rr)` times. People with an Indigenous identity are `r f1(indig$rr)` times as likely as other residents. Homes in low-rise apartment buildings are `r f1(apt_low$rr)` times as likely as other homes to be there. @cr-who
 
 These are areas, not people. A renter in a damaged neighbourhood may live in a sound building, and an owner may not. The [Findings](findings.qmd) page has the full results, and the [Map](map.qmd) lets you look up any neighbourhood. @cr-who
 

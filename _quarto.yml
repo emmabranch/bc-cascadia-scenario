@@ -34,6 +34,8 @@ project:
     - data/results_hotspots.csv
     - data/hotspots_by_csd.csv
     - data/da_hotspots.csv
+    - data/results_costs_arrivals.csv
+    - data/results_income_gradient.csv
 
 website:
   title: "The Big One, Block by Block"

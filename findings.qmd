@@ -28,6 +28,8 @@ liq_csd <- read_csv("data/liquefaction_by_csd.csv", show_col_types = FALSE)
 liq_da <- read_csv("data/da_liquefaction.csv", show_col_types = FALSE)
 sch    <- read_csv("data/results_schools.csv", show_col_types = FALSE)
 ih     <- read_csv("data/results_indigenous_housing.csv", show_col_types = FALSE)
+ca     <- read_csv("data/results_costs_arrivals.csv", show_col_types = FALSE)
+incg   <- read_csv("data/results_income_gradient.csv", show_col_types = FALSE)
 resv   <- read_csv("data/reserves_summary.csv", show_col_types = FALSE)
 hs     <- read_csv("data/results_hotspots.csv", show_col_types = FALSE)
 hs_csd <- read_csv("data/hotspots_by_csd.csv", show_col_types = FALSE)
@@ -52,7 +54,8 @@ top10_share  <- 1 - approx(gini_displ$pop_share, gini_displ$burden_share, xout =
 # Data for the interactive charts
 ojs_define(rr_data = rr, curve_data = filter(curves, ranking != "gini"), conc_data = conc,
            cimd_data = cimd_g,
-           dw_data = filter(ih, scope == "Study area", startsWith(group, "dw_")))
+           dw_data = filter(ih, scope == "Study area", startsWith(group, "dw_")),
+           inc_data = incg)
 ```
 
 ```{r}
@@ -90,6 +93,7 @@ tiles <- tibble::tribble(
   "Who is affected", "who-lives-in-the-most-affected-areas",   "people-fill",     "Who",             paste0(f2(renter_displ$rr), "×"),                  "renter households vs owners, in the neighbourhoods with the most displacement",
   "Who is affected", "indigenous-residents",                    "people",          "Indigenous residents", paste0(f2(ind_glance$rr), "×"),        "Indigenous vs non-Indigenous residents, in the neighbourhoods with the most displacement",
   "Who is affected", "housing-type",                           "building",        "Housing type",    paste0(f1(apt_glance$rr), "×"),                    "homes in low-rise apartments vs other homes, in the neighbourhoods with the most displacement",
+  "Who is affected", "housing-costs-and-recent-arrivals", "wallet2",         "Costs and arrivals", paste0(f1(incg$rr_displ_q1q5[1]), "×"),  "displacement, lowest vs highest income fifth of neighbourhoods",
   "Who is affected", "adjusted-for-each-other",                "sliders",         "Adjusted",        paste0(f2(adj_alone$rr), "×"),                     "displacement for each 10-point rise in people living alone, adjusted for the other groups",
   "Where it concentrates", "how-unevenly-the-burden-falls",          "pie-chart-fill",  "Uneven burden",   paste0(round(100 * top10_share), "%"),             "of all displacement falls on the most affected 10% of residents",
   "Where it concentrates", "hot-spots",                              "bullseye",        "Hot spots",       f0(round(hot_glance$residents, -3)),               "residents in clusters of high-displacement neighbourhoods",
@@ -116,7 +120,7 @@ cat('</nav>\n```\n')
 
 # Who is affected {.chapter}
 
-Which groups are more likely to live in the neighbourhoods with the most damage, by characteristic, by housing, and with the characteristics taken together.
+Which groups are more likely to live in the neighbourhoods with the most damage, by characteristic, by housing and income, and with the characteristics taken together.
 
 ## Who lives in the most affected areas
 
@@ -312,6 +316,91 @@ ebPlot(Plot, {
 ## About these results
 
 NRCan's model assigns typical building types to each area partly from census dwelling counts, so these results are partly built into the scenario. They show where different kinds of homes are, not how a particular building would perform.
+:::
+
+## Housing costs and recent arrivals
+
+::: {.key-finding}
+Displacement is `r f1(incg$rr_displ_q1q5[1])` times as high in the lowest-income fifth of neighbourhoods as in the highest.
+:::
+
+Renters already stand out above. This section asks whether the people in the most affected neighbourhoods are also those with the least room to absorb a move: tenants under financial strain, tenants in subsidized housing, and people new to Canada.
+
+```{r}
+#| label: ca-numbers
+caf <- function(g, m = "displ", sc = "Study area") filter(ca, group == g, measure == m, scope == sc)
+inc1 <- filter(incg, q == 1); inc5 <- filter(incg, q == 5)
+```
+
+:::: {.stat-row}
+::: {.stat-box}
+[`r f1(inc1$rr_displ_q1q5)`×]{.num}
+
+[displacement, lowest vs highest income fifth of neighbourhoods (95% CI `r ci(inc1$rr_displ_lo, inc1$rr_displ_hi, f1)`)]{.lab}
+:::
+::: {.stat-box}
+[`r f2(caf("subsid")$rr)`×]{.num}
+
+[tenants in subsidized housing vs other tenants, in the neighbourhoods with the most displacement (95% CI `r ci(caf("subsid")$rr_lo, caf("subsid")$rr_hi)`)]{.lab}
+:::
+::: {.stat-box}
+[`r f2(caf("recent")$rr)`×]{.num}
+
+[immigrants who arrived 2016 to 2021 vs everyone else (95% CI `r ci(caf("recent")$rr_lo, caf("recent")$rr_hi)`)]{.lab}
+:::
+::::
+
+```{ojs}
+//| label: inc-chart
+//| fig-cap: "Residents displaced at 90 days per 1,000 night-time occupants, by fifth of neighbourhoods ranked by median household income (2020). Each fifth holds about 20% of residents."
+inc_rows = transpose(inc_data)
+inc_lab = d => width < 560 ? `${d.q}` : `${d.q === 1 ? "1 lowest" : d.q === 5 ? "5 highest" : d.q} ($${Math.round(d.income_min / 1000)}k–${Math.round(d.income_max / 1000)}k)`
+ebPlot(Plot, {
+  width: Math.min(width, 760), height: 300, marginTop: 30, marginBottom: 44,
+  x: {domain: inc_rows.map(inc_lab), label: width < 560 ? "Income fifth (1 lowest, 5 highest)" : "Income fifth (median household income)",
+      labelAnchor: "center", labelArrow: "none", tickSize: 0},
+  y: {label: "Displaced per 1,000", grid: true, labelArrow: "none"},
+  marks: [
+    Plot.barY(inc_rows, {x: inc_lab, y: "displ_rate", fill: d => d.q === 1 ? "#FF7A1A" : "#00737D",
+                         stroke: eb.ink, strokeWidth: 1.5, insetLeft: 8, insetRight: 8}),
+    Plot.text(inc_rows, {x: inc_lab, y: "displ_rate", text: d => Math.round(d.displ_rate), dy: -10,
+                         fontFamily: eb.mono, fill: eb.ink}),
+    Plot.ruleY([0], {stroke: eb.ink})
+  ]
+})
+```
+
+In the lowest-income fifth of neighbourhoods, `r round(inc1$displ_rate)` in every 1,000 people are displaced at 90 days, compared with `r round(inc5$displ_rate)` in the highest-income fifth. Heavy building damage follows the same gradient, less steeply (`r f1(inc1$rr_heavy_q1q5)` times as high). Tenants spending 30% or more of their income on shelter are `r f2(caf("ten30")$rr)` times as likely as other tenants to live in the neighbourhoods with the most displacement (`r ci(caf("ten30")$rr_lo, caf("ten30")$rr_hi)`), and non-permanent residents, such as international students and temporary workers, `r f2(caf("npr")$rr)` times as likely as citizens and permanent residents (`r ci(caf("npr")$rr_lo, caf("npr")$rr_hi)`). Every group is more likely to live there in both regions.
+
+::: {.callout-note collapse="true" appearance="simple"}
+## All results, and about these results
+
+Rate ratios (95% CI) for living in the most affected fifth of neighbourhoods. For each region, the fifths are defined within the region.
+
+```{r}
+#| label: ca-table
+ca |>
+  mutate(cell = paste0(f2(rr), " (", ci(rr_lo, rr_hi), ")"),
+         measure = recode(measure, displ = "Displaced at 90 days", heavy = "Heavy building damage"),
+         scope = recode(scope, "Study area" = "All of southwest BC",
+                        "Lower Mainland-Southwest" = "Lower Mainland–Southwest")) |>
+  select(Group = group_label, Area = scope, measure, cell) |>
+  tidyr::pivot_wider(names_from = measure, values_from = cell) |>
+  knitr::kable(align = "llrr")
+```
+
+Income fifths:
+
+```{r}
+#| label: inc-table
+incg |>
+  transmute(Fifth = q, `Median household income` = paste0("$", f0(income_min), " to $", f0(income_max)),
+            Residents = f0(residents), `Displaced per 1,000` = f0(displ_rate),
+            `Heavy damage (%)` = f1(heavy_pct)) |>
+  knitr::kable(align = "lrrrr")
+```
+
+These are crude comparisons. Lower household income goes with renting and smaller households, which overlap with the groups above; the adjusted models in the next section show how low income behaves once those are taken into account. Tenant counts are rebuilt from Statistics Canada's published percentages, and tenants on reserves are not included in the census tenant counts. All of these come from the 2021 long-form sample (25% of households).
 :::
 
 ## Adjusted for each other

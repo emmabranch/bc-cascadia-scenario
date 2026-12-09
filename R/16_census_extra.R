@@ -1,7 +1,8 @@
 # =============================================================================
 # 16_census_extra.R
-# Extra 2021 Census Profile counts for two added analyses (R/17):
-#   Indigenous identity, and structural type of dwelling.
+# Extra 2021 Census Profile counts for added analyses:
+#   Indigenous identity, and structural type of dwelling (R/17);
+#   household income, tenant shelter costs, and immigration (R/19).
 # Also records each DA's census subdivision (CSD) type, so that DAs on First
 # Nations reserves (CSD type "IRI", Indian reserve) can be identified.
 #
@@ -33,7 +34,16 @@ extra_ids <- c(
   dw_movable      = 49,    #   Movable dwelling
   indig_total     = 1402,  # Total - Indigenous identity, population in private households - 25% sample data
   indig_yes       = 1403,  #   Indigenous identity
-  indig_no        = 1410   #   Non-Indigenous identity
+  indig_no        = 1410,  #   Non-Indigenous identity
+  # Housing costs, income, and immigration (used in R/19)
+  hh_med_income   = 243,   # Median total income of household in 2020 ($)
+  ten_total       = 1490,  # Total - Tenant households in non-farm, non-reserve private dwellings - 25% sample
+  ten_pct_subsid  = 1491,  #   % of tenant households in subsidized housing
+  ten_pct_30      = 1492,  #   % of tenant households spending 30% or more of income on shelter costs
+  ten_pct_chn     = 1493,  #   % in core housing need (tenants; context only)
+  imm_total       = 1527,  # Total - Immigrant status and period of immigration, population in private households - 25% sample
+  imm_recent      = 1536,  #   Immigrants who arrived 2016 to 2021
+  imm_npr         = 1537   #   Non-permanent residents
 )
 
 # -----------------------------------------------------------------------------
